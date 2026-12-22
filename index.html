@@ -127,7 +127,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .warn{margin:2px 0;font-weight:700;color:#b73a22}
 .net{padding:14px;border-radius:18px;text-align:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.net span,.net small{display:block;font-size:13px;color:var(--ink-2)}.net b{display:block;font-size:28px;line-height:1.35}
 .flow{margin:12px 2px 0;font-size:13px;color:var(--ink-2)}.flow div{display:flex;justify-content:space-between}.flow b{color:var(--ink);font-size:15px}.flow i{display:block;height:9px;min-width:3px;border-radius:5px;margin:3px 0 9px}.flow .in{background:linear-gradient(180deg,#48b79c,#218773)}.flow .out{background:linear-gradient(180deg,#f0b25a,#d08a16)}
-.plainbill{margin:0}.plainbill div:last-child{font-size:14px;font-weight:400}.plainbill div:last-child b{font-size:14px;color:var(--ink)}
+.bill.plainbill{margin:0}.bill.plainbill div:last-child{font-size:14px;font-weight:400}.bill.plainbill div:last-child b{font-size:14px;color:var(--ink)}
 .days div{display:flex;align-items:baseline;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.days i{flex:none;width:9px;height:9px;border-radius:50%}.days span{flex:1}.days small{color:var(--ink-2);white-space:nowrap}
 .fishpic{display:block;position:relative;height:76px;border-radius:13px;overflow:hidden;background:radial-gradient(circle at 35% 25%,#5cc1ae,#17706f 60%,#0c494f)}
 .card .fishpic{height:auto;aspect-ratio:3/2}.card .fishpic img{height:120%}
@@ -151,6 +151,8 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .bill{margin:8px 0 0;padding:4px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .bill div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.bill div:last-child{border:0;font-size:17px;font-weight:700}
 .bill div:last-child b{font-size:22px;color:#b4601a}
+.fresh{animation:fresh 1.6s}@keyframes fresh{0%,50%{background:#ffe08a;box-shadow:0 0 0 6px #ffe08a;border-radius:4px}}
+.num{font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--ink-2);margin:10px 0 12px}
 .two{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
 .plain{min-height:52px;border-radius:18px;background:#e9dfc6;font-weight:700;font-size:16px}
@@ -452,11 +454,16 @@ function render(){
   else if(ui.feedOpen)[say,bad]=renderFeed()
   else if(bad)act='care',say='水太浑了，点这里换水'
   else if(sick)act='care',bad=true,say=sick+' 尾鱼病了，点这里用药'
-  else say=hungry?hungry+' 尾饿了，点水面喂食':'都吃饱了，歇一会儿再喂'
-  h.textContent=say;h.className=(bad?'bad':'')+(act?' act':'');h.onclick=act?()=>openPanel(act):null
+  else say=hungry?hungry+' 尾饿了，点水面喂食':`都吃饱了，${until(nextMeal())} 后再喂`
+  h.innerHTML=say;h.className=(bad?'bad':'')+(act?' act':'');h.onclick=act?()=>openPanel(act):null
   $('kCare').classList.toggle('dot',!!sick||s.water<RULES.dirty)
 }
-const lasts=id=>{const h=(s.gear[id]-now())/36e5;return h>=24?floor(h/24)+' 天':h>=1?floor(h)+' 小时':max(1,round(h*60))+' 分钟'}
+// 倒数：页面上带 data-until 的地方每秒更新
+const clock=ms=>{const t=max(0,Math.ceil(ms/1000)),d=floor(t/86400),h=floor(t/3600)%24,p=n=>String(n).padStart(2,'0'),m=floor(t/60)%60;return(d?d+' 天 ':'')+(d||h?h+':'+p(m):m)+':'+p(t%60)}
+const until=t=>`<span class="num" data-until="${t}">${clock(t-now())}</span>`
+const lasts=id=>until(s.gear[id])
+const nextPrice=()=>(slot()+1)*RULES.market.ms
+const nextMeal=()=>min(...s.fish.map(f=>f.at+(f.full-.5)*RULES.hungryAgain/(f.quick||1)))
 const change=i=>{const d=round((quote(i)/quote(i,slot()-1)-1)*100);return{d,cls:d<0?'down':d>0?'up':'',text:d<0?'▼'+-d+'%':d>0?'▲'+d+'%':'持平'}}
 const mine=()=>[...new Set(s.fish.map(f=>f.type))].sort((a,b)=>a-b)
 function news(){
@@ -574,9 +581,9 @@ const PANELS={
     return`<div class="confirm">${photo(i)}<h3>${K.full}</h3><p class="warn">${clash(i)}。</p><p class="note">被追咬的鱼吃得少，健康会慢慢掉，但不会因此死掉。${K.chase=='others'||K.chase=='small'?'它只追比自己小的鱼，长大前不明显。':''}放一间躲避屋，或搬去岩石池，会好很多。</p><div class="two"><button class="plain">再想想</button><button class="cta">还是带回家，${K.price} 币</button></div></div>`},
     bind(el,{type}){el.querySelector('.plain').onclick=()=>openPanel('shop');el.querySelector('.cta').onclick=()=>buyFish(type)}},
   sell:{title:'卖鱼',html(){
-    const left=RULES.market.ms-now()%RULES.market.ms,bad=bullied(),list=s.fish.map((f,i)=>({f,i,a:appraise(f),no:cannotSell(f),b:bad[i]})).sort((a,b)=>!!a.no-!!b.no||b.a.total-a.a.total)
+    const bad=bullied(),list=s.fish.map((f,i)=>({f,i,a:appraise(f),no:cannotSell(f),b:bad[i]})).sort((a,b)=>!!a.no-!!b.no||b.a.total-a.a.total)
     const show=ui.all||!mine().length?KINDS.map((_,i)=>i):mine()
-    return`<h3>眼下鱼价 <small>币/百克，约 ${Math.ceil(left/60000)} 分钟后变价</small></h3><div class="quotes">${show.map(i=>{
+    return`<h3>眼下鱼价 <small>币/百克，${until(nextPrice())} 后变价</small></h3><div class="quotes">${show.map(i=>{
       const k=KINDS[i],t=slot(),v=[...Array(9)].map((_,j)=>quote(i,t-8+j)),c=change(i)
       return`<div>${k.name}<b>${round(k.per*v[8]*100)}</b><span class="${c.cls}">${c.text}</span><svg viewBox="0 0 64 20" preserveAspectRatio="none"><path d="M${v.map((q,j)=>j*7.6+1.5+' '+(18-(q-.75)/.55*16).toFixed(1)).join('L')}"/></svg></div>`}).join('')}</div>${mine().length?`<button class="more" data-all>${ui.all?'只看池里有的':'看全部 '+KINDS.length+' 种'}</button>`:''}
 <h3>池里的鱼 <small>${s.fish.length} 尾</small></h3>${list.length?list.map(({f,i,a,no,b})=>`<div class="row">${pic(f.type)}<div class="info"><b>${kind(f).name}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':b?'<span class="tag ill">被追咬</span>':''}<br>${grams(a.g)} · 健康 ${round(f.h)}%</div><button class="buy" data-sell="${i}" ${no?'disabled':''}>${no||n0(a.total)+' 币'}</button></div>`).join(''):'<div class="empty">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'}
@@ -585,8 +592,8 @@ const PANELS={
   confirm:{title:'确认卖出',back:'sell',html({fish:f}){
     const a=appraise(f);panel.args.total=a.total;const win=f.cost==null?null:a.total-round(f.cost)
     return`<div class="confirm">${pic(f.type)}<h3>${nameOf(f)}${tag(f.grade)}</h3><div class="bill">
-<div><span>体重 ${grams(a.g)} × 每克 ${a.per.toFixed(2)} 币</span><b>${n0(a.g*a.per)}</b></div><div><span>${kind(f).name}行情</span><b>×${a.q.toFixed(2)}</b></div><div><span>品相 ${a.grade.name}</span><b>×${a.grade.mul.toFixed(1)}</b></div>
-${a.heavy?`<div><span>大鱼加价</span><b>+${round(a.heavy*100)}%</b></div>`:''}<div><span>健康 ${round(f.h)}%</span><b>×${a.health.toFixed(2)}</b></div><div><span>你会得到</span><b>${n0(a.total)} 币</b></div></div>
+<div><span>体重 ${grams(a.g)} × 每克 ${a.per.toFixed(2)} 币</span><b>${n0(a.g*a.per)}</b></div><div><span>${kind(f).name}行情，${until(nextPrice())} 后变价</span><b>×${a.q.toFixed(2)}</b></div><div><span>品相 ${a.grade.name}</span><b>×${a.grade.mul.toFixed(1)}</b></div>
+${a.heavy?`<div><span>大鱼加价</span><b>+${round(a.heavy*100)}%</b></div>`:''}<div><span>健康 ${round(f.h)}%</span><b>×${a.health.toFixed(2)}</b></div><div><span>你会得到</span><b class="${panel.args.changed?'fresh':''}">${n0(a.total)} 币</b></div></div>
 <p class="note">${win==null?'':`买它和喂它花了约 ${n0(f.cost)} 币，这笔${win>=0?'赚 '+n0(win):'亏 '+n0(-win)} 币。`}卖出后，这尾鱼会离开池子，不能找回。</p><div class="two"><button class="plain">再养养</button><button class="cta">卖出，得 ${n0(a.total)} 币</button></div></div>`},
     bind(el,args){el.querySelector('.plain').onclick=()=>openPanel('sell');el.querySelector('.cta').onclick=()=>sellFish(args)}},
   book:{title:'记录',html(){return tabs([['money','账本'],['days','日记']],ui.book)+(ui.book=='money'?ledger():diary())},
@@ -632,7 +639,7 @@ addEventListener('keydown',e=>{
 function pay(n,k){if(s.money<n){toast(`还差 ${n0(n-s.money)} 币，点上面的 +100 就能领`,2600);sfx.no();return false}spend(k,n);return true}
 function sellFish({fish,total}){
   const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return openPanel('sell')
-  if(appraise(fish).total!=total){drawPanel();return toast('行情刚变，价钱更新了，请再看一眼')}
+  if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
   const a=sell(fish),[p]=poses.splice(i,1);if(p)ripple(p.x,p.y,70)
   save();render();closePanel();rollNews(true);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币`,2600);emit('sold')
 }
@@ -860,9 +867,9 @@ function frame(ms){
   s.fish.forEach((f,i)=>drawKoi(f,poses[i],true))
   // 残饵沉到鱼下面
   for(const q of pellets){q.t+=dt;if(q.t<0||q.gone)continue;q.x+=q.vx*dt;q.y+=q.vy*dt;const sink=q.eat?0:clamp((q.t-3)/3,0,1);if(sink)pellet(q,sink)}
-  if(!still)light(t,(wet?.24:.5)*(1-bad*.8))
+  if(!still)light(t,(wet?.16:.30)*(s.pond==1?.7:1)*(1-bad*.8))
   s.fish.forEach((f,i)=>drawKoi(f,poses[i]))
-  if(!still&&!lite)light(t+3.3,(wet?.06:.14)*(1-bad*.8))
+  if(!still&&!lite)light(t+3.3,(wet?.05:.09)*(1-bad*.8))
   for(const q of pellets)if(q.t>0&&!q.gone&&(q.eat||q.t<=3))pellet(q,0)
   pellets=pellets.filter(q=>!q.gone&&q.t<(q.eat?9:20))
   if(bad>.02){g.fillStyle=`rgba(98,92,34,${bad*.62})`;g.fillRect(0,0,W,H)}
@@ -909,7 +916,13 @@ addEventListener('resize',relayout);Promise.all(Object.values(img).flat().map(i=
 let tick=slot()
 setInterval(()=>{
   const p=pass();if(p){save();if(p.sick)toast(`${p.sick} 尾鱼病了`)}
-  render();if(slot()!=tick){tick=slot();if(panel?.name=='sell')drawPanel()}
+  render()
 },5000)
+setInterval(()=>{
+  document.querySelectorAll('[data-until]').forEach(e=>e.textContent=clock(e.dataset.until-now()))
+  if(slot()==tick)return;tick=slot()
+  if(panel?.name=='sell')drawPanel()
+  if(panel?.name=='confirm'){const old=panel.args.total,t=appraise(panel.args.fish).total;panel.args.changed=true;drawPanel();panel.args.changed=false;if(t!=old)toast(`行情变了，现在得 ${n0(t)} 币`)}
+},1000)
 requestAnimationFrame(frame)
 </script></body></html>
