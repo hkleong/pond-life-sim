@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>pond test</title>
+<style>body{margin:0;background:#333;color:#fff;font:12px monospace;overflow:hidden}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}#log{position:absolute;right:0;top:0;width:200px;white-space:pre-wrap;z-index:9;background:#000a}#log button{font:12px monospace}</style>
+<div id="log"><button id="fz">freeze</button> <button id="up">top</button> <button id="dn">bottom</button> <button id="rl">reload</button><div id="e">errors: 0</div><div id="i"></div></div>
+<script>
+const q=new URLSearchParams(location.search),v=(k,d)=>q.get(k)??d,K='hejian.pond.v1'
+const w=+v('w',390),h=+v('h',844),z=+v('z',1),D={
+ old:{money:523,water:61,stock:[7,42],dead:3,fish:[{type:0,h:98,length:12},{type:1,h:88,length:22.5},{type:2,h:41,length:27.4},{type:3,h:100,length:33},{type:0,h:96,length:40}]},
+ dirty:{money:15,water:32,stock:[60,0],dead:3,fish:[{type:0,h:58,length:12},{type:1,h:88,length:22.5}]},
+ empty:{money:20,water:90,stock:[0,0],dead:9,fish:[]},
+ rich:{money:2860,water:92,stock:[34,18],dead:0,sold:2,earned:900,log:[{t:Date.now()-300000,fish:'黄金优品',g:412,coins:706}],fish:[[0,24,0],[1,31,1],[2,34.5,2],[3,28,3],[0,15,0],[1,18,0],[2,21,1],[3,12,0]].map(([type,length,grade])=>({type,length,grade,h:97,full:0,at:0}))},
+ mix:{v:2,money:6000,water:88,stock:[34,18,20,20,20],dead:1,sold:2,earned:900,pond:+v('pond',0),own:[0,1,2,3,4],grown:[2,0,0,0,0],tick:Date.now(),gear:v('gear',0)?{air:Date.now()+2e8,filter:Date.now()+9e7,house:Date.now()+5e6,stable:Date.now()+4e6}:{},log:[],diary:[],fish:[[0,24,0],[3,30,3],[4,10,1],[4,12,0],[5,15,2],[6,17,1],[7,48,1],[8,30,0],[9,36,0],[10,18,1],[11,9,2]].map(([type,length,grade],i)=>({type,length,grade,h:i==4?50:97,sick:i==4?1:0,full:0,at:0,cost:100+i*20}))}}
+const m=v('save','keep');if(m=='new'){localStorage.removeItem(K);localStorage.removeItem(K+'.backup')}else if(D[m]){localStorage.removeItem(K+'.backup');localStorage.setItem(K,JSON.stringify(D[m]))}
+let n=0,f;window.err=t=>{e.textContent='errors: '+(++n)+'\n'+t}
+async function go(){
+ f?.remove();let t=await(await fetch(v('page','index.html'))).text();if(q.has('brk'))t=t.replace('assets/ponds/','assets/none/')
+ t=t.replace('<style>',`<script>window.onerror=(a,b,c,d)=>parent.err(a+' '+c+':'+d);window.onunhandledrejection=x=>parent.err('rej '+x.reason);const ce=console.error;console.error=(...a)=>{parent.err(a.join(' '))};
+ {const r=Date.now.bind(Date);Date.now=()=>r()+${+v('skew',0)};const raf=requestAnimationFrame.bind(window);let held=null;window.requestAnimationFrame=c=>window.FZ?(held=c,0):raf(c);window.setFZ=b=>{window.FZ=b;document.documentElement.classList.toggle('fz',b);if(!b&&held){const c=held;held=null;raf(c)}};
+ window.fps=0;let k=0,t0=performance.now();(function l(x){k++;if(x-t0>1000){window.fps=k;k=0;t0=x}raf(l)})(t0)}<\/script><style>.fz *,.fz *:before{animation-play-state:paused!important}`)
+ .replace('<style>',m=>m).replace('</style>',`:root{--sat:${v('sat',0)}px!important;--sab:${v('sab',0)}px!important}</style>`)
+ f=document.createElement('iframe');f.width=w;f.height=h;f.style.transform='scale('+z+')';f.srcdoc=t;f.title='game';document.body.append(f)
+}
+go();setInterval(()=>{const d=f?.contentDocument;let s={};try{s=JSON.parse(localStorage.getItem(K))}catch{};i.textContent='fps '+f?.contentWindow?.fps+'\nmoney '+s?.money+' water '+s?.water+'\nstock '+s?.stock+' dead '+s?.dead+'\nfish '+s?.fish?.map(x=>x.type+':'+(+x.length).toFixed(1)+'/'+x.h+'/g'+x.grade).join(' ')+'\nbackup '+(localStorage.getItem(K+'.backup')||'').length+'\noverflowX '+(d?.documentElement.scrollWidth>w)+'\nsound '+localStorage.getItem('hejian.sound')},500)
+fz.onclick=()=>f.contentWindow.setFZ(!f.contentWindow.FZ);up.onclick=()=>f.style.top='0px';dn.onclick=()=>f.style.top=(innerHeight-h*z)+'px';rl.onclick=go
+</script>
