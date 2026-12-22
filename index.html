@@ -606,7 +606,7 @@ function appraise(f,more=0){ // more：同一种前面还排着几尾要先卖
 const cannotSell=f=>{const g=weigh(f),m=kind(f).min;return g<m?'还差 '+(m-g<1?1:round(m-g))+' 克':''}
 // 批量卖：同一种越卖越便宜，贵的先卖最划算；鱼种之间互不影响。照这个次序一尾一尾算，就是真正拿到的数目
 const winOf=(f,a)=>f.cost==null?null:a.total-round(f.cost)
-const special=f=>[f.grade>1&&RULES.grades[f.grade].name,f.tr?.some(n=>n>0)&&'练过的斗鱼',ill(f)&&'病鱼'].filter(Boolean) // 快捷勾选不碰这些
+const special=f=>[f.grade>1&&RULES.grades[f.grade].name,RULES.arena.types.includes(f.type)&&f.tr?.some(n=>n>0)&&'练过的斗鱼',ill(f)&&'病鱼'].filter(Boolean) // 快捷勾选不碰这些
 function sellPlan(list,only){
   const n={};return list.filter(f=>s.fish.includes(f)&&!cannotSell(f)).map(f=>[f,appraise(f).full]).sort((a,b)=>a[0].type-b[0].type||b[1]-a[1]).flatMap(([f])=>{
     const a=appraise(f,n[f.type]||0);if(only&&!only(f,a))return[];n[f.type]=(n[f.type]||0)+1;return{f,a}})
@@ -1091,7 +1091,7 @@ const PANELS={
     bind(el,{type}){el.querySelector('.plain').onclick=goBack;el.querySelector('.cta').onclick=()=>buyFish(type)}},
   sell:{title:'卖鱼',foot:()=>ui.pick?'<div class="foot"><p role="status"></p><button class="cta" data-go-bulk>卖出</button></div>':'',html(){
     if(ui.pick){ui.pick=new Set([...ui.pick].filter(f=>s.fish.includes(f)&&!cannotSell(f)));if(s.fish.length<2)ui.pick=null}
-    const bad=bullied(),list=s.fish.map((f,i)=>({f,i,a:appraise(f),no:cannotSell(f),b:bad[i]})).sort((a,b)=>!!a.no-!!b.no||b.a.total-a.a.total)
+    const bad=bullied(),list=s.fish.map((f,i)=>({f,i,a:appraise(f),no:cannotSell(f),b:bad[i]})).sort((a,b)=>!!a.no-!!b.no||(ui.pick?special(a.f).length>0:0)-(ui.pick?special(b.f).length>0:0)||b.a.total-a.a.total) // 批量卖时，快捷勾得到的排前面
     const show=ui.all||!mine().length?KINDS.map((_,i)=>i):[...new Set([...mine(),...KINDS.map((_,i)=>i).filter(glut)])].sort((a,b)=>a-b),pressed=KINDS.map((_,i)=>i).filter(glut)
     return`<h3>眼下鱼价 <small>币/百克，${until(nextPrice())} 后变价</small></h3><div class="quotes">${show.map(i=>{
       const k=KINDS[i],t=slot(),v=[...Array(13)].map((_,j)=>quote(i,t-12+j)),c=change(i),{low,high}=RULES.market
@@ -1102,7 +1102,7 @@ ${pressed.length?`<p class="note many">「卖多了」是你自己连着卖压�
   bulk:{title:'确认卖出',back:'sell',html(args){
     const p=args.plan=sellPlan(args.list),by={},odd={},total=args.total=sum(p,x=>x.a.total),less=sum(p,x=>x.a.full)-total,w=winText(p),named=p.filter(x=>x.f.name).map(x=>safe(x.f.name))
     for(const{f,a}of p){const b=by[f.type]??={n:0,c:0};b.n++;b.c+=a.total;for(const k of special(f))odd[k]=(odd[k]||0)+1}
-    const care=[...Object.entries(odd).map(([k,n])=>`${k} ${n} 尾${k=='病鱼'?'（卖价低）':''}`),...(named.length?['取了名字的 '+named.join('、')]:[])]
+    const care=[...['极品','精品','练过的斗鱼','病鱼'].filter(k=>odd[k]).map(k=>[k,odd[k]]).map(([k,n])=>`${k} ${n} 尾${k=='病鱼'?'（卖价低）':''}`),...(named.length?['取了名字的 '+named.join('、')]:[])]
     return`<div class="confirm"><h3>卖出 ${p.length} 尾</h3>${care.length?`<p class="care"><b>里面有</b> ${care.join('，')}</p>`:''}<div class="bill">${Object.entries(by).map(([i,b])=>`<div><span>${KINDS[i].full} ${b.n} 尾</span><b>${n0(b.c)}</b></div>`).join('')}
 ${less>0?`<div class="less"><span>同一种卖多了，已少算</span><b>−${n0(less)}</b></div>`:''}<div><span>你会得到</span><b class="${args.changed?'fresh':''}">${n0(total)} 币</b></div></div>
 <p class="note">${w?w+'。':''}${until(nextPrice())} 后变价。卖出后，这些鱼会离开池子，不能找回。</p><div class="two"><button class="plain">再看看</button><button class="cta" ${p.length?'':'disabled'}>卖出，得 ${n0(total)} 币</button></div></div>`},
