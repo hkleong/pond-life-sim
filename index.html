@@ -42,7 +42,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #stats div+div:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:#ffffff24}
 #stats b{display:block;font-size:16px;line-height:1.25;color:#fff}
 #stats .bad b{color:#ffb39f}
-#stats .meter{height:4px;border-radius:2px;background:#0005;margin:3px 10px 0;overflow:hidden}
+#stats .meter{display:block;height:4px;border-radius:2px;background:#0005;margin:3px 10px 0;overflow:hidden}
 #stats .meter i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#58d0b4,#c5f5df);transition:width .5s}
 #stats .bad .meter i{background:#ff8a6b}
 #news{isolation:isolate;display:flex;align-items:center;margin-top:7px;height:28px;border-radius:14px;overflow:hidden;background:#062c30a6;color:#fff5dc;font-size:13px}
@@ -76,9 +76,9 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .x svg{width:17px;height:17px;stroke-width:2.6}
 .thing{display:block;border-radius:12px;overflow:hidden;background:#d3eedd}.thing img{display:block;width:100%;height:100%}
 .pick{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.pick button{position:relative;height:48px;border-radius:13px;background:#f2e8d1;border:2px solid transparent;padding:0 2px 0 30px;font-weight:400;line-height:1.15;text-align:left;overflow:hidden}
-.pick .thing{position:absolute;left:1px;top:7px;width:29px;height:29px;border-radius:9px;background:none}
-.pick b{display:block;font-size:13px;letter-spacing:-.02em;white-space:nowrap}.pick small{font-size:11px;color:var(--ink-2)}
+.pick button{position:relative;height:48px;border-radius:13px;background:#f2e8d1;border:2px solid transparent;padding:0 0 0 26px;font-weight:400;line-height:1.15;text-align:left;overflow:hidden}
+.pick .thing{position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:9px;background:none}
+.pick b{display:block;font-size:12.5px;letter-spacing:-.02em;white-space:nowrap}.pick small{font-size:11px;color:var(--ink-2)}
 .pick button[aria-checked=true]{background:#e2f3ea;border-color:var(--jade-3)}.pick .none .thing{filter:grayscale(1);opacity:.55}
 .amount{display:flex;align-items:stretch;gap:7px;margin-top:7px;height:44px}
 .seg{display:flex;flex:none;padding:3px;border-radius:14px;background:#eadfc5}
@@ -181,7 +181,8 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #coach .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 #coach button{min-height:44px;padding:0 14px;border-radius:14px;background:none;color:var(--ink-2);font-weight:700}#coach button.main{background:var(--jade-2);color:#fff;padding:0 18px}
 
-@media(max-width:374px){.key{font-size:14px}.bar .brand{height:31px}.coin{font-size:16px}.pick button{padding-left:3px;padding-top:2px;text-align:center;height:58px}.pick .thing{left:50%;top:1px;margin-left:-12px;width:24px;height:24px}.pick b{margin-top:23px;font-size:12px}.pick small{display:none}.guess{gap:8px;font-size:12px}}
+@media(max-width:374px){.key{font-size:14px}.bar .brand{height:31px}.coin{font-size:16px}.guess{gap:8px;font-size:12px}}
+@media(max-width:389px){.pick button{padding-left:3px;padding-top:2px;text-align:center;height:58px}.pick .thing{left:50%;top:1px;margin-left:-12px;width:24px;height:24px}.pick b{margin-top:23px;font-size:12px}.pick small{display:none}}
 @media(max-height:700px){.key{height:56px}.key.go{height:66px}#side{gap:5px}#side button{height:48px;width:48px}.feeding #stats{display:none}}
 .feeding #news{display:none}
 @media(max-height:460px) and (orientation:landscape){#stats,.legal,#news{display:none}#side{gap:3px}#side button{height:42px}}
@@ -455,7 +456,7 @@ function render(){
   h.textContent=say;h.className=(bad?'bad':'')+(act?' act':'');h.onclick=act?()=>openPanel(act):null
   $('kCare').classList.toggle('dot',!!sick||s.water<RULES.dirty)
 }
-const lasts=id=>{const h=(s.gear[id]-now())/36e5;return h>=24?floor(h/24)+' 天'+(floor(h%24)?floor(h%24)+' 时':''):h>=1?floor(h)+' 小时':max(1,round(h*60))+' 分钟'}
+const lasts=id=>{const h=(s.gear[id]-now())/36e5;return h>=24?floor(h/24)+' 天':h>=1?floor(h)+' 小时':max(1,round(h*60))+' 分钟'}
 const change=i=>{const d=round((quote(i)/quote(i,slot()-1)-1)*100);return{d,cls:d<0?'down':d>0?'up':'',text:d<0?'▼'+-d+'%':d>0?'▲'+d+'%':'持平'}}
 const mine=()=>[...new Set(s.fish.map(f=>f.type))].sort((a,b)=>a-b)
 function news(){
@@ -463,7 +464,7 @@ function news(){
   const sales=s.log.slice(-3).reverse().map(l=>`<em>${ago(l.t)}，你卖出一尾${safe(l.fish)}，${grams(num(l.g,0,0,1e6))}，得 ${n0(num(l.coins,0,0,1e9))} 币</em>`)
   const best=show.slice().sort((a,b)=>quote(b)-quote(a))[0],sick=s.fish.filter(ill).length,scared=bullied().filter(x=>x).length,own=[]
   if(sick)own.push(`<em>池里有 ${sick} 尾病鱼，「养护」里有药</em>`)
-  if(scared)own.push(`<em>有 ${scared} 尾鱼被追咬，放一间躲避屋会好些</em>`)
+  if(scared&&!working('house'))own.push(`<em>有 ${scared} 尾鱼被追咬，放一间躲避屋会好些</em>`)
   if(s.water<RULES.murky)own.push('<em>池水偏浑，记得换水</em>')
   for(const c of RULES.care)if(c.days&&working(c.id)&&s.gear[c.id]-now()<6*36e5)own.push(`<em>${c.name}还能用 ${lasts(c.id)}</em>`)
   return[...own,...sales.slice(0,1),'<em>今日鱼价</em>',...m,`<em>${raining()?'池上下着细雨，'+(working('air')?'有增氧机，鱼照常吃':'鱼的胃口小一些'):'池上天晴，鱼的胃口正好'}</em>`,`<em>眼下${KINDS[best].name}行情最好</em>`,...sales.slice(1),...(sales.length?[]:['<em>本池还没有成交</em>'])].join('')
@@ -727,7 +728,7 @@ function resize(){
   const pp=pondPicture(s.pond),w0=WATER[PONDS[s.pond].id],side=intro?0:44,k=min((view.bottom-view.top)/(1536*(RING.bottom-RING.top)),(W-side-8)/(1024*RING.w)),w=1024*k,h=1536*k
   const cx=min(W/2,(W-side)/2+max(0,(W-side-w*RING.w)/2-6)),x=cx-w/2,y=(view.top+view.bottom)/2-h*(RING.top+RING.bottom)/2
   area={cx:x+w*w0.cx,cy:y+h*w0.cy,r:w0.r,w};area.rx=(w0.r[0]+w0.r[24])/2*w;area.ry=(w0.r[12]+w0.r[36])/2*w
-  const css=document.documentElement.style;css.setProperty('--cy',area.cy+'px');css.setProperty('--ring',w*RING.w+'px');css.setProperty('--right',min(W-6,cx+w*RING.w/2+46)+'px');css.setProperty('--top',view.top+'px')
+  const css=document.documentElement.style;css.setProperty('--cy',area.cy+'px');css.setProperty('--ring',w*RING.w+'px');css.setProperty('--right',(W<620?W-6:min(W-6,cx+w*RING.w/2+58))+'px');css.setProperty('--top',view.top+'px')
   if(pp){
     // 草地：取图角一小块，翻转拼成无缝底纹，再把整张图羽化叠上去
     const n=120,t=document.createElement('canvas');t.width=t.height=n*2;const g=t.getContext('2d');for(const[a,e]of[[0,0],[1,0],[0,1],[1,1]]){g.save();g.translate(a*n*2,e*n*2);g.scale(a?-1:1,e?-1:1);g.drawImage(pp.a,20,1390,n,n,0,0,n,n);g.restore()}
