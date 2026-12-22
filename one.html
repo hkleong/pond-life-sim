@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><title>one</title><body style="margin:0;background:#333"><script>
+// 几个窗口大小并排看：?s=1440x740:two:.6,…
+const q=new URLSearchParams(location.search);document.body.style.cssText+='display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start'
+for(const x of q.get('s').split(',')){const[z,n,k=1]=x.split(':'),[w,h]=z.split('x').map(Number),d=document.createElement('div');d.style=`width:${w*k}px;height:${h*k}px;overflow:hidden`;d.innerHTML=`<iframe style="border:0;transform:scale(${k});transform-origin:0 0" width=${w} height=${h} src="shots.html?look=c&w=${w}&h=${h}&names=${n}"></iframe>`;document.body.append(d)}
+</script>
