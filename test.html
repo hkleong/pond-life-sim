@@ -11,7 +11,7 @@ const w=+v('w',390),h=+v('h',844),z=+v('z',1),D={
 const m=v('save','keep');if(m=='new'){localStorage.removeItem(K);localStorage.removeItem(K+'.backup')}else if(D[m]){localStorage.removeItem(K+'.backup');localStorage.setItem(K,JSON.stringify(D[m]))}
 let n=0,f;window.err=t=>{e.textContent='errors: '+(++n)+'\n'+t}
 async function go(){
- f?.remove();let t=await(await fetch(v('page','index.html'))).text()
+ f?.remove();let t=await(await fetch(v('page','index.html'))).text();if(q.has('brk'))t=t.replace('ogon.webp','missing.webp')
  t=t.replace('<style>',`<script>window.onerror=(a,b,c,d)=>parent.err(a+' '+c+':'+d);window.onunhandledrejection=x=>parent.err('rej '+x.reason);const ce=console.error;console.error=(...a)=>{parent.err(a.join(' '))};
  {const r=Date.now.bind(Date);Date.now=()=>r()+${+v('skew',0)};const raf=requestAnimationFrame.bind(window);let held=null;window.requestAnimationFrame=c=>window.FZ?(held=c,0):raf(c);window.setFZ=b=>{window.FZ=b;document.documentElement.classList.toggle('fz',b);if(!b&&held){const c=held;held=null;raf(c)}};
  window.fps=0;let k=0,t0=performance.now();(function l(x){k++;if(x-t0>1000){window.fps=k;k=0;t0=x}raf(l)})(t0)}<\/script><style>.fz *,.fz *:before{animation-play-state:paused!important}`)

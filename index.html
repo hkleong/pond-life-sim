@@ -508,7 +508,7 @@ addEventListener('pointerup',()=>{if(ac&&soundOn&&ac.state!='running')ac.resume(
 
 /* ───────── 池子画面 ───────── */
 const c=$('pond'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
-let W=1,H=1,D=2,back,poses=[],pellets=[],rings=[],deco=[],view={top:0,bottom:1},rinse=0,intro=true
+let W=1,H=1,D=2,back,poses=[],pellets=[],rings=[],deco=[],view={top:0,bottom:1},rinse=0,intro=true,lite=false,slow=0
 const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{const i=new Image;i.src=src;return i})
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
 function measure(){
@@ -517,7 +517,7 @@ function measure(){
   if(view.bottom-view.top<90)view.bottom=view.top+90
 }
 function resize(){
-  W=innerWidth;H=innerHeight;D=min(2,max(1.5,devicePixelRatio||1));if(W*H>1.1e6)D=min(D,1.5)
+  W=innerWidth;H=innerHeight;D=lite?1:min(2,max(1.5,devicePixelRatio||1));if(W*H>1.1e6)D=min(D,1.5)
   c.width=round(W*D);c.height=round(H*D)
   back=document.createElement('canvas');back.width=c.width;back.height=c.height
   const b=back.getContext('2d');b.scale(D,D)
@@ -605,7 +605,8 @@ function scatter(o,p,{q,big,food}){
 }
 let last=0,ready=false,rainT=0
 function frame(ms){
-  requestAnimationFrame(frame);const dt=min(.05,(ms-last)/1000||0);last=ms;const t=ms/1000
+  requestAnimationFrame(frame);const gap=ms-last,dt=min(.05,gap/1000||0);last=ms;const t=ms/1000
+  if(!lite&&gap<400&&caustic.length>=CN){slow=clamp(slow+(gap>30?gap:-gap*2),0,4001);if(slow>4000){lite=true;resize()}} // 连续几秒卡顿就降低画质
   growCaustic()
   g.setTransform(D,0,0,D,0,0);g.drawImage(back,0,0,W,H)
   while(poses.length<s.fish.length)poses.push(newPose(W*(.2+random()*.6),view.top+random()*(view.bottom-view.top)))
@@ -617,7 +618,7 @@ function frame(ms){
   for(const q of pellets){q.t+=dt;if(q.t<0||q.gone)continue;q.x+=q.vx*dt;q.y+=q.vy*dt;const sink=q.eat?0:clamp((q.t-3)/3,0,1);if(sink)pellet(q,sink)}
   if(!still)light(t,(wet?.24:.5)*(1-bad*.8))
   s.fish.forEach((f,i)=>drawKoi(f,poses[i]))
-  if(!still)light(t+3.3,(wet?.06:.14)*(1-bad*.8))
+  if(!still&&!lite)light(t+3.3,(wet?.06:.14)*(1-bad*.8))
   for(const q of pellets)if(q.t>0&&!q.gone&&(q.eat||q.t<=3))pellet(q,0)
   pellets=pellets.filter(q=>!q.gone&&q.t<(q.eat?9:20))
   if(bad>.02){g.fillStyle=`rgba(98,92,34,${bad*.62})`;g.fillRect(0,0,W,H)}
