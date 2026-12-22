@@ -314,7 +314,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 [data-mode=wide] .bar{display:contents}[data-mode=wide] .bar .brand{order:0;height:40px;max-width:120px;margin:0 4px 0 0}
 [data-mode=wide] #stats{order:1;flex:0 1 390px;min-width:300px;margin:0;height:44px;border-radius:22px;padding:0 8px}[data-mode=wide] #stats .meter{bottom:6px}[data-mode=wide].feeding #stats{display:flex}
 [data-mode=wide] #news{order:2;flex:1;min-width:0;margin:0;height:30px}[data-mode=wide] .coin{order:3;margin-left:auto}[data-mode=wide] #again{order:4}[data-mode=wide] #me{order:5}
-.r1 #news,.r2 #again,.r2 .coin,.r3 .brand{display:none}
+.r1 #news,.r2 .brand,.r3.paged .coin,.r3.paged #again{display:none}.r3 #stats{min-width:0!important}.r4 #stats div:nth-child(n+3){display:none}.r2 #stats{margin-right:auto!important}.r3 #foot .legal{white-space:normal!important;width:calc(100% - var(--rail) - var(--pw) - 10px)}
 [data-mode=wide] #side,[data-mode=wide].feeding #side{left:calc(var(--sal) + 10px);right:auto;top:10px;bottom:10px;width:calc(var(--rail) - var(--sal) - 12px);max-width:none;margin:0;display:flex;flex-direction:column;gap:0;padding:8px 5px;border-radius:26px;background:linear-gradient(180deg,#fffdf5,#f3e7ca);box-shadow:0 8px 22px #03202566,inset 0 2px 0 #fff;pointer-events:auto;opacity:1}
 [data-mode=wide].opening #side{opacity:0;pointer-events:none}
 [data-mode=wide] #side button,[data-mode=wide] #dock .key:not(.go){position:relative!important;inset:auto!important;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%!important;height:62px!important;padding:0;border-radius:17px;background:none;box-shadow:none;color:var(--ink);font-size:14px;line-height:1.2;font-weight:700;text-shadow:none;pointer-events:auto}
@@ -350,9 +350,9 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #me>b{margin-top:-7px}#hud .bar{gap:9px}#hud{padding-right:calc(var(--sar) + 14px)}#stats{margin-top:8px}
 #me.rise>.lvtag{animation:rise2 .5s 4}#me.rise>.ring{animation:glow .5s 4}@keyframes rise2{50%{transform:translateX(-50%) scale(1.3);background:#fff}}@keyframes glow{50%{filter:drop-shadow(0 0 6px #ffe08a) brightness(1.4)}}
 .who+.lv{margin-bottom:12px}
-[data-mode=wide] #stats{margin-top:0}[data-mode=wide] #hud{padding-right:calc(var(--sar) + 18px)}.r2 #me{margin-left:auto}
+[data-mode=wide] #stats{margin-top:0}[data-mode=wide] #hud{padding-right:calc(var(--sar) + 18px)}
 @media(max-width:350px){#dock .key:not(.go){flex-direction:column;gap:0;font-size:14px;white-space:nowrap}#dock .key:not(.go) i img{width:32px;height:32px}}
-[data-mode=wide] #stats,[data-mode=wide].opening #stats{display:flex}[data-mode=wide] .legal{display:block}.r2 #stats{min-width:0!important}.r3 #stats div:nth-child(n+3){display:none}
+[data-mode=wide] #stats,[data-mode=wide].opening #stats{display:flex}[data-mode=wide] .legal{display:block}
 [data-mode=wide].low #intro #hello{margin-bottom:8px}[data-mode=wide].low #intro .links .link{margin-top:2px;min-height:40px}[data-mode=wide].low #intro #acct{margin-top:6px}
 </style></head><body>
 <div id="app" class="opening">
@@ -1318,7 +1318,7 @@ function shape(){
   if(MODE!='wide')return box=null
   const css=document.documentElement.style,safe=k=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k))||0 // 横着拿的手机，躲开刘海
   const rail=(H<660?168:104)+safe('--sal'),pw=paged()?min(430,W*.42)+12+safe('--sar'):0,room=W-rail-pw;css.setProperty('--rail',rail+'px');css.setProperty('--pw',pw+'px')
-  e.classList.toggle('r1',room<800);e.classList.toggle('r2',room<610);e.classList.toggle('r3',room<440)
+  [800,700,570,440].forEach((n,i)=>e.classList.toggle('r'+(i+1),room<n)) // 顶上那条越窄，收起的越多
   box=intro?{l:20,r:W-20,t:H<620?22:44,b:H<620?H-24:H-236}:{l:rail+16,r:W-pw-16,t:66,b:ui.feedOpen?$('feed').offsetTop-14:H-44}
   if(box.b-box.t<120)box.t=box.b-120
 }
