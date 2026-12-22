@@ -248,6 +248,8 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #intro:not([data-gate=out]):not([data-gate=fail]) #login,#intro[data-gate=out] #enter,#intro[data-gate=fail] #enter,#intro[data-gate=load] #enter,#intro[data-gate=moved] #enter,#intro:not([data-gate=in]) .links{display:none}
 #intro[data-gate=load] #hello:before{content:"";display:block;width:30px;height:30px;margin:0 auto 12px;border-radius:50%;border:3px solid #ffffff52;border-top-color:#fff;animation:turn 1s linear infinite}
 #again{flex:none;color:#ffe3a3}#again svg{width:24px;height:24px}#again.turn svg,#again.turn img{animation:turn .9s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
+#meal{order:1;font-size:12px;line-height:1.1;font-weight:700}:root:not([data-look=c]) #meal{display:none}
+.set .soft{min-height:44px;padding:0 14px}
 </style></head><body>
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
@@ -261,7 +263,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 <footer id="foot">
   <div id="hint"></div>
   <section id="feed" class="sheet" hidden aria-label="投喂"></section>
-  <nav id="dock"><button class="key" id="kArena" data-open="arena"><i data-icon="arena"></i>斗鱼场</button><button class="key go" id="kFeed" aria-expanded="false"><i data-icon="feed"></i>喂食</button><button class="key" id="kShop" data-open="shop"><i data-icon="shop"></i>小铺</button></nav>
+  <nav id="dock"><button class="key" id="kArena" data-open="arena"><i data-icon="arena"></i>斗鱼场</button><button class="key go" id="kFeed" aria-expanded="false"><i data-icon="feed"></i><small id="meal"></small>喂食</button><button class="key" id="kShop" data-open="shop"><i data-icon="shop"></i>小铺</button></nav>
   <p class="legal">纯模拟游戏 · 虚拟币和物品仅限本池，不能提现、兑换或转移</p>
 </footer>
 <div id="veil" hidden><section id="panel" class="sheet" role="dialog" aria-modal="true" tabindex="-1"></section></div>
@@ -352,7 +354,7 @@ const RULES={
   time:{ms:600000,cap:36,water:.6,waterLow:55,heal:1,sick:.001,murk:.0006,feedSick:.08,selfCure:.04,sickHurt:2,sickLow:30,chaseHurt:2,chaseLow:40}
 }
 const KINDS=RULES.kinds, PONDS=RULES.ponds, CARE=Object.fromEntries(RULES.care.map(c=>[c.id,c]))
-const LOOK=document.documentElement.dataset.look||''
+const LOOK=document.documentElement.dataset.look||'',ROUND=LOOK=='b'||LOOK=='c' // ROUND：按钮收在池子四角
 const KEY='hejian.pond.v1', SOUND='hejian.sound', $=id=>document.getElementById(id), now=()=>Date.now()
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), num=(v,d,a,b)=>typeof v=='number'&&isFinite(v)?clamp(v,a,b):d
 const {sin,cos,PI,hypot,atan2,random,floor,round,max,min}=Math, tau=PI*2, sum=(a,f)=>a.reduce((t,x,i)=>t+f(x,i),0)
@@ -585,7 +587,7 @@ function render(){
   if(!LOOK)$('stats').innerHTML=`<div class="${s.water<RULES.dirty?'bad':''}">水质<b>${round(s.water)}%</b>${bar(s.water)}</div>
 <div class="${n&&health<60?'bad':''}">健康<b>${n?health+'%':'—'}</b>${bar(health)}</div>
 <div>天气<b>${raining()?'细雨':'晴朗'}</b></div><div>${n} 尾鱼<b>${u}/${cap}</b>${bar(u/cap*100)}</div><div class="${sick?'bad':''}">病 / 亡<b>${sick} / ${s.dead}</b></div>`
-  else $('stats').innerHTML=cell('水质',round(s.water)+'%',s.water,s.water<RULES.dirty)+cell('健康',n?health+'%':'—',health,n&&health<60)+cell('鱼',`${u}/${cap}`,u/cap*100)+(LOOK=='a'?cell(sick?'生病':'天气',sick?sick+' 尾':raining()?'细雨':'晴朗',null,sick):'')
+  else $('stats').innerHTML=cell('水质',round(s.water)+'%',s.water,s.water<RULES.dirty)+cell('健康',n?health+'%':'—',health,n&&health<60)+cell('鱼',`${u}/${cap}`,u/cap*100)+(LOOK!='b'?cell(sick?'生病':'天气',sick?sick+' 尾':raining()?'细雨':'晴朗',null,sick):'')
   $('gear').innerHTML=RULES.care.filter(c=>c.days&&working(c.id)).map(c=>`<span>${itemPic(c.id)}${roughly(s.gear[c.id]-now())}</span>`).join('')
   if(!intro&&newsNow&&newsNow!=newsKey())rollNews(true)
   const h=$('hint');let act=null,bad=s.water<RULES.dirty,say
@@ -596,6 +598,7 @@ function render(){
   else if(sick)act='care',bad=true,say=sick+' 尾鱼病了，点这里用药'
   else say=hungry?hungry+' 尾饿了，点水面喂食':`都吃饱了，${until(nextMeal())} 后再喂`
   if(LOOK=='b'&&!act&&!ui.feedOpen&&!bad)say=n&&hungry?hungry+' 尾饿了':`${until(nextMeal())} 后再喂`
+  const calm=LOOK=='c'&&!act&&!ui.feedOpen&&!bad;h.hidden=calm;$('meal').innerHTML=!calm?'':hungry?hungry+' 尾饿了':until(nextMeal())+' 后' // 平时写在喂食按钮上，有事才另外提示
   h.innerHTML=say;$('app').classList.toggle('call',!!act||ui.feedOpen);h.className=(bad?'bad':'')+(act?' act':'');h.onclick=act?()=>openPanel(act):null
   $('kCare').classList.toggle('dot',!!sick||s.water<RULES.dirty)
 }
@@ -737,7 +740,7 @@ function fishList(){
   const bad=bullied(),list=s.fish.map((f,i)=>({f,b:bad[i]})).sort((x,y)=>ill(y.f)-ill(x.f)||x.f.type-y.f.type||y.f.length-x.f.length),sick=s.fish.filter(ill).length,n=bad.filter(x=>x).length
   if(!list.length)return'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'
   return`<p class="note first">${s.fish.length} 尾鱼，占 ${used()} / ${capacity()} 位。${sick?`${sick} 尾生病。`:'都没有生病。'}${n?`${n} 尾被追咬。`:''}</p>${sick||n?`<button class="more" data-go="care">${sick?'去用药':'去放躲避屋'}</button>`:''}
-<div class="list">${list.map(({f,b})=>{const K=kind(f),no=cannotSell(f),g=weigh(f);return`<div class="row tap" role="button" tabindex="0" data-one="${s.fish.indexOf(f)}">${pic(f.type)}<div class="info"><b>${callIt(f)}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}<br>${f.length.toFixed(1)} cm · ${grams(g)}${LOOK=='b'?'<br>':' · '}健康 ${round(f.h)}%<span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span></div><small class="state">${ill(f)?'病了':hunger(f)>.5?'饿了':'饱着'}<br><span class="sep"> · </span>${no?ill(f)?'':no:'可以卖'}</small></div>`}).join('')}</div>
+<div class="list">${list.map(({f,b})=>{const K=kind(f),no=cannotSell(f),g=weigh(f);return`<div class="row tap" role="button" tabindex="0" data-one="${s.fish.indexOf(f)}">${pic(f.type)}<div class="info"><b>${callIt(f)}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}<br>${f.length.toFixed(1)} cm · ${grams(g)}${ROUND?'<br>':' · '}健康 ${round(f.h)}%<span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span></div><small class="state">${ill(f)?'病了':hunger(f)>.5?'饿了':'饱着'}<br><span class="sep"> · </span>${no?ill(f)?'':no:'可以卖'}</small></div>`}).join('')}</div>
 <p class="note">细条是体重，竖线是起收体重，填满就是长到最大。点一尾看资料。</p>`
 }
 const PANELS={
@@ -992,7 +995,7 @@ const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
 function measure(){ // 池子能用的上下范围
   const y=e=>$('foot').offsetTop+$(e).offsetTop // offset 不受开场滑入动画影响
-  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(LOOK=='b'?4:6),bottom:LOOK=='b'?y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?8:38):y(ui.feedOpen?'feed':'dock')-38}
+  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(ROUND?4:6),bottom:y(ui.feedOpen?'feed':'dock')-(LOOK=='b'&&ui.feedOpen?8:38)}
   if(view.bottom-view.top<150)view.top=view.bottom-150
 }
 // 池子图：assets/ponds 里一张整图、一张水面遮罩。WATER 是量好的水面：中心，和 48 个方向上水边离中心多远（占图宽的比例）
@@ -1011,7 +1014,7 @@ function resize(){
   const top=back.top;for(const k of[back,top,back.cut]){k.width=c.width;k.height=c.height}
   const b=back.getContext('2d'),q=top.getContext('2d');b.scale(D,D);q.scale(D,D)
   // 整圈石头放进上下控件之间；右边留出侧边按钮
-  const pp=pondPicture(s.pond),w0=WATER[PONDS[s.pond].id],side=intro||LOOK=='b'?0:LOOK?52:44,k=min((view.bottom-view.top)/(1536*(RING.bottom-RING.top)),(W-side-(LOOK=='b'?22:8))/(1024*RING.w)),w=1024*k,h=1536*k
+  const pp=pondPicture(s.pond),w0=WATER[PONDS[s.pond].id],side=intro||ROUND?0:LOOK?52:44,k=min((view.bottom-view.top)/(1536*(RING.bottom-RING.top)),(W-side-(ROUND?22:8))/(1024*RING.w)),w=1024*k,h=1536*k
   const cx=min(W/2,(W-side)/2+max(0,(W-side-w*RING.w)/2-6)),x=cx-w/2,y=(view.top+view.bottom)/2-h*(RING.top+RING.bottom)/2
   area={cx:x+w*w0.cx,cy:y+h*w0.cy,r:w0.r,w};area.rx=(w0.r[0]+w0.r[24])/2*w;area.ry=(w0.r[12]+w0.r[36])/2*w
   const css=document.documentElement.style;css.setProperty('--cy',area.cy+'px');css.setProperty('--ring',w*RING.w+'px');css.setProperty('--right',(W<620?W-(LOOK=='a'?8:6):min(W-6,cx+w*RING.w/2+58))+'px');css.setProperty('--top',view.top+'px');css.setProperty('--low',H-view.bottom+'px')
@@ -1425,7 +1428,7 @@ function resume(){
   for(const f of s.fish){if(f.at)f.at=min(now(),f.at+d);if(f.rest>p)f.rest+=d}
 }
 function lock(){
-  if(live){save(true);writeBox(PAUSED,now())}live=false;endLesson();closePanel();closeFeed();intro=true;$('app').classList.add('opening');const i=$('intro');i.hidden=false;void i.offsetWidth;i.style.opacity=1;paintCloud()
+  if(live){save(true);writeBox(PAUSED,now())}live=false;endLesson();closePanel();closeFeed();intro=true;$('app').classList.add('opening');const i=$('intro');i.hidden=false;void i.offsetWidth;i.style.opacity=1;relayout();paintCloud()
 }
 // 右上角的刷新：先存好，再拿最新的版本
 let turning=false,sure=0
