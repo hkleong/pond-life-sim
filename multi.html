@@ -14,6 +14,7 @@ const S={
  ...Object.fromEntries(['rush','guard','sneak'].map(k=>['cue_'+k,[af({arena:undefined}),`startBout(s.fish[${k=='sneak'?2:0}],1);bout.ready=0;bout.b.mode='swim';const sb=stepBout;stepBout=(b,dt)=>{if(b.mode!='cue'){let i=0;while(b.mode!='cue'&&i++<900)sb(b,.03);b.over=0;b.intent='${k}';b.events=[{k:'cue'}];b.me.left=b.me.hp*.7;b.foe.left=b.foe.hp*.55}else if(b.cueT<b.see*.7)b.cueT+=dt}`]])),
  gold:[af(),"startBout(s.fish[0],1);bout.ready=0;setTimeout(()=>{bout.b.events.push({k:'clash',r:'good',gold:true,n:31,m:0,move:'dodge',intent:'rush'});stepBout=()=>{}},300)"],
  win:[af(),"startBout(s.fish[0],1);bout.b.over=1;finishBout()"],lose:[af(),"startBout(s.fish[2],1);bout.b.over=-1;finishBout()"],
+ cloudOut:[af(),"C.api={};ui.book='cloud';openPanel('book')"],cloudIn:[af(),"C.api={};C.user={uid:'x',name:'小鱼'};C.state='ok';C.at=Date.now()-6e5;keepBefore(mineText(),'mine');ui.book='cloud';openPanel('book')"],choose:[af(),"C.ask={data:JSON.stringify({...s,money:12345,fish:s.fish.concat(s.fish)})};openPanel('choose')"],wipe:[af(),"openPanel('wipe')"],
  book0:[mix({fish:[]}),"openPanel('book')"],empty:[mix({fish:[]}),''],
  ...Object.fromEntries([...Array(8)].map((_,i)=>['t'+i,[null,`teach(${i})`]])),intro:[null,0],
  many:[mix({pond:1,grown:[0,3,0,0,0],fish:[...Array(60)].map((_,i)=>({type:[4,4,11,4][i%4],length:10,grade:0,h:97,full:0,at:0}))}),''],koi24:[mix({grown:[3,0,0,0,0],fish:[...Array(28)].map((_,i)=>({type:i%4,length:12+i,grade:0,h:97,full:0,at:0}))}),'']}
