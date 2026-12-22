@@ -858,12 +858,14 @@ function buyFish(i){
   const f=makeFish(i,K.from,100,K.price),m=middle(),isLit=s.dex[i]>>f.grade&1;s.fish.push(f);count('buy');poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
   save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${s.money<RULES.foods[0].price&&sum(s.stock,x=>x)<8?'<small>饲料快没了，记得留点币买</small><br>':''}${tag(f.grade)}${isLit?'':`<br><small>${s.dex[i]==15?K.name+'四种品相集齐了，你是'+K.name+'大师':'图鉴新点亮一格'}</small>`}`,isLit?2600:3200)
 }
+function shelf(rare){
+  const card=(k,i)=>{const full=used()+k.room>capacity(),c=clash(i)
+    return`<div class="card ${k.rare?'rare':''}">${photo(i)}<div class="line"><strong>${k.name}</strong><small>占 ${k.room} 位</small></div><small class="say">${k.say}</small>${c?`<small class="clash">${c}</small>`:''}${full?'<button class="soft" data-go="pond">放不下，去扩建</button>':`<button class="buy" data-buy="${i}">${n0(k.price)} 币</button>`}</div>`}
+  return`<p class="note first">池里用了 ${used()} / ${capacity()} 位。${rare?'好品相的机会大一些，可是买到良品多半要亏。':'品相入池时揭晓：良品多半刚好回本，优品以上才明显赚。'}</p><div class="cards">${KINDS.map((k,i)=>!!k.rare==rare?card(k,i):'').join('')}</div>
+<p class="note">品相机会：${RULES.grades.map((g,j)=>g.name+' '+round((rare?RULES.rareOdds[j]:g.odds)*100)+'%').join('，')}。</p>`
+}
 const PAGE={
-  fish:()=>{const card=(k,i)=>{const full=used()+k.room>capacity(),c=clash(i)
-    return`<div class="card ${k.rare?'rare':''}">${photo(i)}<div class="line"><strong>${k.name}</strong><small>占 ${k.room} 位</small></div><small class="say">${k.say}</small>${c?`<small class="clash">${c}</small>`:''}${full?'<button class="soft" data-go="pond">放不下，去扩建</button>':`<button class="buy" data-buy="${i}">${n0(k.price)} 币</button>`}</div>`},odds=a=>RULES.grades.map((g,j)=>g.name+' '+round(a[j]*100)+'%').join('，'),part=x=>KINDS.map((k,i)=>!!k.rare==x?card(k,i):'').join('')
-  return`<p class="note first">池里用了 ${used()} / ${capacity()} 位。品相入池时揭晓：良品多半刚好回本，优品以上才明显赚。</p><div class="cards">${part(false)}</div>
-<p class="note">品相机会：${odds(oddsOf(0))}。</p>
-<h3>稀有鱼</h3><p class="note first">品相机会：${odds(RULES.rareOdds)}。好品相多一些，可是买到良品多半要亏。</p><div class="cards">${part(true)}</div>`},
+  fish:()=>shelf(false),rare:()=>shelf(true),
   food:()=>`<p class="note first">每包 20 份。</p><div class="list">${RULES.foods.map((f,i)=>item(f.id,f.name,f.say,`还有 ${s.stock[i]} 份`,`<button class="buy" data-food="${i}">${f.price} 币</button>`)).join('')}</div>`,
   care:()=>{const n=s.fish.filter(ill).length
     return`<p class="note first">${n?`池里有 ${n} 尾病鱼。${s.fish.some(f=>timeLeft(f)<Infinity)?'病鱼只能半价卖，玩的时候放着超过 25 分钟会死；你不在时不会。':'病鱼吃得少，只能半价卖。新手期不会死，早点学会用药。'}`:'现在没有病鱼。水质保持 60% 以上，鱼就少生病，卖价也好。'}</p><div class="list">${RULES.care.map(c=>item(c.id,c.name,c.say,c.days?(working(c.id)?`还剩 ${roughly(s.gear[c.id]-now())}，再买加 ${c.days} 天`:`管 ${c.days} 天，不会自动续`):c.id=='water'&&s.money<pondNow().fee?`平时 ${pondNow().fee} 币，不够就先收你有的`:'',c.id=='water'?`<button class="buy" data-water>${waterFee()} 币</button>`:`<button class="buy" data-care="${c.id}" ${c.cure&&!n?'disabled':''}>${c.cure&&!n?'用不上':c.price+' 币'}</button>`)).join('')}</div>`},
@@ -932,7 +934,7 @@ function fishList(){
 <p class="note">细条是体重，竖线是起收体重，填满就是长到最大。点一尾看资料。</p>`
 }
 const PANELS={
-  shop:{title:'小铺',html(a){ui.tab=a.tab||ui.tab;a.tab=null;return tabs([['fish','鱼苗'],['food','饲料']],ui.tab)+PAGE[ui.tab]()},
+  shop:{title:'小铺',html(a){ui.tab=a.tab||ui.tab;a.tab=null;return tabs([['fish','鱼苗'],['rare','稀有鱼'],['food','饲料']],ui.tab)+PAGE[ui.tab]()},
     bind:pageButtons},
   care:{title:'养护',html:()=>PAGE.care(),bind:pageButtons},
   pond:{title:'鱼塘',html:()=>PAGE.pond(),bind:pageButtons},
