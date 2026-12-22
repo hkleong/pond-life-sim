@@ -231,7 +231,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .feeding #news{display:none}
 @media(max-height:460px) and (orientation:landscape){#stats,.legal,#news{display:none}#side{gap:3px}#side button{height:42px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation-duration:.01s!important;transition-duration:.01s!important}#news p{animation:none!important;padding-left:12px}}
-.save.pick{box-shadow:0 0 0 2.5px var(--jade-2)}.save .tag{margin-left:6px;vertical-align:2px}.save .soft{width:100%;margin-top:4px}.cards+.note+.note{margin-top:4px}
+.save.advised{box-shadow:0 0 0 2.5px var(--jade-2)}.save .tag{margin-left:6px;vertical-align:2px}.save .soft{width:100%;margin-top:4px}.cards+.note+.note{margin-top:4px}
 :root:not([data-look]) .empty img,:root:not([data-look]) .sep{display:none}
 #panel .gift{height:32px;padding:0 11px;margin:0 2px 0 6px;border-radius:16px;position:relative;font-size:14px;font-weight:700;color:#5a3203;background:linear-gradient(180deg,#ffdf8d,var(--amber) 55%,#eda32c);box-shadow:0 2px 0 var(--amber-2)}#panel .gift:after{content:"";position:absolute;inset:-7px -4px}
 .feeding #toast{top:auto;bottom:calc(var(--low,240px) + 2px);transform:translateX(-50%);animation:none;z-index:6}
@@ -242,6 +242,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .one .fishpic{height:150px}.one .fishpic img{height:170%}.called{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px}.called h3{margin:0;font-size:22px;display:block}.called .soft{min-height:44px;padding:0 16px}.kindof{margin:0 0 12px;color:var(--ink-2);font-size:14px}.kindof .tag:first-child{margin-left:0}.one .bill{margin:14px 0}
 .rename{display:flex;gap:8px;margin:12px 0 8px}.rename input{flex:1;min-width:0;height:46px;border-radius:14px;border:2px solid var(--jade-2);background:#fff;color:var(--ink);font:700 18px/1 inherit;font-family:inherit;padding:0 13px}.rename .buy{min-width:84px;min-height:46px}
 .card .soft{margin-top:auto;min-height:46px;font-size:14px;padding:0 6px}
+#panel .gift+.x{margin-left:4px}
 </style></head><body>
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
@@ -277,7 +278,7 @@ const PICS={"shop": ["angelfish", "arowana", "betta", "catfish", "discus", "gupp
 /* 五个池子的水面形状，按图量出来的 */
 const WATER={"courtyard":{"cx":0.4839,"cy":0.4902,"r":[0.193,0.188,0.187,0.192,0.211,0.26,0.329,0.381,0.411,0.434,0.45,0.457,0.459,0.456,0.445,0.421,0.389,0.361,0.334,0.309,0.29,0.275,0.266,0.261,0.259,0.261,0.263,0.266,0.267,0.27,0.277,0.285,0.292,0.306,0.347,0.409,0.447,0.455,0.449,0.432,0.406,0.377,0.348,0.322,0.289,0.248,0.218,0.203]},"deep":{"cx":0.4897,"cy":0.4827,"r":[0.233,0.233,0.238,0.251,0.277,0.314,0.352,0.386,0.417,0.441,0.454,0.461,0.463,0.458,0.447,0.431,0.406,0.373,0.341,0.314,0.293,0.277,0.262,0.251,0.247,0.25,0.259,0.273,0.29,0.31,0.331,0.352,0.374,0.4,0.428,0.453,0.465,0.464,0.454,0.433,0.403,0.373,0.344,0.318,0.292,0.267,0.247,0.236]},"rock":{"cx":0.4907,"cy":0.4997,"r":[0.249,0.245,0.245,0.25,0.269,0.304,0.338,0.366,0.393,0.418,0.437,0.45,0.454,0.449,0.435,0.415,0.386,0.353,0.323,0.301,0.282,0.268,0.259,0.254,0.253,0.254,0.258,0.264,0.273,0.287,0.31,0.339,0.368,0.395,0.416,0.434,0.448,0.451,0.444,0.422,0.392,0.36,0.329,0.306,0.289,0.274,0.263,0.255]},"plant":{"cx":0.4858,"cy":0.4925,"r":[0.204,0.211,0.225,0.245,0.268,0.295,0.327,0.358,0.387,0.412,0.431,0.44,0.442,0.436,0.419,0.393,0.361,0.328,0.297,0.275,0.26,0.249,0.243,0.238,0.236,0.237,0.242,0.25,0.261,0.275,0.294,0.322,0.353,0.385,0.414,0.434,0.443,0.443,0.435,0.413,0.384,0.352,0.318,0.285,0.253,0.226,0.208,0.202]},"tropic":{"cx":0.4854,"cy":0.5049,"r":[0.193,0.194,0.199,0.214,0.251,0.301,0.341,0.371,0.397,0.42,0.437,0.446,0.447,0.442,0.429,0.405,0.374,0.341,0.315,0.295,0.278,0.264,0.254,0.249,0.248,0.249,0.254,0.262,0.271,0.281,0.289,0.294,0.304,0.332,0.38,0.421,0.438,0.441,0.435,0.419,0.394,0.365,0.335,0.303,0.265,0.232,0.211,0.198]}}
 /* 登录和云存档的网站配置，是公开的；null 就是不开 */
-const CLOUD={"apiKey":"AIzaSyB8sXYISMV_K2AstsC89Lllifw3vtU3_OI","authDomain":"chillkoi.firebaseapp.com","projectId":"chillkoi","storageBucket":"chillkoi.firebasestorage.app","messagingSenderId":"524799604421","appId":"1:524799604421:web:abe750d29b811d284062ac"},CLOUD_FILE='./cloud.js?v=27b5dec97f'
+const CLOUD=null,CLOUD_FILE='./cloud.js?v=27b5dec97f'
 /* 只有旧网址有：搬去的新网址 */
 const GO=location.hostname=='hkleong.github.io'?'https://chillkoi.web.app/':''
 </script>
@@ -685,7 +686,7 @@ const PAGE={
 <p class="note">品相机会：${RULES.grades.map(g=>g.name+' '+round(g.odds*100)+'%').join('，')}。</p>`,
   food:()=>`<p class="note first">每包 20 份。</p><div class="list">${RULES.foods.map((f,i)=>item(f.id,f.name,f.say,`还有 ${s.stock[i]} 份`,`<button class="buy" data-food="${i}">${f.price} 币</button>`)).join('')}</div>`,
   care:()=>{const n=s.fish.filter(ill).length
-    return`<p class="note first">${n?`池里有 ${n} 尾病鱼。病鱼吃得少，治好才能卖。`:'现在没有病鱼。水质保持 60% 以上，鱼就少生病。'}</p><div class="list">${RULES.care.map(c=>item(c.id,c.name,c.say,c.days?(working(c.id)?`正在用，还剩 ${lasts(c.id)}，再买多 ${c.days} 天`:`管 ${c.days} 天，不会自动续`):c.id=='water'&&s.money<pondNow().fee?`平时 ${pondNow().fee} 币，不够就先收你有的`:'',c.id=='water'?`<button class="buy" data-water>${waterFee()} 币</button>`:`<button class="buy" data-care="${c.id}" ${c.cure&&!n?'disabled':''}>${c.cure&&!n?'用不上':c.price+' 币'}</button>`)).join('')}</div>`},
+    return`<p class="note first">${n?`池里有 ${n} 尾病鱼。病鱼吃得少，治好才能卖。`:'现在没有病鱼。水质保持 60% 以上，鱼就少生病。'}</p><div class="list">${RULES.care.map(c=>item(c.id,c.name,c.say,c.days?(working(c.id)?`还剩 ${roughly(s.gear[c.id]-now())}，再买加 ${c.days} 天`:`管 ${c.days} 天，不会自动续`):c.id=='water'&&s.money<pondNow().fee?`平时 ${pondNow().fee} 币，不够就先收你有的`:'',c.id=='water'?`<button class="buy" data-water>${waterFee()} 币</button>`:`<button class="buy" data-care="${c.id}" ${c.cure&&!n?'disabled':''}>${c.cure&&!n?'用不上':c.price+' 币'}</button>`)).join('')}</div>`},
   pond:()=>PONDS.map((p,i)=>{const own=s.own.includes(i),here=s.pond==i,g=s.grown[i],cost=RULES.expand.price[g],fits=used()<=capacity(i)
     return`<div class="pond ${here?'here':''}"><img alt="" src="assets/ponds/${p.id}-small.webp"><div class="info"><b>${p.name}${here?'<span class="tag g1">正在用</span>':''}</b><br>${p.say}<br><i>容量 ${capacity(i)} 位 · 换水 ${p.fee} 币${own?` · 扩建 ${g}/${RULES.expand.price.length}`:''}</i>
 <div class="acts">${own?(here?'':`<button class="buy" data-move="${i}" ${fits?'':'disabled'}>${fits?'搬过去':'装不下现在的鱼'}</button>`)+(cost?`<button class="${here?'buy':'soft'}" data-grow="${i}">扩建 +${RULES.expand.room} 位 · ${cost} 币</button>`:'<small>已扩到最大</small>'):`<button class="buy" data-pond="${i}">${p.price} 币</button>`}</div></div></div>`}).join('')+'<p class="note">买过的池子一直是你的，可以随时免费搬来搬去，扩建也会留着。</p>'
@@ -1274,7 +1275,7 @@ function restore(box=BEFORE){
   const now=mineText();if(!keepBefore(now,'mine'))return;if(adopt(b.data)){touched();toast('找回来了，刚才那份也留着')}
 }
 const when=t=>{if(!t)return'不知道';const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getMonth()+1} 月 ${d.getDate()} 日 ${p(d.getHours())}:${p(d.getMinutes())}`}
-const saveCard=(who,d,k,pick=0)=>`<div class="save ${pick>0?'pick':''}"><b>${who}</b>${pick>0?'<span class="tag g1">推荐</span>':''}<div><span>虚拟币</span><b>${n0(num(d.money,0,0,1e12))}</b></div><div><span>鱼</span><b>${min(200,d.fish.length)} 尾</b></div><div><span>最后玩</span><b>${d.starter?'还没玩过':when(lastPlayed(d))}</b></div><button class="${pick<0?'soft':'buy'}" data-use="${k}" ${pick<0?'data-less':''}>用这份</button></div>`
+const saveCard=(who,d,k,pick=0)=>`<div class="save ${pick>0?'advised':''}"><b>${who}</b>${pick>0?'<span class="tag g1">推荐</span>':''}<div><span>虚拟币</span><b>${n0(num(d.money,0,0,1e12))}</b></div><div><span>鱼</span><b>${min(200,d.fish.length)} 尾</b></div><div><span>最后玩</span><b>${d.starter?'还没玩过':when(lastPlayed(d))}</b></div><button class="${pick<0?'soft':'buy'}" data-use="${k}" ${pick<0?'data-less':''}>用这份</button></div>`
 const inside=d=>`${n0(num(d.money,0,0,1e12))} 币、${min(200,d.fish.length)} 尾鱼`
 PANELS.choose={title:'用哪一份存档？',html(){
     const mv=C.move,o=openSave(mv?mv.data:C.ask?.data);if(!o)return'<div class="empty">已经处理好了</div>'

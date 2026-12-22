@@ -206,8 +206,9 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .pop{position:absolute;top:32%;font-size:23px;color:#fff;text-shadow:0 2px 0 #0a3a3d,0 0 7px #0008;animation:float 1s forwards}.pop.me{left:24%}.pop.foe{left:72%}.pop.big{font-size:36px;color:#ffe08a}
 @keyframes float{from{transform:translateY(14px) scale(.7);opacity:0}25%{transform:none;opacity:1}to{transform:translateY(-46px);opacity:0}}
 #bout .cue{position:absolute;left:50%;top:calc(var(--sat) + 134px);transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 18px;border-radius:19px;background:#063b40d9;color:#fff;font-weight:700;font-size:18px;text-align:center}#bout .cue:empty{display:none}
-.cue.rush{background:#b5402ae6}.cue.guard{background:#1d6fb0e6}.cue.sneak{background:#7a3fb0e6}.cue.gold{background:#c98414}.cue.good{background:#14805f}.cue.bad{background:#5d4a44e6}
-.dial{position:absolute;left:50%;bottom:calc(var(--sab) + 142px);width:112px;height:112px;margin-left:-56px;opacity:0;transition:opacity .12s}.open .dial{opacity:1}.dial svg{width:100%;height:100%}.dial .gold{stroke:#ffd064;stroke-width:15;opacity:.42}.dial .run{stroke:#fff;stroke-width:5}.dial .hot{stroke:#ffb21f;stroke-width:8}
+/* 提示条的颜色，就是该按的那个按钮的颜色 */
+#bout .cue.rush{background:#6b3fae}#bout .cue.guard{background:#d1452a}#bout .cue.sneak{background:#1f6ca8}#bout .cue.gold{background:#b36f05}#bout .cue.good{background:#14805f}#bout .cue.bad{background:#5d4a44}
+.dial{position:absolute;left:50%;bottom:calc(var(--sab) + 142px);width:112px;height:112px;margin-left:-56px;opacity:0;transition:opacity .12s}.open .dial{opacity:1}.dial svg{width:100%;height:100%}.dial svg{filter:drop-shadow(0 0 2px #022a) drop-shadow(0 0 1px #022)}.dial .gold{stroke:#ffc02e;stroke-width:17;opacity:.92}.dial .run{stroke:#fff;stroke-width:5}.dial .hot{stroke:#fff;stroke-width:9}
 .moves{position:absolute;left:12px;right:12px;bottom:calc(max(var(--sab) - 6px,0px) + 14px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:auto}
 .moves button{height:104px;border-radius:24px;color:#fff;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;filter:saturate(.45) brightness(.8);transition:filter .12s;touch-action:none}.open .moves button{filter:none}
 .moves svg{width:32px;height:32px;stroke-width:2.6}.moves b{font-size:20px}.moves small{font-size:12px;opacity:.95}
@@ -230,6 +231,18 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .feeding #news{display:none}
 @media(max-height:460px) and (orientation:landscape){#stats,.legal,#news{display:none}#side{gap:3px}#side button{height:42px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation-duration:.01s!important;transition-duration:.01s!important}#news p{animation:none!important;padding-left:12px}}
+.save.advised{box-shadow:0 0 0 2.5px var(--jade-2)}.save .tag{margin-left:6px;vertical-align:2px}.save .soft{width:100%;margin-top:4px}.cards+.note+.note{margin-top:4px}
+:root:not([data-look]) .empty img,:root:not([data-look]) .sep{display:none}
+#panel .gift{height:32px;padding:0 11px;margin:0 2px 0 6px;border-radius:16px;position:relative;font-size:14px;font-weight:700;color:#5a3203;background:linear-gradient(180deg,#ffdf8d,var(--amber) 55%,#eda32c);box-shadow:0 2px 0 var(--amber-2)}#panel .gift:after{content:"";position:absolute;inset:-7px -4px}
+.feeding #toast{top:auto;bottom:calc(var(--low,240px) + 2px);transform:translateX(-50%);animation:none;z-index:6}
+#toast small{font-weight:600;font-size:13.5px;color:#ffe9b0}
+.dexrank .grow{display:block;margin:9px 0 7px;height:7px;background:#0005}.dexrank .many{font-weight:700;font-size:17px;margin-left:auto}
+.dex .none .photo,.dex .none .fishpic{filter:grayscale(1) opacity(.45)}.dex .four{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.dex .four .tag{margin:0;padding:0;text-align:center;font-size:12px}.tag.off{background:#e6dcc4;color:#857a62}.dex .master{display:block;margin-top:6px;font-weight:700;color:#a35b06}
+.row.tap{cursor:pointer}
+.one .fishpic{height:150px}.one .fishpic img{height:170%}.called{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px}.called h3{margin:0;font-size:22px;display:block}.called .soft{min-height:44px;padding:0 16px}.kindof{margin:0 0 12px;color:var(--ink-2);font-size:14px}.kindof .tag:first-child{margin-left:0}.one .bill{margin:14px 0}
+.rename{display:flex;gap:8px;margin:12px 0 8px}.rename input{flex:1;min-width:0;height:46px;border-radius:14px;border:2px solid var(--jade-2);background:#fff;color:var(--ink);font:700 18px/1 inherit;font-family:inherit;padding:0 13px}.rename .buy{min-width:84px;min-height:46px}
+.card .soft{margin-top:auto;min-height:46px;font-size:14px;padding:0 6px}
+#panel .gift+.x{margin-left:4px}
 
 /* 两个方向共用：面板里的列表、卡片、按钮、分页同一套 */
 #panel h2{font-size:22px}#panel .x{width:44px;height:44px;margin:-6px -6px -6px 6px}
@@ -303,7 +316,7 @@ const PICS={"shop": ["angelfish", "arowana", "betta", "catfish", "discus", "gupp
 /* 五个池子的水面形状，按图量出来的 */
 const WATER={"courtyard":{"cx":0.4839,"cy":0.4902,"r":[0.193,0.188,0.187,0.192,0.211,0.26,0.329,0.381,0.411,0.434,0.45,0.457,0.459,0.456,0.445,0.421,0.389,0.361,0.334,0.309,0.29,0.275,0.266,0.261,0.259,0.261,0.263,0.266,0.267,0.27,0.277,0.285,0.292,0.306,0.347,0.409,0.447,0.455,0.449,0.432,0.406,0.377,0.348,0.322,0.289,0.248,0.218,0.203]},"deep":{"cx":0.4897,"cy":0.4827,"r":[0.233,0.233,0.238,0.251,0.277,0.314,0.352,0.386,0.417,0.441,0.454,0.461,0.463,0.458,0.447,0.431,0.406,0.373,0.341,0.314,0.293,0.277,0.262,0.251,0.247,0.25,0.259,0.273,0.29,0.31,0.331,0.352,0.374,0.4,0.428,0.453,0.465,0.464,0.454,0.433,0.403,0.373,0.344,0.318,0.292,0.267,0.247,0.236]},"rock":{"cx":0.4907,"cy":0.4997,"r":[0.249,0.245,0.245,0.25,0.269,0.304,0.338,0.366,0.393,0.418,0.437,0.45,0.454,0.449,0.435,0.415,0.386,0.353,0.323,0.301,0.282,0.268,0.259,0.254,0.253,0.254,0.258,0.264,0.273,0.287,0.31,0.339,0.368,0.395,0.416,0.434,0.448,0.451,0.444,0.422,0.392,0.36,0.329,0.306,0.289,0.274,0.263,0.255]},"plant":{"cx":0.4858,"cy":0.4925,"r":[0.204,0.211,0.225,0.245,0.268,0.295,0.327,0.358,0.387,0.412,0.431,0.44,0.442,0.436,0.419,0.393,0.361,0.328,0.297,0.275,0.26,0.249,0.243,0.238,0.236,0.237,0.242,0.25,0.261,0.275,0.294,0.322,0.353,0.385,0.414,0.434,0.443,0.443,0.435,0.413,0.384,0.352,0.318,0.285,0.253,0.226,0.208,0.202]},"tropic":{"cx":0.4854,"cy":0.5049,"r":[0.193,0.194,0.199,0.214,0.251,0.301,0.341,0.371,0.397,0.42,0.437,0.446,0.447,0.442,0.429,0.405,0.374,0.341,0.315,0.295,0.278,0.264,0.254,0.249,0.248,0.249,0.254,0.262,0.271,0.281,0.289,0.294,0.304,0.332,0.38,0.421,0.438,0.441,0.435,0.419,0.394,0.365,0.335,0.303,0.265,0.232,0.211,0.198]}}
 /* 登录和云存档的网站配置，是公开的；null 就是不开 */
-const CLOUD={"apiKey":"AIzaSyB8sXYISMV_K2AstsC89Lllifw3vtU3_OI","authDomain":"chillkoi.firebaseapp.com","projectId":"chillkoi","storageBucket":"chillkoi.firebasestorage.app","messagingSenderId":"524799604421","appId":"1:524799604421:web:abe750d29b811d284062ac"},CLOUD_FILE='./cloud.js?v=68b8169b95'
+const CLOUD=null,CLOUD_FILE='./cloud.js?v=27b5dec97f'
 /* 只有旧网址有：搬去的新网址 */
 const GO=location.hostname=='hkleong.github.io'?'https://chillkoi.web.app/':''
 </script>
@@ -391,11 +404,11 @@ function load(){
     if(raw&&old?.log&&!old.v&&!localStorage.getItem(KEY+'.backup1'))localStorage.setItem(KEY+'.backup1',raw)}catch{}
   if(!old||typeof old!='object'||!Array.isArray(old.fish)){
     isNew=!raw
-    return{...fresh(),starter:1,played:0,money:200,water:96,stock:[30,5,0,0,0],dead:0,sold:0,earned:0,log:[],fish:[[0,20],[1,13],[2,14],[0,15],[3,16]].map(([t,l])=>makeFish(t,l,98))}
+    return{...fresh(),starter:1,played:0,money:200,water:96,stock:[30,5,0,0,0],dead:0,sold:0,earned:0,log:[],dex:KINDS.map(()=>0),fish:[[0,20],[1,13],[2,14],[0,15],[3,16]].map(([t,l])=>makeFish(t,l,98))}
   }
   const f=fresh(),big=1e12,own=Array.isArray(old.own)?old.own.filter(i=>PONDS[i]):[],b=old.book&&typeof old.book=='object'?old.book:{}
   if(!own.includes(0))own.unshift(0)
-  return{...old, // 旧存档：币、饲料、鱼一样不少，只补上新字段
+  const d={...old, // 旧存档：币、饲料、鱼一样不少，只补上新字段
     v:2,starter:old.starter?1:undefined,played:num(old.played,0,0,now()+6e4),pond:own.includes(old.pond)?old.pond:0,own:[...new Set(own)],grown:PONDS.map((_,i)=>num(old.grown?.[i],0,0,RULES.expand.price.length)|0),
     gear:Object.fromEntries(RULES.care.filter(c=>c.days).map(c=>[c.id,num(old.gear?.[c.id],0,0,now()+DAY*60)])),tick:num(old.tick,f.tick,0,now()),
     book:{since:num(b.since,f.book.since,0,now()),spend:Object.fromEntries(Object.keys(f.book.spend).map(k=>[k,num(b.spend?.[k],0,0,big)])),sale:num(b.sale,0,0,big),prize:num(b.prize,0,0,big),gift:num(b.gift,0,0,big),
@@ -406,11 +419,20 @@ function load(){
     stock:RULES.foods.map((_,i)=>num(old.stock?.[i],0,0,1e9)),log:Array.isArray(old.log)?old.log.filter(l=>l&&typeof l.fish=='string').map(l=>({t:num(l.t,0,0,1e15),fish:l.fish.slice(0,20),g:num(l.g,0,0,1e6),coins:num(l.coins,0,0,1e9)})).slice(-5):[],
     fish:old.fish.filter(f=>f&&typeof f=='object').slice(0,200).map(f=>{const type=num(f.type|0,0,0,KINDS.length-1);return{...f,type,h:num(f.h,98,1,100),length:num(f.length,10,1,KINDS[type].max),
       grade:Number.isInteger(f.grade)?clamp(f.grade,0,RULES.grades.length-1):rollGrade(),full:num(f.full,0,0,1),at:num(f.at,0,0,1e15),quick:num(f.quick,1,1,9),sick:f.sick?1:0,cost:num(f.cost,null,0,big),
-        ...(RULES.arena.types.includes(type)?{tr:[0,1,2].map(i=>num(f.tr?.[i],0,0,RULES.arena.top)|0),rest:num(f.rest,0,0,now()+36e5),won:num(f.won,0,0,1e9)|0}:{})}})}
+        ...(RULES.arena.types.includes(type)?{tr:[0,1,2].map(i=>num(f.tr?.[i],0,0,RULES.arena.top)|0),rest:num(f.rest,0,0,now()+36e5),won:num(f.won,0,0,1e9)|0}:{}),name:typeof f.name=='string'&&f.name.trim()?[...f.name.trim()].slice(0,8).join(''):undefined}})}
+  d.dex=readDex(d,old.dex);return d
 }
+// 图鉴：每种鱼记四种品相，1、2、4、8 各一格。池里现有的、成交和日记里写着的都算
+function readDex(d,was){
+  const x=KINDS.map((_,i)=>num(was?.[i],0,0,15)|0),G=RULES.grades
+  for(const f of d.fish)x[f.type]|=1<<f.grade
+  KINDS.forEach((k,i)=>G.forEach((q,j)=>{if(d.log.some(l=>l.fish==k.name+q.name)||d.diary.some(l=>l.x.startsWith(`卖出${k.name}${q.name}，`)||l.x==`带回一尾${k.name}，${q.name}`))x[i]|=1<<j}))
+  return x
+}
+
 let s=load()
 // auto：时间流逝之类自己发生的保存；玩家动手的才算一次改动
-function save(auto){if(!auto){s.played=now();delete s.starter}try{localStorage.setItem(KEY,JSON.stringify(s));storageOk=true}catch{if(storageOk)toast('浏览器没法保存进度，请允许本站存储');storageOk=false}if(!auto)touched()}
+function save(auto){for(const f of s.fish)s.dex[f.type]|=1<<f.grade;if(!auto){s.played=now();delete s.starter}try{localStorage.setItem(KEY,JSON.stringify(s));storageOk=true}catch{if(storageOk)toast('浏览器没法保存进度，请允许本站存储');storageOk=false}if(!auto)touched()}
 // 文字里的名字全来自本文件的数值表，日记和成交显示前仍转义
 const safe=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
 const note=(k,x)=>{s.diary=[...s.diary,{t:now(),k,x}].slice(-60)}
@@ -581,7 +603,7 @@ const portrait=[] // 池里各种鱼的小像，图片解码后生成
 const pic=type=>`<span class="fishpic"><img alt="" src="${portrait[type]||ART.koi[type]}"></span>`
 const photo=type=>hasPic('shop',KINDS[type].id)?`<span class="photo"><img alt="${KINDS[type].full}" src="assets/shop/${KINDS[type].id}.webp" data-type="${type}"></span>`:pic(type)
 const tag=g=>`<span class="tag g${g}">${RULES.grades[g].name}</span>`
-const nameOf=f=>kind(f).full
+const nameOf=f=>f.name?safe(f.name):kind(f).full
 const n0=n=>round(n).toLocaleString('en-US')
 
 /* ───────── 顶栏、播报 ───────── */
@@ -592,10 +614,15 @@ function render(){
   $('coins').textContent=n0(s.money)
   const bar=v=>`<span class="meter"><i style="width:${v}%"></i></span>`
   const cell=(name,v,p,bad)=>`<div class="${bad?'bad':''}"><span>${name}</span><b>${v}</b>${p==null?'':bar(p)}</div>`
-  $('stats').innerHTML=cell('水质',round(s.water)+'%',s.water,s.water<RULES.dirty)+cell('健康',n?health+'%':'—',health,n&&health<60)+cell('鱼',`${u}/${cap}`,u/cap*100)+(LOOK=='a'?cell(sick?'生病':'天气',sick?sick+' 尾':raining()?'细雨':'晴朗',null,sick):'')
-  $('gear').innerHTML=RULES.care.filter(c=>c.days&&working(c.id)).map(c=>`<span>${itemPic(c.id)}${lasts(c.id)}</span>`).join('')
+  if(!LOOK)$('stats').innerHTML=`<div class="${s.water<RULES.dirty?'bad':''}">水质<b>${round(s.water)}%</b>${bar(s.water)}</div>
+<div class="${n&&health<60?'bad':''}">健康<b>${n?health+'%':'—'}</b>${bar(health)}</div>
+<div>天气<b>${raining()?'细雨':'晴朗'}</b></div><div>${n} 尾鱼<b>${u}/${cap}</b>${bar(u/cap*100)}</div><div class="${sick?'bad':''}">病 / 亡<b>${sick} / ${s.dead}</b></div>`
+  else $('stats').innerHTML=cell('水质',round(s.water)+'%',s.water,s.water<RULES.dirty)+cell('健康',n?health+'%':'—',health,n&&health<60)+cell('鱼',`${u}/${cap}`,u/cap*100)+(LOOK=='a'?cell(sick?'生病':'天气',sick?sick+' 尾':raining()?'细雨':'晴朗',null,sick):'')
+  $('gear').innerHTML=RULES.care.filter(c=>c.days&&working(c.id)).map(c=>`<span>${itemPic(c.id)}${roughly(s.gear[c.id]-now())}</span>`).join('')
+  if(!intro&&newsNow&&newsNow!=newsKey())rollNews(true)
   const h=$('hint');let act=null,bad=s.water<RULES.dirty,say
-  if(!n)act='shop',say='池子空着，去小铺带几尾鱼回家'
+  if(!ui.feedOpen&&C.later&&(C.ask||C.move))act='choose',bad=true,say='有两份存档，点这里选一份'
+  else if(!n)act='shop',say='池子空着，去小铺带几尾鱼回家'
   else if(ui.feedOpen)[say,bad]=renderFeed()
   else if(bad)act='care',say='水太浑了，点这里换水'
   else if(sick)act='care',bad=true,say=sick+' 尾鱼病了，点这里用药'
@@ -607,6 +634,7 @@ function render(){
 // 倒数：页面上带 data-until 的地方每秒更新
 const clock=ms=>{const t=max(0,Math.ceil(ms/1000)),d=floor(t/86400),h=floor(t/3600)%24,p=n=>String(n).padStart(2,'0'),m=floor(t/60)%60;return(d?d+' 天 ':'')+(d||h?h+':'+p(m):m)+':'+p(t%60)}
 const until=t=>`<span class="num" data-until="${t}">${clock(t-now())}</span>`
+const roughly=ms=>{const m=max(1,Math.ceil(ms/6e4));return m>=1440?round(m/1440)+' 天':m>=60?round(m/60)+' 小时':m+' 分钟'}
 const lasts=id=>until(s.gear[id])
 const nextPrice=()=>(slot()+1)*RULES.market.ms
 const nextMeal=()=>min(...s.fish.map(f=>f.at+(f.full-.5)*RULES.hungryAgain/(f.quick||1)))
@@ -615,20 +643,22 @@ const mine=()=>[...new Set(s.fish.map(f=>f.type))].sort((a,b)=>a-b)
 function news(){
   const show=mine().length?mine():[0,1,2,3],m=show.slice(0,6).map(i=>{const c=change(i);return`<em>${KINDS[i].name} ${round(KINDS[i].per*quote(i)*100)} 币/百克 <b class="${c.cls}">${c.text}</b></em>`})
   const sales=s.log.slice(-3).reverse().map(l=>`<em>${ago(l.t)}，你卖出一尾${safe(l.fish)}，${grams(num(l.g,0,0,1e6))}，得 ${n0(num(l.coins,0,0,1e9))} 币</em>`)
-  const best=show.slice().sort((a,b)=>quote(b)-quote(a))[0],sick=s.fish.filter(ill).length,scared=bullied().filter(x=>x).length,own=[]
+  const best=show.slice().sort((a,b)=>change(b).d-change(a).d)[0],sick=s.fish.filter(ill).length,scared=bullied().filter(x=>x).length,own=[]
   if(sick)own.push(`<em>池里有 ${sick} 尾病鱼，「养护」里有药</em>`)
   if(scared&&!working('house'))own.push(`<em>有 ${scared} 尾鱼被追咬，放一间躲避屋会好些</em>`)
   if(s.water<RULES.murky)own.push('<em>池水偏浑，记得换水</em>')
   const bout=s.diary.filter(d=>d.k=='arena').at(-1);if(bout&&now()-bout.t<36e5)own.push(`<em>斗鱼场：${ago(bout.t)}，${safe(bout.x)}</em>`)
   for(const c of RULES.care)if(c.days&&working(c.id)&&s.gear[c.id]-now()<6*36e5)own.push(`<em>${c.name}还能用 ${lasts(c.id)}</em>`)
-  return[...own,...sales.slice(0,1),'<em>今日鱼价</em>',...m,`<em>${raining()?'池上下着细雨，'+(working('air')?'有增氧机，鱼照常吃':'鱼的胃口小一些'):'池上天晴，鱼的胃口正好'}</em>`,`<em>眼下${KINDS[best].name}行情最好</em>`,...sales.slice(1),...(sales.length?[]:['<em>本池还没有成交</em>'])].join('')
+  return[...own,...sales.slice(0,1),'<em>眼下鱼价</em>',...m,`<em>${raining()?'池上下着细雨，'+(working('air')?'有增氧机，鱼照常吃':'鱼的胃口小一些'):'池上天晴，鱼的胃口正好'}</em>`,...(change(best).d>0?[`<em>${KINDS[best].name}涨得最多</em>`]:[]),...sales.slice(1),...(sales.length?[]:['<em>本池还没有成交</em>'])].join('')
 }
 const ago=t=>{const m=floor((now()-t)/60000);return m<1?'刚刚':m<60?m+' 分钟前':m<1440?floor(m/60)+' 小时前':floor(m/1440)+' 天前'}
-function rollNews(restart){const p=$('line');p.innerHTML=news();p.style.animationDuration=max(14,p.offsetWidth/62)+'s';if(restart){p.style.animationName='none';void p.offsetWidth;p.style.animationName=''}}
+let newsNow=''
+const newsKey=()=>[slot(),raining(),s.fish.filter(ill).length,s.water<RULES.murky,bullied().filter(x=>x).length>0&&!working('house')].join()
+function rollNews(restart){const p=$('line');newsNow=newsKey();p.innerHTML=news();p.style.animationDuration=max(14,p.offsetWidth/62)+'s';if(restart){p.style.animationName='none';void p.offsetWidth;p.style.animationName=''}}
 $('line').addEventListener('animationiteration',()=>rollNews())
 
 /* ───────── 投喂面板 ───────── */
-const ui={feedOpen:false,food:0,big:false,q:3,spot:null,tab:'fish',book:'money',all:false}
+const ui={feedOpen:false,food:0,big:false,q:3,spot:null,tab:'fish',book:'money',all:false,auto:true,list:'pool'}
 function openFeed(){
   if(ui.feedOpen)return
   ui.feedOpen=true;ui.big=s.fish.filter(f=>f.length>=RULES.bigPellet).length>s.fish.length/2
@@ -636,7 +666,7 @@ function openFeed(){
   buildFeed();fitFeed();$('app').classList.add('feeding');$('feed').hidden=false;$('kFeed').setAttribute('aria-expanded',true);$('kFeed').lastChild.textContent='收起';render();relayout();emit('feed-open')
 }
 function closeFeed(){if(!ui.feedOpen)return;ui.feedOpen=false;ui.spot=null;$('app').classList.remove('feeding');$('feed').hidden=true;$('kFeed').setAttribute('aria-expanded',false);$('kFeed').lastChild.textContent='喂食';render();relayout()}
-function fitFeed(){const t=feedPlan({...ui,q:RULES.feedMax}).total;ui.q=clamp(floor(t+.2),1,max(1,min(RULES.feedMax,s.stock[ui.food])))}
+function fitFeed(){ui.auto=true;const t=feedPlan({...ui,q:RULES.feedMax}).total;ui.q=clamp(floor(t+.2),1,max(1,min(RULES.feedMax,s.stock[ui.food])))}
 function buildFeed(){
   $('feed').innerHTML=`<div class="pick" role="radiogroup" aria-label="饲料">${RULES.foods.map((f,i)=>`<button role="radio" data-food="${i}" aria-label="${f.name}">${itemPic(f.id)}<b>${f.short}</b><small></small></button>`).join('')}</div>
 <div class="amount"><div class="seg" role="radiogroup" aria-label="粒径"><button role="radio" data-big="0">小粒</button><button role="radio" data-big="1">大粒</button></div><div class="qty"><button data-step="-1" aria-label="少一份">−</button><b id="fQ" aria-live="polite"></b><button data-step="1" aria-label="多一份">+</button></div><button class="cta" id="fGo"></button></div>
@@ -645,26 +675,28 @@ function buildFeed(){
   f.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{ui.food=+b.dataset.food;fitFeed();render()})
   f.querySelectorAll('[data-big]').forEach(b=>b.onclick=()=>{ui.big=b.dataset.big=='1';render()})
   f.querySelectorAll('[data-step]').forEach(b=>{ // 按住会连续加减
-    let wait;const go=()=>{ui.q+=+b.dataset.step;render()},stop=()=>clearTimeout(wait),again=()=>{go();wait=setTimeout(again,90)}
+    let wait;const go=()=>{ui.auto=false;ui.q+=+b.dataset.step;render()},stop=()=>clearTimeout(wait),again=()=>{go();wait=setTimeout(again,90)}
     b.onclick=e=>{if(!b.held)go();b.held=false};b.onpointerdown=()=>{b.held=false;stop();wait=setTimeout(()=>{b.held=true;again()},420)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop
   })
   f.querySelector('.fit').onclick=()=>{fitFeed();render()}
   $('fGo').onclick=()=>s.stock[ui.food]?doFeed():(ui.tab='food',openPanel('shop'))
 }
 function renderFeed(){ // 返回 [提示, 要不要用红色]
-  const top=max(1,min(RULES.feedMax,s.stock[ui.food]));ui.q=clamp(ui.q,1,top)
-  const p=feedPlan(ui),f=$('feed'),one=v=>+v.toFixed(1),F=RULES.foods[ui.food],none=!s.stock[ui.food]
+  const top=max(1,min(RULES.feedMax,s.stock[ui.food]));if(ui.auto)fitFeed();ui.q=clamp(ui.q,1,top)
+  const p=feedPlan(ui),f=$('feed'),one=v=>v<.2?0:+v.toFixed(1),F=RULES.foods[ui.food],none=!s.stock[ui.food]
   f.querySelectorAll('[data-food]').forEach((b,i)=>{b.setAttribute('aria-checked',i==ui.food);b.classList.toggle('none',!s.stock[i]);b.querySelector('small').textContent=s.stock[i]+' 份'})
   f.querySelectorAll('[data-big]').forEach((b,i)=>b.setAttribute('aria-checked',(i==1)==ui.big))
   $('fQ').textContent=ui.q+' 份';f.querySelector('[data-step="-1"]').disabled=ui.q<=1;f.querySelector('[data-step="1"]').disabled=ui.q>=top
-  $('fAte').textContent=one(p.eaten)+' 份';$('fLeft').textContent=one(p.left)+' 份';$('fLeft').className=p.left?'red':'green'
+  $('fAte').textContent=one(p.eaten)+' 份';$('fLeft').textContent=one(p.left)+' 份';$('fLeft').className=p.left>=.2?'red':'green'
   const risk=p.water<RULES.murky,much=p.hurt||p.left>=1
   $('fWater').innerHTML=`${round(s.water)}→<i class="${risk?'red':'green'}">${p.water}%</i>`
-  const go=$('fGo');go.className='cta'+(much&&!none?' warn':'');go.textContent=none?'去买':much?'仍要撒':'撒下'
+  const go=$('fGo');go.className='cta'+(much&&!none?' warn':'');go.disabled=!none&&performance.now()<fedTill;go.textContent=none?'去买':much?'仍要撒':'撒下'
   return none?[F.name+'用完了，去小铺补一包',false]:p.hurt?[`水会太浑，每尾鱼掉 ${p.hurt} 点健康`,true]:risk?['水会偏浑，鱼容易生病，先换水更好',true]:p.total<.3?['鱼还饱着，撒下去几乎都会剩',true]:p.left>=1?['吃不完的会沉底，把水弄浑',true]:p.scared&&!working('house')?[`有 ${p.scared} 尾被追咬，吃得少一些`,false]:[F.name+'：'+F.say,false]
 }
+let fedTill=0 // 撒下后停一秒，连点不会多撒
 function doFeed(spot){
   if(!s.fish.length||s.stock[ui.food]<1)return render()
+  if(performance.now()<fedTill)return;fedTill=performance.now()+1000;setTimeout(render,1010)
   spot??=ui.spot&&inPond(ui.spot)?ui.spot:middle()
   const alive=s.fish.slice(),o={food:ui.food,big:ui.big,q:ui.q},p=applyFeed(o)
   poses=poses.filter((_,i)=>s.fish.includes(alive[i]))
@@ -683,16 +715,16 @@ const tabs=(list,now)=>`<div class="tabs" role="tablist">${list.map(([k,n])=>`<b
 const item=(id,name,say,extra,btn)=>`<div class="item">${itemPic(id)}<div class="info"><b>${name}</b><br>${say}${extra?`<br><i>${extra}</i>`:''}</div>${btn}</div>`
 function buyFish(i){
   const K=KINDS[i];if(used()+K.room>capacity())return toast('池子放不下了，可以扩建或换个池子');if(!pay(K.price,'fry'))return
-  const f=makeFish(i,K.from,100,K.price),m=middle();s.fish.push(f);poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
-  save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${tag(f.grade)}`,2600)
+  const f=makeFish(i,K.from,100,K.price),m=middle(),isLit=s.dex[i]>>f.grade&1;s.fish.push(f);poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
+  save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${tag(f.grade)}${isLit?'':`<br><small>${s.dex[i]==15?K.name+'四种品相集齐了，你是'+K.name+'大师':'图鉴新点亮一格'}</small>`}`,isLit?2600:3200)
 }
 const PAGE={
   fish:()=>`<p class="note first">池里用了 ${used()} / ${capacity()} 位。品相入池时揭晓，越好卖价越高。</p><div class="cards">${KINDS.map((k,i)=>{const full=used()+k.room>capacity(),c=clash(i)
-    return`<div class="card">${photo(i)}<div class="line"><strong>${k.name}</strong><small>占 ${k.room} 位</small></div><small class="say">${k.say}</small>${c?`<small class="clash">${c}</small>`:''}<button class="buy" data-buy="${i}" ${full?'disabled':''}>${full?'放不下了':k.price+' 币'}</button></div>`}).join('')}</div>
+    return`<div class="card">${photo(i)}<div class="line"><strong>${k.name}</strong><small>占 ${k.room} 位</small></div><small class="say">${k.say}</small>${c?`<small class="clash">${c}</small>`:''}${full?'<button class="soft" data-go="pond">放不下，去扩建</button>':`<button class="buy" data-buy="${i}">${k.price} 币</button>`}</div>`}).join('')}</div>
 <p class="note">品相机会：${RULES.grades.map(g=>g.name+' '+round(g.odds*100)+'%').join('，')}。</p>`,
   food:()=>`<p class="note first">每包 20 份。</p><div class="list">${RULES.foods.map((f,i)=>item(f.id,f.name,f.say,`还有 ${s.stock[i]} 份`,`<button class="buy" data-food="${i}">${f.price} 币</button>`)).join('')}</div>`,
   care:()=>{const n=s.fish.filter(ill).length
-    return`<p class="note first">${n?`池里有 ${n} 尾病鱼。病鱼吃得少，治好才能卖。`:'现在没有病鱼。水质保持 60% 以上，鱼就少生病。'}</p><div class="list">${RULES.care.map(c=>item(c.id,c.name,c.say,c.days?(working(c.id)?'正在用，还剩 '+lasts(c.id):`管 ${c.days} 天，不会自动续`):'',c.id=='water'?`<button class="buy" data-water>${waterFee()} 币</button>`:`<button class="buy" data-care="${c.id}" ${c.cure&&!n?'disabled':''}>${c.cure&&!n?'用不上':c.price+' 币'}</button>`)).join('')}</div>`},
+    return`<p class="note first">${n?`池里有 ${n} 尾病鱼。病鱼吃得少，治好才能卖。`:'现在没有病鱼。水质保持 60% 以上，鱼就少生病。'}</p><div class="list">${RULES.care.map(c=>item(c.id,c.name,c.say,c.days?(working(c.id)?`还剩 ${roughly(s.gear[c.id]-now())}，再买加 ${c.days} 天`:`管 ${c.days} 天，不会自动续`):c.id=='water'&&s.money<pondNow().fee?`平时 ${pondNow().fee} 币，不够就先收你有的`:'',c.id=='water'?`<button class="buy" data-water>${waterFee()} 币</button>`:`<button class="buy" data-care="${c.id}" ${c.cure&&!n?'disabled':''}>${c.cure&&!n?'用不上':c.price+' 币'}</button>`)).join('')}</div>`},
   pond:()=>PONDS.map((p,i)=>{const own=s.own.includes(i),here=s.pond==i,g=s.grown[i],cost=RULES.expand.price[g],fits=used()<=capacity(i)
     return`<div class="pond ${here?'here':''}"><img alt="" src="assets/ponds/${p.id}-small.webp"><div class="info"><b>${p.name}${here?'<span class="tag g1">正在用</span>':''}</b><br>${p.say}<br><i>容量 ${capacity(i)} 位 · 换水 ${p.fee} 币${own?` · 扩建 ${g}/${RULES.expand.price.length}`:''}</i>
 <div class="acts">${own?(here?'':`<button class="buy" data-move="${i}" ${fits?'':'disabled'}>${fits?'搬过去':'装不下现在的鱼'}</button>`)+(cost?`<button class="${here?'buy':'soft'}" data-grow="${i}">扩建 +${RULES.expand.room} 位 · ${cost} 币</button>`:'<small>已扩到最大</small>'):`<button class="buy" data-pond="${i}">${p.price} 币</button>`}</div></div></div>`}).join('')+'<p class="note">买过的池子一直是你的，可以随时免费搬来搬去，扩建也会留着。</p>'
@@ -700,6 +732,7 @@ const PAGE={
 function pageButtons(el){
   const on=(k,f)=>el.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>f(b.dataset[k])),done=()=>{save();render();drawPanel()}
   on('tab',t=>{ui.tab=t;drawPanel(true)})
+  on('go',n=>openPanel(n))
   el.querySelectorAll('.photo img').forEach(m=>m.onerror=()=>m.parentNode.outerHTML=pic(+m.dataset.type)) // 商品图读不到时改用小像
   on('buy',i=>clash(+i)?openPanel('mix',{type:+i}):buyFish(+i))
   on('food',i=>{const f=RULES.foods[i];if(!pay(f.price,'food'))return;holdTaps(true);s.stock[i]+=f.pack;note('shop',`买了一包${f.name}，花 ${f.price} 币`);sfx.coin();done();toast(`${f.name} +${f.pack} 份`)})
@@ -707,23 +740,48 @@ function pageButtons(el){
   on('care',id=>{const c=CARE[id];if(!pay(c.price,'care'))return;holdTaps(true)
     if(c.cure){const r=dose(c);note('care',`用${c.name}，${r.all} 尾病鱼治好 ${r.ok} 尾`);sfx.plop();toast(r.ok==r.all?`${r.ok} 尾鱼都好了`:`治好 ${r.ok} 尾，还有 ${r.all-r.ok} 尾没好`,2600)}
     else{s.gear[id]=max(now(),s.gear[id]||0)+c.days*DAY;note('care',`放了${c.name}，管 ${c.days} 天`);sfx.coin();toast(`${c.name}开始用了`)}done()})
-  on('pond',i=>{const p=PONDS[i];if(s.own.includes(+i)||!pay(p.price,'pond'))return;holdTaps();s.own.push(+i);note('pond',`买下${p.name}，花 ${n0(p.price)} 币`);sfx.coin();if(used()<=capacity(+i))moveTo(+i);else{done();toast(`${p.name}是你的了，鱼少一些才搬得进去`,2800)}})
+  on('pond',i=>{const p=PONDS[i];if(s.own.includes(+i)||!pay(p.price,'pond'))return;holdTaps();s.own.push(+i);note('pond',`买下${p.name}，花 ${n0(p.price)} 币`);sfx.coin();done();toast(used()<=capacity(+i)?`${p.name}是你的了，想搬就点「搬过去」`:`${p.name}是你的了，鱼少一些才搬得进去`,2800)})
   on('move',i=>moveTo(+i))
   on('grow',i=>{const c=RULES.expand.price[s.grown[i]];if(!c||!pay(c,'pond'))return;holdTaps();s.grown[i]++;note('pond',`${PONDS[i].name}扩建，容量到 ${capacity(+i)} 位`);sfx.coin();done();toast(`${PONDS[i].name}容量 +${RULES.expand.room} 位`)})
     }
+const lit=x=>[0,1,2,3].filter(j=>x>>j&1).length,dexCount=()=>sum(s.dex,lit),DEX=[[0,'刚到池边'],[8,'池边熟客'],[20,'养鱼行家'],[34,'锦鲤达人'],[KINDS.length*4,'摸鱼塘主']]
+const dexRank=()=>DEX.findLast(([n])=>dexCount()>=n)[1]
+function dexPage(){
+  const n=dexCount(),all=KINDS.length*4,next=DEX.find(([k])=>k>n)
+  return`<div class="rank dexrank"><div><b>${dexRank()}</b><span class="many">${n} / ${all}</span></div><span class="grow"><i style="width:${n/all*100}%"></i></span><small>${next?`再点亮 ${next[0]-n} 格，就是「${next[1]}」`:'全部集齐了，这池子你说了算'}</small></div>
+<p class="note">养到过就会点亮，卖掉了也算。品相在入池时揭晓。</p><div class="cards dex">${KINDS.map((k,i)=>{const x=s.dex[i],c=lit(x);return`<div class="card ${c?'':'none'}">${photo(i)}<div class="line"><strong>${k.name}</strong><small>${c==4?'集齐了':c+' / 4'}</small></div><div class="four">${RULES.grades.map((q,j)=>`<span class="tag ${x>>j&1?'g'+j:'off'}">${q.name}</span>`).join('')}</div>${c==4?`<small class="master">${k.name}大师</small>`:''}</div>`}).join('')}</div>`
+}
+const callIt=f=>safe(f.name||kind(f).name)
+function fishPage({fish:f,edit}){
+  if(!s.fish.includes(f))return'<div class="empty">这尾鱼已经不在池里了</div>'
+  const K=kind(f),a=appraise(f),no=cannotSell(f),g=weigh(f),b=bullied()[s.fish.indexOf(f)],row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`
+  return`<div class="one">${pic(f.type)}${edit?`<form class="rename"><input maxlength="8" value="${safe(f.name||'')}" placeholder="最多 8 个字" aria-label="给它取个名字" autocomplete="off" enterkeyhint="done"><button class="buy">存好</button></form>`:`<div class="called"><h3>${callIt(f)}</h3><button class="soft" data-name>${f.name?'改名':'取名字'}</button></div>`}
+<p class="kindof">${f.name?K.full+' ':''}${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}</p>
+<span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span><div class="bill plainbill">
+${row('体重',grams(g))}${row('身长',f.length.toFixed(1)+' cm')}${row('健康',round(f.h)+'%')}${row('肚子',hunger(f)>.5?'饿了':'饱着')}${row('能不能卖',no||'可以卖了')}${row(no?'按现在的体重估价':'眼下估价',n0(a.total)+' 币')}${f.tr?row('力量、速度、耐力',f.tr.join('、')):''}</div>
+<div class="two"><button class="plain" data-feed>喂食</button><button class="cta" data-off ${no?'disabled':''}>${no?'还不能卖':'去卖这尾'}</button></div></div>`
+}
+function openFish(f,from){PANELS.one.back=from;openPanel('one',{fish:f})}
+function fishAt(p){ // 点到哪一尾：按鱼身的长条形算，太小的鱼也给够手指大小
+  let hit=null,best=1;s.fish.forEach((f,i)=>{const q=poses[i];if(!q)return;const z=q.z||1,dx=p.x-q.x,dy=p.y-q.y,u=dx*cos(q.a)+dy*sin(q.a)+7*z,v=dy*cos(q.a)-dx*sin(q.a),d=hypot(u/max(24,48*z),v/max(18,17*z));if(d<best){best=d;hit=f}});return hit
+}
 function fishList(){
   const bad=bullied(),list=s.fish.map((f,i)=>({f,b:bad[i]})).sort((x,y)=>ill(y.f)-ill(x.f)||x.f.type-y.f.type||y.f.length-x.f.length),sick=s.fish.filter(ill).length,n=bad.filter(x=>x).length
   if(!list.length)return'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'
   return`<p class="note first">${s.fish.length} 尾鱼，占 ${used()} / ${capacity()} 位。${sick?`${sick} 尾生病。`:'都没有生病。'}${n?`${n} 尾被追咬。`:''}</p>${sick||n?`<button class="more" data-go="care">${sick?'去用药':'去放躲避屋'}</button>`:''}
-<div class="list">${list.map(({f,b})=>{const K=kind(f),no=cannotSell(f),g=weigh(f);return`<div class="row">${pic(f.type)}<div class="info"><b>${K.name}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}<br>${f.length.toFixed(1)} cm · ${grams(g)}${LOOK=='b'?'<br>':' · '}健康 ${round(f.h)}%<span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span></div><small class="state">${ill(f)?'病了':hunger(f)>.5?'饿了':'饱着'}<br><span class="sep"> · </span>${no?ill(f)?'':no:'可以卖'}</small></div>`}).join('')}</div>
-<p class="note">细条是体重，竖线是起收体重，填满就是长到最大。</p>`
+<div class="list">${list.map(({f,b})=>{const K=kind(f),no=cannotSell(f),g=weigh(f);return`<div class="row tap" role="button" tabindex="0" data-one="${s.fish.indexOf(f)}">${pic(f.type)}<div class="info"><b>${callIt(f)}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}<br>${f.length.toFixed(1)} cm · ${grams(g)}${LOOK=='b'?'<br>':' · '}健康 ${round(f.h)}%<span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span></div><small class="state">${ill(f)?'病了':hunger(f)>.5?'饿了':'饱着'}<br><span class="sep"> · </span>${no?ill(f)?'':no:'可以卖'}</small></div>`}).join('')}</div>
+<p class="note">细条是体重，竖线是起收体重，填满就是长到最大。点一尾看资料。</p>`
 }
 const PANELS={
   shop:{title:'小铺',html(a){ui.tab=a.tab||ui.tab;a.tab=null;return tabs([['fish','鱼苗'],['food','饲料']],ui.tab)+PAGE[ui.tab]()},
     bind:pageButtons},
   care:{title:'养护',html:()=>PAGE.care(),bind:pageButtons},
   pond:{title:'鱼塘',html:()=>PAGE.pond(),bind:pageButtons},
-  fish:{title:'鱼只',html:fishList,bind(el){el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go))}},
+  one:{title:'鱼的资料',html:fishPage,bind(el,args){const f=args.fish,on=(q,h)=>{const b=el.querySelector(q);if(b)b.onclick=h}
+    on('[data-name]',()=>{args.edit=true;drawPanel();$('panel').querySelector('input')?.focus()});on('[data-off]',()=>openPanel('confirm',{fish:f}))
+    on('[data-feed]',()=>{const p=poses[s.fish.indexOf(f)];closePanel();openFeed();if(p&&inPond(p))ui.spot={x:p.x,y:p.y}})
+    const m=el.querySelector('form');if(m)m.onsubmit=e=>{e.preventDefault();const v=[...m.querySelector('input').value.trim()].slice(0,8).join('');args.edit=false;if(v!=(f.name||'')){f.name=v||undefined;save();if(v)toast(`它叫${safe(v)}了`)}drawPanel()}}},
+  fish:{title:'鱼只',html:()=>tabs([['pool','池里'],['dex','图鉴']],ui.list)+(ui.list=='dex'?dexPage():fishList()),bind(el){el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ui.list=b.dataset.tab;drawPanel(true)});el.querySelectorAll('.photo img').forEach(m=>m.onerror=()=>m.parentNode.outerHTML=pic(+m.dataset.type));el.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>openFish(s.fish[+b.dataset.one],'fish'));el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go))}},
   mix:{title:'混养提醒',back:'shop',html({type:i}){const K=KINDS[i]
     return`<div class="confirm">${photo(i)}<h3>${K.full}</h3><p class="warn">${clash(i)}。</p><p class="note">被追咬的鱼吃得少，健康会慢慢掉，但不会因此死掉。${K.chase=='others'||K.chase=='small'?'它只追比自己小的鱼，长大前不明显。':''}放一间躲避屋，或搬去岩石池，会好很多。</p><div class="two"><button class="plain">再想想</button><button class="cta">还是带回家，${K.price} 币</button></div></div>`},
     bind(el,{type}){el.querySelector('.plain').onclick=goBack;el.querySelector('.cta').onclick=()=>buyFish(type)}},
@@ -733,9 +791,9 @@ const PANELS={
     return`<h3>眼下鱼价 <small>币/百克，${until(nextPrice())} 后变价</small></h3><div class="quotes">${show.map(i=>{
       const k=KINDS[i],t=slot(),v=[...Array(9)].map((_,j)=>quote(i,t-8+j)),c=change(i)
       return`<div>${k.name}<b>${round(k.per*v[8]*100)}</b><span class="${c.cls}">${c.text}</span><svg viewBox="0 0 64 20" preserveAspectRatio="none"><path d="M${v.map((q,j)=>j*7.6+1.5+' '+(18-(q-.75)/.55*16).toFixed(1)).join('L')}"/></svg></div>`}).join('')}</div>${mine().length?`<button class="more" data-all>${ui.all?'只看池里有的':'看全部 '+KINDS.length+' 种'}</button>`:''}
-<h3>池里的鱼 <small>${s.fish.length} 尾</small></h3>${list.length?'<div class="list">'+list.map(({f,i,a,no,b})=>`<div class="row">${pic(f.type)}<div class="info"><b>${kind(f).name}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':b?'<span class="tag ill">被追咬</span>':''}<br>${grams(a.g)} · 健康 ${round(f.h)}%</div><button class="buy" data-sell="${i}" ${no?'disabled':''}>${no||n0(a.total)+' 币'}</button></div>`).join('')+'</div>':'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'}
+<h3>池里的鱼 <small>${s.fish.length} 尾</small></h3>${list.length?'<div class="list">'+list.map(({f,i,a,no,b})=>`<div class="row">${pic(f.type)}<div class="info"><b>${callIt(f)}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':b?'<span class="tag ill">被追咬</span>':''}<br>${grams(a.g)} · 健康 ${round(f.h)}%</div><button class="buy" data-sell="${i}" ${no?'disabled':''}>${no||n0(a.total)+' 币'}</button></div>`).join('')+'</div>':'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'}
 <p class="note">卖价看体重、行情、品相和健康。养得越接近最大体重，加价越多，最高 30%。</p>`},
-    bind(el){el.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>openPanel('confirm',{fish:s.fish[+b.dataset.sell]}));el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go,{tab:'fish'}));const a=el.querySelector('[data-all]');if(a)a.onclick=()=>{ui.all=!ui.all;drawPanel()}}},
+    bind(el){el.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>lesson==5?toast('教学先看到这里，点「下一步」'):openPanel('confirm',{fish:s.fish[+b.dataset.sell]}));el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go,{tab:'fish'}));const a=el.querySelector('[data-all]');if(a)a.onclick=()=>{ui.all=!ui.all;drawPanel()}}},
   confirm:{title:'确认卖出',back:'sell',html({fish:f}){
     const a=appraise(f);panel.args.total=a.total;const win=f.cost==null?null:a.total-round(f.cost)
     return`<div class="confirm">${pic(f.type)}<h3>${nameOf(f)}${tag(f.grade)}</h3><div class="bill">
@@ -748,18 +806,18 @@ ${a.heavy?`<div><span>大鱼加价</span><b>+${round(a.heavy*100)}%</b></div>`:'
 }
 PANELS.arena={title:'斗鱼场',html(){
     const A=s.arena,r=rankOf(),list=s.fish.filter(f=>AR.types.includes(f.type)),can=list.filter(f=>!canFight(f))
-    if(!list.includes(ui.fighter))ui.fighter=can[0]||list[0]||null
+    if(!list.includes(ui.fighter)||!ui.picked&&canFight(ui.fighter)&&can[0])ui.fighter=can[0]||list[0]||null
     const f=ui.fighter,no=f&&canFight(f),day=floor((now()-new Date().getTimezoneOffset()*6e4)/DAY),paid=A.day==day?A.paid:0
     const intro=A.seen?'':`<div class="tip"><b>第一次来，先看三句</b><p>两尾鱼会自己过招。对手每隔几秒会露出下一步，你点一招接住。</p><ul><li>对手要猛冲：点「闪避」</li><li>对手张鳍防守：点「猛攻」</li><li>对手绕侧偷袭：点「防守」</li></ul><p>圈缩到金色时再点，力道更大。输了鱼只是累，歇几分钟就好，不会受伤也不会丢。</p></div>`
     return`${intro}<div class="rank"><div><b>${AR.ranks[r]}</b><span class="stars">${[...Array(AR.stars)].map((_,i)=>`<i class="${i<=A.star%AR.stars?'on':''}"></i>`).join('')}</span></div><small>赢 ${A.win} 场，输 ${A.lose} 场。今天的奖金还能领 ${AR.paidWins-paid} 场</small></div>
-${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-label="上场的鱼">${list.map(x=>{const w=canFight(x);return`<button role="radio" aria-checked="${x==f}" data-pick="${s.fish.indexOf(x)}">${pic(x.type)}<b>${kind(x).name}</b><small>${w=='rest'?`歇 ${until(x.rest)}`:w||'可以上场'}</small></button>`}).join('')}</div>
+${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-label="上场的鱼">${list.map(x=>{const w=canFight(x);return`<button role="radio" aria-checked="${x==f}" data-pick="${s.fish.indexOf(x)}">${pic(x.type)}<b>${callIt(x)}</b><small>${w=='rest'?`歇 ${until(x.rest)}`:w||'可以上场'}</small></button>`}).join('')}</div>
 <div class="skills">${AR.skill.map((n,i)=>{const l=f.tr[i],c=AR.train(l);return`<div><span>${n} <b>${l}</b></span><span class="grow"><i style="width:${l/AR.top*100}%"></i></span><button class="buy" data-train="${i}" ${l>=AR.top||no?'disabled':''}>${l>=AR.top?'练满了':'练 '+c+' 币'}</button></div>`}).join('')}</div><p class="note">${['力量让每一下更重','速度让你有更久时间看清对手','耐力让鱼撑得更久'].join('，')}。练一次歇 1 分钟。</p>
-<h3>电脑对手 <small>都是电脑控制，不是真人</small></h3>${[0,1,2].map(i=>{const o=foe(i);return`<div class="row foe"><span class="fishpic"><img alt="" src="${portrait[o.type]||ART.koi[o.type]}" style="filter:hue-rotate(${o.hue}deg)"></span><div class="info"><b>${o.name}</b><span class="tag ${['g0','g1','g3'][i]}">${AR.tier[i].name}</span><br>${kind(o).full}${LOOK?'<br>':' · '}赢得 ${paid<AR.paidWins?o.coins+' 币、':''}${o.star} 星</div><button class="buy" data-fight="${i}" ${no?'disabled':''}>${no=='rest'?'休息中':no?'不能上场':'挑战'}</button></div>`}).join('')}`
+<h3>电脑对手 <small>都是电脑控制，不是真人</small></h3>${[0,1,2].map(i=>{const o=foe(i);return`<div class="row foe"><span class="fishpic"><img alt="" src="${portrait[o.type]||ART.koi[o.type]}" style="filter:hue-rotate(${o.hue}deg)"></span><div class="info"><b>${o.name}</b><span class="tag ${['g0','g1','g3'][i]}">${AR.tier[i].name}</span><br>${kind(o).full}${LOOK?'<br>':' · '}赢得 ${paid<AR.paidWins?o.coins+' 币、':''}${o.star} 星</div><button class="buy" data-fight="${i}" ${no?'disabled':''}>${no=='rest'?'你的鱼在歇':no?'不能上场':'挑战'}</button></div>`}).join('')}`
 :'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有会斗的鱼<br>泰国斗鱼和泰国虎鱼养到起收体重就能上场<button class="buy" data-go="shop">去小铺看看</button></div>'}`},
   bind(el){
     s.arena.seen=1;save(true)
     el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go,{tab:'fish'}))
-    el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ui.fighter=s.fish[+b.dataset.pick];drawPanel()})
+    el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ui.fighter=s.fish[+b.dataset.pick];ui.picked=true;drawPanel()})
     el.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{const f=ui.fighter,i=+b.dataset.train;if(canFight(f)||f.tr[i]>=AR.top||!pay(AR.train(f.tr[i]),'arena'))return;holdTaps(true)
       f.tr[i]++;f.rest=now()+AR.trainRest;if(f.cost!=null)f.cost+=AR.train(f.tr[i]-1);note('arena',`${kind(f).name}练了${AR.skill[i]}，到 ${f.tr[i]} 级`);save();render();drawPanel();sfx.plop();toast(`${AR.skill[i]} 到 ${f.tr[i]} 级`)})
     el.querySelectorAll('[data-fight]').forEach(b=>b.onclick=()=>startBout(ui.fighter,+b.dataset.fight))
@@ -802,21 +860,21 @@ function drawPanel(fresh,top=0){
   if(!fresh)el.querySelectorAll('img').forEach(m=>(pics[m.outerHTML]??=[]).push(m))
   el.setAttribute('aria-label',p.title)
   const html=p.html(panel.args)
-  el.innerHTML=`<div class="top">${p.back?`<button class="x" style="margin:-4px 0 -4px -6px" data-back aria-label="返回">${ICON.back}</button>`:''}<h2>${p.title}</h2><span class="purse"><i>${ICON.coin}</i><b>${n0(s.money)}</b></span><button class="x" data-x aria-label="关闭">${ICON.close}</button></div><div class="body">${html}</div>`
+  el.innerHTML=`<div class="top">${p.back?`<button class="x" style="margin:-4px 0 -4px -6px" data-back aria-label="返回">${ICON.back}</button>`:''}<h2>${p.title}</h2><span class="purse"><i>${ICON.coin}</i><b>${n0(s.money)}</b></span>${/^(shop|care|pond|arena|mix)$/.test(panel.name)?'<button class="gift" data-gift aria-label="领取 100 虚拟币">+100</button>':''}<button class="x" data-x aria-label="关闭">${ICON.close}</button></div><div class="body">${html}</div>`
   el.querySelectorAll('img').forEach(m=>{const o=pics[m.outerHTML]?.pop();if(o)m.replaceWith(o)}) // 沿用已经显示的图，重画时不闪
   if(on)([...el.querySelectorAll('button:not(:disabled)')].find(b=>tapKey(b)==on)||el).focus({preventScroll:true})
-  el.querySelector('[data-x]').onclick=closePanel
+  el.querySelector('[data-x]').onclick=closePanel;const free=el.querySelector('[data-gift]');if(free)free.onclick=gift
   if(p.back)el.querySelector('[data-back]').onclick=goBack
   p.bind?.(el.querySelector('.body'),panel.args);el.querySelector('.body').scrollTop=y
 }
-function closePanel(){if(!panel)return;const n=panel.name;panel=null;if(n=='choose'&&!C.chose)C.later=true;$('veil').hidden=true;lastFocus?.focus?.({preventScroll:true});emit('close-'+n)}
+function closePanel(){if(!panel)return;const n=panel.name;panel=null;if(n=='choose'&&!C.chose){C.later=true;if(C.ask||C.move)setTimeout(render)};$('veil').hidden=true;lastFocus?.focus?.({preventScroll:true});emit('close-'+n)}
 $('veil').onclick=e=>{if(e.target==$('veil'))closePanel()}
 addEventListener('keydown',e=>{
   if(e.key=='Escape'&&!bout)panel?closePanel():closeFeed()
   if(e.key=='Enter'&&e.repeat&&panel)e.preventDefault() // 按住回车不连着买
   if(e.key=='Tab'&&panel){const b=[...$('panel').querySelectorAll('button:not(:disabled)')],i=b.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}}
 })
-function pay(n,k){if(s.money<n){toast(`还差 ${n0(n-s.money)} 币，点上面的 +100 就能领`,2600);sfx.no();return false}spend(k,n);return true}
+function pay(n,k){if(s.money<n){toast(`还差 ${n0(n-s.money)} 币，点右上角的 +100 就能领`,2600);sfx.no();return false}spend(k,n);return true}
 function sellFish({fish,total}){
   const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return goBack()
   if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
@@ -878,7 +936,7 @@ function drawBout(dt,t){
   if(b.over){B.end=(B.end||0)+dt;if(B.end>1.5&&!B.done)finishBout()}
 }
 function finishBout(){
-  const B=bout;B.done=true;say('');B.el.classList.remove('open');const win=B.b.over>0,r=endBout(B.f,B.o,win),A=s.arena;save();render();rollNews(true);win?sfx.coin():sfx.no()
+  const B=bout;B.done=true;say('');B.q('.quit')?.remove();ui.picked=false;B.el.classList.remove('open');const win=B.b.over>0,r=endBout(B.f,B.o,win),A=s.arena;save();render();rollNews(true);win?sfx.coin():sfx.no()
   const d=document.createElement('div');d.className='sheet result';d.setAttribute('role','dialog')
   d.innerHTML=`<h2>${win?'赢了':'这次输了'}</h2><p>${win?(r.up?`升到${AR.ranks[rankOf()]}段`:`打赢了电脑对手${B.o.name}`):'鱼只是累了，歇一会儿就好，没有受伤。'}</p><div class="rank"><div><b>${AR.ranks[rankOf()]}</b><span class="stars">${[...Array(AR.stars)].map((_,i)=>`<i class="${i<=A.star%AR.stars?'on':''}"></i>`).join('')}</span></div><small>${win?r.coins?'奖金 '+r.coins+' 币':'今天的奖金领完了，星照样加':r.after<r.before?'掉了一颗星':'段位和星都没掉'}</small></div><p class="note">${kind(B.f).name}休息 ${until(B.f.rest)}</p><button class="cta">回斗鱼场</button>`
   B.el.append(d);const go=d.querySelector('.cta');go.onclick=()=>{bout=null;$('bout').hidden=true;$('bout').innerHTML='';$('app').classList.remove('fighting');relayout();openPanel('arena')};go.focus({preventScroll:true})
@@ -887,22 +945,24 @@ addEventListener('keydown',e=>{const m={1:'attack',2:'guard',3:'dodge'}[e.key];i
 
 /* ───────── 新手教学 ───────── */
 const LESSON=[
-  {el:()=>$('kFeed'),say:'鱼饿了，先点「喂食」。',until:'feed-open'},
-  {el:()=>$('feed'),say:'撒之前先看最下面一行：会吃掉多少、剩多少。剩下 0 份就放心撒。',until:'fed',before:()=>{openFeed();fitFeed();render()}},
+  {el:()=>$('kFeed'),say:()=>starving()?'鱼饿了，先点「喂食」。':'鱼现在饱着，先看看怎么喂。点「喂食」。',until:'feed-open'},
+  {el:()=>$('feed'),say:()=>'撒之前先看最下面一行：会吃掉多少、剩多少。'+(starving()?'剩下 0 份就放心撒。':'鱼饱着时会剩，等饿了再撒。'),until:'fed',next:()=>starving()?'':'下一步',before:()=>{openFeed();fitFeed();render()}},
   {el:()=>$('kCare'),say:'喂过的水会慢慢变浑，太浑鱼会生病。点「养护」。',until:'open-care',before:closeFeed,wait:3200},
   {el:()=>document.querySelector('[data-water]'),say:'点这里换水，池子就清了。鱼药、增氧机和躲避屋也在这一页。',until:'watered'},
   {el:()=>$('kSell'),say:'鱼养到起收体重就能卖。点右边的「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1300,before:closePanel},
-  {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。养得越大，每克越值钱。',next:'下一步'},
+  {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。养得越大，每克越值钱。这里先看看，不会真的卖。',next:'下一步'},
   {el:()=>$('kShop'),say:'小铺有新鱼和饲料。有些鱼合不来，买之前看卡片上的红字提醒。',next:'下一步',before:closePanel},
-  {el:()=>$('side'),say:'右边还有鱼塘、鱼只和记录：换池子扩建、看每尾鱼、查赚了多少。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。',next:'学会了'}
+  {el:()=>$('side'),say:'右边还有鱼塘、鱼只和记录：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。',next:'学会了'}
 ]
+const starving=()=>s.fish.some(f=>hunger(f)>.5),FROM={1:1,3:2,5:4} // 从中间接着学时，退回到能操作的那一步
 let lesson=-1,coachTimer
+const said=v=>typeof v=='function'?v():v||''
 function teach(i=0){
   clearInterval(coachTimer);$('ring').hidden=$('coach').hidden=true;lesson=i
   const L=LESSON[i];if(!L){lesson=-1;return}
   const show=()=>{
     if(lesson!=i)return;lesson=-2;L.before?.();lesson=i;const c=$('coach');c.hidden=$('ring').hidden=false
-    c.innerHTML=`<small>${i+1} / ${LESSON.length}</small><p>${L.say}</p><div class="acts">${i<LESSON.length-1?'<button data-skip>跳过教学</button>':''}${L.next?`<button class="main" data-next>${L.next}</button>`:''}</div>`
+    c.innerHTML=`<small>${i+1} / ${LESSON.length}</small><p>${said(L.say)}</p><div class="acts">${i<LESSON.length-1?'<button data-skip>跳过教学</button>':''}${said(L.next)?`<button class="main" data-next>${said(L.next)}</button>`:''}</div>`
     c.querySelector('[data-skip]')?.addEventListener('click',endLesson);c.querySelector('[data-next]')?.addEventListener('click',()=>teach(i+1))
     const place=()=>{const e=L.el();if(!e)return;const r=e.getBoundingClientRect(),a=L.also?.().getBoundingClientRect(),t=a?min(a.top,r.top):r.top,z=$('ring').style,m=5
       z.left=r.left-m+'px';z.top=t-m+'px';z.width=r.width+m*2+'px';z.height=r.bottom-t+m*2+'px'
@@ -915,7 +975,15 @@ function endLesson(){clearInterval(coachTimer);lesson=-1;$('ring').hidden=$('coa
 function emit(name){
   if(lesson<0)return
   if(LESSON[lesson].until==name)return teach(lesson+1)
-  if(name.startsWith('open-')||name.startsWith('close-sell'))endLesson()
+  if(name=='open-choose'||name=='open-came')return endLesson()
+  if(name.startsWith('open-')||name=='feed-open'||lesson==3&&name=='close-care'||lesson==5&&name=='close-sell')pauseLesson(lesson)
+}
+// 点到别处：先问还学不学，不要一声不响就没了
+function pauseLesson(i){
+  clearInterval(coachTimer);$('ring').hidden=true;lesson=-3;const c=$('coach');c.hidden=false
+  c.innerHTML='<p>先不学了？</p><div class="acts"><button data-stop>不学了</button><button class="main" data-on>接着学</button></div>'
+  c.style.top=max(8,innerHeight-c.offsetHeight-190)+'px'
+  c.querySelector('[data-stop]').onclick=endLesson;c.querySelector('[data-on]').onclick=()=>{lesson=-2;closePanel();closeFeed();teach(FROM[i]??i)}
 }
 
 /* ───────── 声音：全部现场合成，点一下之后才会响 ───────── */
@@ -956,7 +1024,7 @@ const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
 function measure(){ // 池子能用的上下范围
   const y=e=>$('foot').offsetTop+$(e).offsetTop // offset 不受开场滑入动画影响
-  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:{top:$('hud').offsetHeight+(LOOK=='b'?4:6),bottom:LOOK=='b'?y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?8:38):y(ui.feedOpen?'feed':'dock')-38}
+  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(LOOK=='b'?4:6),bottom:LOOK=='b'?y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?8:38):y(ui.feedOpen?'feed':'dock')-38}
   if(view.bottom-view.top<150)view.top=view.bottom-150
 }
 // 池子图：assets/ponds 里一张整图、一张水面遮罩。WATER 是量好的水面：中心，和 48 个方向上水边离中心多远（占图宽的比例）
@@ -971,10 +1039,11 @@ const FLAT=['#2f9d83','#0e5a86','#2aa88f','#1b9a68','#19c3cf'] // 图还没读�
 function resize(){
   W=innerWidth;H=innerHeight;D=lite?1:min(2,max(1.5,devicePixelRatio||1));if(W*H>1.1e6)D=min(D,1.5)
   c.width=round(W*D);c.height=round(H*D);measure()
-  back=document.createElement('canvas');back.width=c.width;back.height=c.height;const top=document.createElement('canvas');top.width=back.width;top.height=back.height;back.top=top
+  if(!back){back=document.createElement('canvas');back.top=document.createElement('canvas');back.cut=document.createElement('canvas')}
+  const top=back.top;for(const k of[back,top,back.cut]){k.width=c.width;k.height=c.height}
   const b=back.getContext('2d'),q=top.getContext('2d');b.scale(D,D);q.scale(D,D)
   // 整圈石头放进上下控件之间；右边留出侧边按钮
-  const pp=pondPicture(s.pond),w0=WATER[PONDS[s.pond].id],side=intro||LOOK=='b'?0:52,k=min((view.bottom-view.top)/(1536*(RING.bottom-RING.top)),(W-side-(LOOK=='b'?22:8))/(1024*RING.w)),w=1024*k,h=1536*k
+  const pp=pondPicture(s.pond),w0=WATER[PONDS[s.pond].id],side=intro||LOOK=='b'?0:LOOK?52:44,k=min((view.bottom-view.top)/(1536*(RING.bottom-RING.top)),(W-side-(LOOK=='b'?22:8))/(1024*RING.w)),w=1024*k,h=1536*k
   const cx=min(W/2,(W-side)/2+max(0,(W-side-w*RING.w)/2-6)),x=cx-w/2,y=(view.top+view.bottom)/2-h*(RING.top+RING.bottom)/2
   area={cx:x+w*w0.cx,cy:y+h*w0.cy,r:w0.r,w};area.rx=(w0.r[0]+w0.r[24])/2*w;area.ry=(w0.r[12]+w0.r[36])/2*w
   const css=document.documentElement.style;css.setProperty('--cy',area.cy+'px');css.setProperty('--ring',w*RING.w+'px');css.setProperty('--right',(W<620?W-(LOOK=='a'?8:6):min(W-6,cx+w*RING.w/2+58))+'px');css.setProperty('--top',view.top+'px');css.setProperty('--low',H-view.bottom+'px')
@@ -982,11 +1051,11 @@ function resize(){
     // 草地：取图角一小块，翻转拼成无缝底纹，再把整张图羽化叠上去
     const n=120,t=document.createElement('canvas');t.width=t.height=n*2;const g=t.getContext('2d');for(const[a,e]of[[0,0],[1,0],[0,1],[1,1]]){g.save();g.translate(a*n*2,e*n*2);g.scale(a?-1:1,e?-1:1);g.drawImage(pp.a,20,1390,n,n,0,0,n,n);g.restore()}
     const p=b.createPattern(t,'repeat');p.setTransform(new DOMMatrix().scale(k));b.fillStyle=p;b.fillRect(0,0,W,H)
-    const e=document.createElement('canvas');e.width=1024;e.height=1536;const f=e.getContext('2d');f.drawImage(pp.a,0,0,1024,1536);f.globalCompositeOperation='destination-in'
-    for(const[x1,y1]of[[1024,0],[0,1536]]){const l=f.createLinearGradient(0,0,x1,y1),m=x1?.08:.06;l.addColorStop(0,'#0000');l.addColorStop(m,'#000');l.addColorStop(1-m,'#000');l.addColorStop(1,'#0000');f.fillStyle=l;f.fillRect(0,0,1024,1536)}
+    const e=pp.soft||document.createElement('canvas');if(!pp.soft){for(const o of pondImg)if(o)o.soft=null;pp.soft=e;e.width=1024;e.height=1536;const f=e.getContext('2d');f.drawImage(pp.a,0,0,1024,1536);f.globalCompositeOperation='destination-in'
+    for(const[x1,y1]of[[1024,0],[0,1536]]){const l=f.createLinearGradient(0,0,x1,y1),m=x1?.08:.06;l.addColorStop(0,'#0000');l.addColorStop(m,'#000');l.addColorStop(1-m,'#000');l.addColorStop(1,'#0000');f.fillStyle=l;f.fillRect(0,0,1024,1536)}}
     b.drawImage(e,x,y,w,h);const v=b.createRadialGradient(area.cx,area.cy,area.ry,area.cx,area.cy,hypot(W,H)*.62);v.addColorStop(0,'#0a2a1000');v.addColorStop(1,'#0a2a1070');b.fillStyle=v;b.fillRect(0,0,W,H)
     // 上层：除了水面以外都盖在鱼上面
-    q.drawImage(back,0,0,W,H);const z=document.createElement('canvas');z.width=back.width;z.height=back.height;const u=z.getContext('2d');u.scale(D,D);u.fillStyle='#000';u.fillRect(0,0,W,H);u.clearRect(x+4,y+4,w-8,h-8);u.drawImage(pp.m,x,y,w,h);q.globalCompositeOperation='destination-in';q.drawImage(z,0,0,W,H)
+    q.drawImage(back,0,0,W,H);const z=back.cut,u=z.getContext('2d');u.scale(D,D);u.fillStyle='#000';u.fillRect(0,0,W,H);u.clearRect(x+4,y+4,w-8,h-8);u.drawImage(pp.m,x,y,w,h);q.globalCompositeOperation='destination-in';q.drawImage(z,0,0,W,H)
   }else{
     const path=(x,m)=>{x.beginPath();for(let j=0;j<=96;j++){const a=j/96*tau,r=edge(a)*m;x.lineTo(area.cx+cos(a)*r,area.cy+sin(a)*r)}x.closePath()}
     b.fillStyle='#5f9a1e';b.fillRect(0,0,W,H);path(b,1.12);b.fillStyle='#b9b7a4';b.fill();path(b,1.01);b.fillStyle=FLAT[s.pond];b.fill()
@@ -994,8 +1063,10 @@ function resize(){
   }
 }
 // 控件开合后池子重新摆放，鱼留在相对原来的位置
+let glide={t:1}
 function relayout(){
   const o=area;resize();if(!o)return
+  if(!still&&!intro&&!glide.off&&Math.abs(o.w/area.w-1)>.02)glide={k:o.w/area.w,x:o.cx-area.cx*o.w/area.w,y:o.cy-area.cy*o.w/area.w,t:0}
   const k=area.w/o.w;for(const p of[...poses,...pellets,...rings,...bubbles]){p.x=area.cx+(p.x-o.cx)*k;p.y=area.cy+(p.y-o.cy)*k;if(p.tx!=null){p.tx=area.cx+(p.tx-o.cx)*k;p.ty=area.cy+(p.ty-o.cy)*k}}
   if(ui.spot){ui.spot.x=area.cx+(ui.spot.x-o.cx)*k;ui.spot.y=area.cy+(ui.spot.y-o.cy)*k}
 }
@@ -1031,13 +1102,14 @@ function light(t,alpha){
 const BODY=[...Array(4)].map((_,i)=>({size:[.64,1.54],fin:[i,66,24,1]})).concat([
   {size:[.40,.66],fin:[4,66,10,.5],half:1},{size:[.52,.95],fin:[4,92,31,.5]},{size:[.52,.98],fin:[8,86,44,.55]},{size:[.85,1.95],fin:[4,68,16,.8]},
   {size:[.62,1.38],fin:[1,68,27,.75]},{size:[.66,1.55],fin:[5,66,32,.8]},{size:[.55,1.02],fin:[6,96,38,.65]},{size:[.44,.70],fin:[7,60,12,.55],half:1}])
-const PH=14,FW=230,FH=300,frames=new Map
-function koiFrame(type,phase,turn){
-  const key=type*1000+phase*10+turn;if(frames.has(key))return frames.get(key)
+const PH=18,FW=230,FH=300,frames=new Map
+function koiFrame(type,phase){
+  const key=type*100+phase;if(frames.has(key))return frames.get(key)
+  if(frames.size>PH*8){const live=new Set(s.fish.map(f=>f.type));for(const k of frames.keys())if(!live.has(floor(k/100)))frames.delete(k)} // 不在池里的鱼不留画面，省内存
   const B=BODY[type],[fi,fy,fx,fs]=B.fin,m=img.koi[type],fin=img.fin[fi];if(!m.naturalWidth||!fin.naturalWidth)return null
   const e=B.half?.5:1,st=1/e,k=document.createElement('canvas');k.width=FW*e;k.height=FH*e;const x=k.getContext('2d'),a=phase/PH*tau;x.scale(e,e)
-  const bend=y=>{const v=y/FH;return sin(a-v*4.2)*(1.4+15*v*v)+(turn-1)*28*v*v}
-  for(const side of[-1,1]){x.save();x.translate(FW/2+bend(fy)+side*fx,fy);x.scale(side*fs,fs);x.rotate(.62+.24*sin(a*1+side*.5)-(turn-1)*side*.22);x.drawImage(fin,-3,-24,66,48);x.restore()}
+  const bend=y=>{const v=y/FH;return sin(a-v*4.2)*(1.4+15*v*v)}
+  for(const side of[-1,1]){x.save();x.translate(FW/2+bend(fy)+side*fx,fy);x.scale(side*fs,fs);x.rotate(.62+.24*sin(a*1+side*.5));x.drawImage(fin,-3,-24,66,48);x.restore()}
   for(let y=0;y<FH;y+=st)x.drawImage(m,0,y,150,st,FW/2-75+bend(y),y,150,st)
   const d=document.createElement('canvas');d.width=46;d.height=60;const q=d.getContext('2d');q.drawImage(k,0,0,46,60);q.globalCompositeOperation='source-in';q.fillStyle='#02161c';q.fillRect(0,0,46,60)
   const r={k,d};frames.set(key,r);return r
@@ -1067,12 +1139,22 @@ function hunts(t){
   const pairs=[];s.fish.forEach((a,i)=>s.fish.forEach(b=>{if(chases(a,b))pairs.push([i,b])}));if(!pairs.length)return
   const[i,b]=pairs[floor(random()*pairs.length)];if(poses[i]){poses[i].prey=b;poses[i].hunt=t+3.5}
 }
+// 转弯：整尾鱼分几段斜着接起来，弯多少都连续，不会一下子跳到另一张图
+const CUT=[0,.34,.54,.71,.86,1]
+function bent(m,turn,x,y,w,h){
+  const W0=m.width,H0=m.height;if(Math.abs(turn)<.02)return g.drawImage(m,x,y,w,h)
+  const off=v=>-turn*28/FW*w*v*v
+  for(let i=0;i<5;i++){
+    const a=CUT[i],b=CUT[i+1],y0=y+a*h,k=(off(b)-off(a))/((b-a)*h),e=off(a)-k*y0,more=i<4?1.5/H0:0
+    g.transform(1,0,k,1,e,0);g.drawImage(m,0,a*H0,W0,(b-a+more)*H0,x,y0,w,(b-a+more)*h);g.transform(1,0,-k,1,-e,0)
+  }
+}
 function drawKoi(f,p,shadow){
-  const fr=koiFrame(f.type,floor(p.ph/tau*PH)%PH,round(p.turn*-1)+1);if(!fr)return
+  const fr=koiFrame(f.type,floor(p.ph/tau*PH)%PH);if(!fr)return
   const z=p.z=sizeOf(f)*p.big;g.save()
   if(shadow){g.globalAlpha=.42;g.translate(p.x+9+p.depth*6,p.y+15+p.depth*9)}else g.translate(p.x,p.y)
   if(!shadow&&f.sick)g.filter=lite?'none':'saturate(.45) brightness(.92)'
-  g.rotate(p.a+PI/2);g.drawImage(shadow?fr.d:fr.k,-36.4*z,-40*z,72.8*z,95*z);g.restore()
+  g.rotate(p.a+PI/2);bent(shadow?fr.d:fr.k,p.turn,-36.4*z,-40*z,72.8*z,95*z);g.restore()
 }
 const ripple=(x,y,r=34,delay=0)=>rings.push({x,y,r,t:-delay})
 function scatter(o,p,{q,big,food}){
@@ -1102,6 +1184,7 @@ function frame(ms){
   growCaustic()
   if(bout)return drawBout(dt,t)
   g.setTransform(D,0,0,D,0,0);g.drawImage(back,0,0,W,H)
+  if(glide.t<1){glide.t=min(1,glide.t+dt*3.6);const q=(1-glide.t)**3;g.transform(1+(glide.k-1)*q,0,0,1+(glide.k-1)*q,glide.x*q,glide.y*q);g.drawImage(back,0,0,W,H)}
   while(poses.length<s.fish.length){const p=anyPlace();poses.push(newPose(p.x,p.y))}
   poses.length=s.fish.length
   const bad=(1-s.water/100)*(intro?.25:1),wet=raining()
@@ -1137,11 +1220,16 @@ function pellet(q,sink){
 /* ───────── 云存档：登录是可选的，不登录就和以前一样只存本机 ───────── */
 // CLOUD 是网站的 Firebase 配置（公开的，不是密钥），没填时这一段完全不出现
 const META='hejian.cloud',ON='hejian.cloud.on',BACK='hejian.cloud.back',BEFORE=KEY+'.before',MOVE='hejian.move',MOVED='hejian.moved',LIMIT=60000,OLD='https://hkleong.github.io/pond-life-sim/',HOME='摸鱼塘搬到这里了，以后直接打开这个网址就好'
-const C={api:null,user:null,state:CLOUD?'out':'none',busy:false,opening:false,at:0,pushed:0,ask:null,move:null,later:false,again:false,denied:0,timer:0,saved:0,badPhoto:''}
+const C={api:null,user:null,state:CLOUD?'out':'none',busy:false,opening:false,at:0,pushed:0,ask:null,move:null,later:false,again:false,denied:0,timer:0,saved:0,badPhoto:'',fresh:false,tries:0,why:''}
 const readBox=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const writeBox=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 const print=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return((b>>>0)*2097152+(a>>>11)).toString(36)}
 const openSave=t=>{try{if(typeof t!='string'||t.length>LIMIT)return null;const d=JSON.parse(t);return d&&typeof d=='object'&&Array.isArray(d.fish)?d:null}catch{return null}}
+// 一份存档养到什么程度：卖鱼收入只会变多，用来认出哪份玩得久
+const worth=d=>num(d.money,0,0,1e12)+num(d.earned,0,0,1e12)+sum(d.fish.slice(0,200),f=>num(f?.length,0,0,200)*4)
+const better=(a,b)=>{const x=worth(a),y=worth(b);return Math.abs(x-y)<max(60,max(x,y)*.1)?0:x>y?1:-1}
+const older=(a,b)=>num(a.earned,0,0,1e12)<num(b.earned,0,0,1e12)||num(a.sold,0,0,1e9)<num(b.sold,0,0,1e9)
+const inTime=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('deadline')),20000))]) // 手机切走时，请求可能一直没回音
 const lastPlayed=d=>floor(max(0,num(d.played,0,0,1e15),...(Array.isArray(d.diary)?d.diary:[]).slice(-1).map(x=>num(x?.t,0,0,1e15)),...d.fish.slice(0,200).map(f=>num(f?.at,0,0,1e15))))
 // 本机记着：上次和云端对齐到第几版（gen、rev），之后有没有再玩过（edits 比 done 多）。结果只有这几种：
 // push 存上去，pull 换成云端的，ask 让玩家选，gone 云端被删了，same 一样，wait 还没开始玩
@@ -1159,38 +1247,45 @@ function touched(){
   soon()
 }
 // 省着存：两次之间至少隔两分钟，离开页面时补存一次
-function soon(){if(!C.user||C.timer||C.state=='off')return;C.timer=setTimeout(()=>{C.timer=0;upload()},max(15000,C.pushed+120000-now()))}
+function soon(){if(!C.user||C.timer||C.state=='off')return;C.timer=setTimeout(()=>{C.timer=0;upload()},max(10000,C.pushed+45000-now()))}
 const waiting=()=>!C.api||!C.user||C.busy||C.coming||C.move||C.ask
 async function guard(work){
   if(waiting())return;if(bout){C.again=true;return}
-  C.busy=true;paintCloud();try{await work()}catch(e){
-    if(e?.code=='permission-denied'&&++C.denied<3){C.again=true;C.state='wait'}else C.state=navigator.onLine===false||/unavailable|network|offline|deadline/i.test((e?.code||'')+(e?.message||''))?'offline':'err'
-    if(C.state=='offline'||C.state=='err'){clearTimeout(C.timer);C.timer=setTimeout(()=>{C.timer=C.denied=0;sync()},300000)}
+  C.busy=true;paintCloud();try{await work();if(C.state!='err')C.why=''}catch(e){
+    C.why=String(e?.code||e?.name||'未知').replace(/^firestore\//,'').slice(0,40);console.warn('cloud',e)
+    if(e?.code=='permission-denied'&&++C.denied<3){C.again=true;C.state='sync'}else C.state=navigator.onLine===false||/unavailable|network|offline|deadline/i.test((e?.code||'')+(e?.message||''))?'offline':'err'
+    if(C.state=='offline'||C.state=='err'){clearTimeout(C.timer);C.timer=setTimeout(()=>{C.timer=C.denied=0;sync()},[5000,30000][C.tries++]||300000)}
   }finally{C.busy=false;paintCloud()}
 }
 const sync=()=>guard(async()=>{
-  const uid=C.user.uid,cloud=await C.api.get(uid);if(C.user?.uid!=uid)return
+  const uid=C.user.uid,cloud=await inTime(C.api.get(uid));if(C.user?.uid!=uid)return
   C.at=now();C.saved=num(cloud?.at,0,0,1e15);if(bout){C.again=true;return}
-  if(cloud){const d=openSave(cloud.data);if(!d||num(d.v,0,0,99)>2){C.state=d?'newer':'err';return}}
+  const d=cloud&&openSave(cloud.data),hi=C.fresh;C.fresh=false;C.tries=0
+  if(cloud&&(!d||num(d.v,0,0,99)>2)){C.state=d?'newer':'err';return}
   let m=myMeta()
   // 上次存上去了但没收到回音：认出是自己存的
   if(m?.sent&&cloud&&m.gen==cloud.gen&&m.sent.rev==cloud.rev&&m.sent.sum==print(cloud.data)){m={...m,rev:cloud.rev,done:m.sent.edits,sent:null};writeBox(META,m)}
-  const what=decide(m,cloud,{starter:!!s.starter,text:JSON.stringify(s)}),linked={uid,gen:cloud?.gen,rev:cloud?.rev,edits:0,done:0}
-  if(what=='push')return push(cloud?m:null)
-  if(what=='pull'){const old=localStorage.getItem(KEY);if(!s.starter)writeBox(KEY+'.synced',{t:now(),data:old});if(adopt(cloud.data)){writeBox(META,linked);C.state='ok';if(!intro)toast('已换成云端的最新进度')}return}
+  let what=decide(m,cloud,{starter:!!s.starter,text:JSON.stringify(s)}),linked={uid,gen:cloud?.gen,rev:cloud?.rev,edits:0,done:0}
+  if(what=='pull'&&!s.starter&&older(d,s))what='ask' // 云端那份反而玩得少：别自动换掉这里的，先问
+  if(what=='push'){await push(cloud?m:null);if(hi&&!cloud&&C.state=='ok')tell(s.earned||s.sold?'up':'none');return}
+  if(what=='pull'){const old=localStorage.getItem(KEY);if(!s.starter&&!(aside()&&better(aside(),s)>0))writeBox(KEY+'.synced',{t:now(),data:old});if(adopt(cloud.data)){writeBox(META,linked);C.state='ok';if(hi)tell('down');else if(!intro)toast('已换成云端的最新进度')}return}
   if(what=='link')writeBox(META,linked)
   if(what=='ask'){C.ask=cloud;C.later=false}
   C.state=what=='link'||what=='same'?'ok':what
+  if(hi&&what=='ask'&&!intro){endLesson();openPanel('choose')}else if(hi&&what=='wait')tell('none')
 })
+const panelIs=n=>panel?.name==n
+const aside=()=>openSave(readBox(KEY+'.synced')?.data)
+const tell=k=>{if(intro)return;endLesson();openPanel('came',k)}
 const upload=()=>{const m=myMeta();if(!m?.rev||m.sent)return sync();if(m.off||m.edits<=m.done)return;return guard(()=>push(m))}
 async function push(base){
   const uid=C.user.uid,data=JSON.stringify(s),old=readBox(META),edits=old?.uid==uid&&!old.off?old.edits||0:0
   if(data.length>LIMIT){C.state='err';return}
   const rev=(base?.rev||0)+1,gen=base?.gen||'g'+now().toString(36)+random().toString(36).slice(2,12)
   writeBox(META,{uid,gen,rev:rev-1,edits,done:base?base.done||0:-1,sent:{rev,edits,sum:print(data)}})
-  await C.api.put(uid,{data,gen,rev,coins:floor(s.money),fish:s.fish.length,played:lastPlayed(s)})
+  await inTime(C.api.put(uid,{data,gen,rev,coins:floor(s.money),fish:s.fish.length,played:lastPlayed(s)}))
   const m=readBox(META);if(m?.uid==uid&&m.gen==gen)writeBox(META,{...m,rev,done:edits,sent:null})
-  C.state='ok';C.pushed=C.at=C.saved=now();C.denied=0;if(m?.edits>edits)soon()
+  C.state='ok';C.pushed=C.at=C.saved=now();C.denied=C.tries=0;if(m?.edits>edits)soon()
 }
 // 换上另一份存档：不用刷新网页
 function adopt(text){
@@ -1213,16 +1308,24 @@ function choose(other){
   if(other&&!adopt(c.data))return
   writeBox(META,link);C.ask=null;C.state='ok';closePanel();C.chose=false;toast(other?'换成云端那份了':'就用这台设备的');paintCloud();if(!other)upload()
 }
-function restore(){
-  const b=readBox(BEFORE);if(!b||!openSave(b.data))return
+function restore(box=BEFORE){
+  const b=readBox(box);if(!b||!openSave(b.data))return
   const now=mineText();if(!keepBefore(now,'mine'))return;if(adopt(b.data)){touched();toast('找回来了，刚才那份也留着')}
 }
 const when=t=>{if(!t)return'不知道';const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getMonth()+1} 月 ${d.getDate()} 日 ${p(d.getHours())}:${p(d.getMinutes())}`}
-const saveCard=(who,d,k)=>`<div class="save"><b>${who}</b><div><span>虚拟币</span><b>${n0(num(d.money,0,0,1e12))}</b></div><div><span>鱼</span><b>${min(200,d.fish.length)} 尾</b></div><div><span>最后玩</span><b>${d.starter?'还没玩过':when(lastPlayed(d))}</b></div><button class="buy" data-use="${k}">用这份</button></div>`
+const saveCard=(who,d,k,pick=0)=>`<div class="save ${pick>0?'advised':''}"><b>${who}</b>${pick>0?'<span class="tag g1">推荐</span>':''}<div><span>虚拟币</span><b>${n0(num(d.money,0,0,1e12))}</b></div><div><span>鱼</span><b>${min(200,d.fish.length)} 尾</b></div><div><span>最后玩</span><b>${d.starter?'还没玩过':when(lastPlayed(d))}</b></div><button class="${pick<0?'soft':'buy'}" data-use="${k}" ${pick<0?'data-less':''}>用这份</button></div>`
+const inside=d=>`${n0(num(d.money,0,0,1e12))} 币、${min(200,d.fish.length)} 尾鱼`
 PANELS.choose={title:'用哪一份存档？',html(){
     const mv=C.move,o=openSave(mv?mv.data:C.ask?.data);if(!o)return'<div class="empty">已经处理好了</div>'
-    return`<p class="note first">${mv?(readBox(MOVED)||[]).includes(mv.id)?'这份旧网址的存档之前带来过，这里后来又玩过。':'你的鱼从旧网址带过来了。':'这台设备和云端的存档不一样。'}选一份接着养。</p><div class="cards">${mv?saveCard('旧网址带来的',o,1)+saveCard(s.starter?'这里的新池':'这里现在的',s,0):saveCard('这台设备',s,0)+saveCard('云端',o,1)}</div><p class="note">没选的那份会留在这台设备上，在「记录」的「存档」里可以找回。${mv&&(C.user||readBox(ON))?'选好后会存到云端；如果云端有别的进度，会再问你一次。':''}</p>`},
-  bind(el){el.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>choose(+b.dataset.use))}}
+    const w=better(o,s),there=saveCard(mv?'旧网址带来的':'云端',o,1,w),here=saveCard(mv?s.starter?'这里的新池':'这里现在的':'这台设备',s,0,-w)
+    return`<p class="note first">${mv?((readBox(MOVED)||[]).includes(mv.id)?'这份旧网址的存档之前带来过，这里后来又玩过。':'你的鱼从旧网址带过来了。')+'选一份接着养。':`云端有 <b>${inside(o)}</b>，和这台设备上的不一样。选一份接着养。`}</p><div class="cards">${mv||w>0?there+here:here+there}</div>${w?`<p class="note">推荐的那份养得比较久。</p>`:''}<p class="note">没选的那份会留在这台设备上，在「记录」的「存档」里可以找回。${mv?(C.user||readBox(ON))?'选好后会存到云端；如果云端有别的进度，会再问你一次。':'':'选「这台设备」会把云端换成这里的。'}</p>`},
+  bind(el){el.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{if('less'in b.dataset){delete b.dataset.less;b.textContent='确定用这份？';return}choose(+b.dataset.use)})}}
+// 刚登录完：说清楚云端有没有鱼、用的是哪个账号
+PANELS.came={title:'登录好了',html(k){
+    const who=C.user?.email?`<p class="note">账号：${safe(C.user.email)}</p>`:''
+    return k=='none'?`<div class="cloud"><p class="now">这个账号的云端原本没有鱼</p>${who}<p>${s.starter?'':'现在这一池已经存上去了。'}如果你的鱼在别的地方，例如 Safari 或另一台手机，请在那边打开「我的账户」，看看是不是同一个邮箱，再按「现在就存」。</p><button class="cta" data-ok>就在这里养</button><button class="plain wide" data-c="in">换一个 Google 账号</button></div>`
+      :`<div class="cloud"><p class="now">${k=='down'?'云端的鱼带过来了':'这里的鱼存上云端了'}<small>${inside(s)}</small></p>${who}<p>${k=='down'?'从这里接着养，会自动存回云端。':'在别的手机，或从主画面图标打开时，用同一个账号登录，就是这一池。'}</p><button class="cta" data-ok>好</button></div>`},
+  bind(el){bindCloud(el);el.querySelector('[data-ok]').onclick=closePanel}}
 PANELS.wipe={title:'删除云端存档',back:'book',html:()=>`<div class="confirm"><p class="warn">云端那份会永久删除，不能找回。</p><p class="note">这台设备上的鱼和币不受影响，之后只存在本机。其他设备上的也还在，只是不再同步。</p><div class="two"><button class="plain">不删了</button><button class="cta">删除云端存档</button></div></div>`,
   bind(el){el.querySelector('.plain').onclick=()=>openPanel('book');el.querySelector('.cta').onclick=wipe}}
 async function wipe(){
@@ -1230,18 +1333,20 @@ async function wipe(){
   try{await C.api.del(uid);writeBox(META,{uid,off:1});C.ask=null;C.state='off';toast('云端存档删掉了')}catch{toast('没删成，请检查网络再试')}
   C.busy=false;openPanel('book')
 }
-const SAYS_CLOUD={load:'正在连接…',sync:'正在核对…',wait:'开始玩以后会自动存上去',offline:'现在连不上网，先存在本机，连上再补存',err:'这次没存上去，过几分钟会再试',newer:'云端是更新的版本存的，请刷新网页再玩',ask:'两份存档不一样，等你选一份',gone:'云端存档已在别的设备删除，现在只存本机',off:'云端没有存档，现在只存本机',fail:'登录功能没读出来，请检查网络'}
-const cloudLine=()=>C.busy?SAYS_CLOUD.sync:SAYS_CLOUD[C.state]||(C.pushed||C.at?`云端和这里一样，${ago(max(C.pushed,C.at))}核对过`:'云端和这里一样')
+const SAYS_CLOUD={load:'正在连接…',sync:'正在核对…',wait:'这个账号的云端还没有存档，开始玩以后会自动存上去',offline:'现在连不上网，先存在本机，连上再补存',err:'这次没存上去，过几分钟会再试',newer:'云端是更新的版本存的，请刷新网页再玩',ask:'两份存档不一样，等你选一份',gone:'云端存档已在别的设备删除，现在只存本机',off:'云端没有存档，现在只存本机',fail:'登录功能没读出来，请检查网络'}
+const WHY={'permission-denied':'云端没有放行','unauthenticated':'登录过期了，请重新登录','resource-exhausted':'今天的云端用量满了'}
+const cloudLine=()=>C.busy?SAYS_CLOUD.sync:C.state=='err'&&C.why?`${C.at?'这次没存上去':'没读到云端的存档'}：${WHY[C.why]||'出了点问题，会自动再试'}（${safe(C.why)}）`:C.move?'有两份存档，等你选一份':C.ask&&openSave(C.ask.data)?`云端有 ${inside(openSave(C.ask.data))}，和这里不一样，等你选一份`
+  :!C.at&&(C.state=='err'||C.state=='offline')?'还没读到云端的存档，过一会儿会再试':SAYS_CLOUD[C.state]||(dirty()?'有新的进度还没存上去，稍后会自动存':C.pushed||C.at?`云端和这里一样，${ago(max(C.pushed,C.at))}核对过`:'正在核对…')
 const dirty=()=>{const m=myMeta();return!!m&&m.edits>m.done}
-const cloudButton=()=>C.ask||C.move?'<button class="cta" data-c="ask">选一份存档</button>':C.state=='gone'||C.state=='off'?'<button class="cta" data-c="again">重新存一份到云端</button>':`<button class="cta" data-c="sync" ${C.busy?'disabled':''}>现在就存</button>`
+const cloudButton=()=>C.ask||C.move?'<button class="cta" data-c="ask">选一份存档</button>':C.state=='gone'||C.state=='off'?'<button class="cta" data-c="again">重新存一份到云端</button>':C.state=='wait'?'<button class="cta" data-c="in">换一个 Google 账号</button>':`<button class="cta" data-c="sync" ${C.busy?'disabled':''}>${!C.at&&(C.state=='err'||C.state=='offline')?'再读一次云端':'现在就存'}</button>`
 const loginButton=()=>`<button class="cta" data-c="in" ${C.api?'':'disabled'}>${C.api?'用 Google 登录':C.state=='fail'?'暂时登录不了':'正在准备登录…'}</button>${C.state=='fail'?'<button class="more" data-c="retry">再试一次</button>':''}`
 function cloudPage(){
   if(!CLOUD)return s.starter?`<div class="cloud"><h3>摸鱼塘搬新家了</h3><p>新网址可以登录，换手机鱼也在。这里还没开始养，直接去新网址就好。</p><button class="cta" data-c="go">去新网址</button></div>`
     :`<div class="cloud"><h3>摸鱼塘搬新家了</h3><p>新网址可以登录，换手机鱼也在。你的 ${n0(s.money)} 币和 ${s.fish.length} 尾鱼都能带过去。</p><button class="cta" data-c="go">把我的鱼带到新网址</button><p class="note">这里的鱼不会删，会留着。带过去以后，两边是分开的，请在新网址接着养。</p></div>`
-  const b=readBox(BEFORE),d=b&&openSave(b.data),back=d?`<h3>找回上一份</h3><div class="item"><div class="info"><b>${{mine:'这台设备换下来的',cloud:'没选的云端存档',old:'没选的旧网址存档'}[b.from]||'上一份'}</b><br>${n0(num(d.money,0,0,1e12))} 币，${min(200,d.fish.length)} 尾鱼，${when(num(b.t,0,0,1e15))} 换下</div><button class="buy" data-c="restore">换回来</button></div>`:''
-  if(!C.user)return`<div class="cloud"><h3>换手机，鱼也在</h3><p>用 Google 登录后，会存一份进度到云端，换设备接着养。不登录也能一直玩，只是存档只在这台设备上。</p>${loginButton()}<p class="note">云端只存游戏进度，不存邮箱，只有你自己能读写。</p></div>${back}`
+  const b=readBox(BEFORE),d=b&&openSave(b.data),back=d?`<h3>找回上一份</h3><div class="item"><div class="info"><b>${{mine:'这台设备换下来的',cloud:'没选的云端存档',old:'没选的旧网址存档'}[b.from]||'上一份'}</b><br>${n0(num(d.money,0,0,1e12))} 币，${min(200,d.fish.length)} 尾鱼，${when(num(b.t,0,0,1e15))} 换下</div><button class="buy" data-c="restore">换回来</button></div>`:'',q=aside(),lost=q&&better(q,s)>0?`<h3>这台设备之前的一份</h3><div class="item"><div class="info"><b>和云端核对时换下来的</b><br>${inside(q)}，${when(num(readBox(KEY+'.synced').t,0,0,1e15))} 换下</div><button class="buy" data-c="lost">换回来</button></div>`:''
+  if(!C.user)return`<div class="cloud"><h3>换手机，鱼也在</h3><p>用 Google 登录后，会存一份进度到云端，换设备接着养。不登录也能一直玩，只是存档只在这台设备上。</p>${loginButton()}<p class="note">云端只存游戏进度，不存邮箱，只有你自己能读写。从主画面图标打开的和 Safari 里的是两份存档，两边登录同一个账号，就是同一池鱼。</p></div>${back}${lost}`
   return`<div class="cloud"><h3>已登录 <small>${safe(C.user.name||C.user.email)}</small></h3><p class="now">${cloudLine()}</p>${cloudButton()}
-<div class="two"><button class="plain" data-c="out">退出登录</button><button class="plain" data-c="wipe" ${C.state=='off'||C.state=='gone'?'disabled':''}>删除云端存档</button></div><p class="note">平时会自动存。退出登录后，鱼还留在这台设备上。</p></div>${back}`
+<div class="two"><button class="plain" data-c="out">退出登录</button><button class="plain" data-c="wipe" ${C.state=='off'||C.state=='gone'?'disabled':''}>删除云端存档</button></div><p class="note">平时会自动存。退出登录后，鱼还留在这台设备上。</p></div>${back}${lost}`
 }
 /* ───────── 我的账户：右上角头像 ───────── */
 // 头像、名字、邮箱只在登录时由 Google 给到这台设备，画在页面上，不写进存档，也不上传
@@ -1254,7 +1359,7 @@ function mePage(){
   const u=C.user,b=s.book,A=s.arena,n=s.fish.length,can=s.fish.filter(f=>!cannotSell(f)),row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`
   return`<div class="who"><span class="face">${face()}</span><div>${u?`<b>${safe(u.name||'已登录')}</b>${u.email?`<small>${safe(u.email)}</small>`:''}`:`<b>还没登录</b><small>${CLOUD?'鱼只存在这台设备上，登录后换手机也在':'这里是旧网址，去新网址可以登录'}</small>`}</div></div>
 <div class="cloud">${u?`<p class="now">${cloudLine()}${C.saved?`<small>上次存上：${when(C.saved)}</small>`:''}</p>${cloudButton()}`:CLOUD?loginButton():`<button class="cta" data-c="go">${s.starter?'去新网址':'把我的鱼带到新网址'}</button>`}</div>
-<h3>我的鱼塘</h3><div class="bill plainbill">${s.starter?'':row('开始记录的日子',day(b.since))}${row('虚拟币',n0(s.money))}${row('鱼',n?`${n} 尾，共 ${grams(sum(s.fish,weigh))}`:'还没有鱼')}${can.length?row(`够重能卖的 ${can.length} 尾，按眼下行情`,n0(sum(can,f=>appraise(f).total))+' 币'):''}${row('累计卖鱼收入',s.sold?`${n0(s.earned)} 币，${n0(s.sold)} 尾`:'还没卖过')}${row('斗鱼场',A.win+A.lose?`${AR.ranks[rankOf()]}，赢 ${A.win} 输 ${A.lose}`:'还没上过场')}</div>
+<h3>我的鱼塘</h3><div class="bill plainbill">${s.starter?'':row('开始记录的日子',day(b.since))}${row('虚拟币',n0(s.money))}${row('鱼',n?`${n} 尾，共 ${grams(sum(s.fish,weigh))}`:'还没有鱼')}${can.length?row(`够重能卖的 ${can.length} 尾，按眼下行情`,n0(sum(can,f=>appraise(f).total))+' 币'):''}${row('累计卖鱼收入',s.sold?`${n0(s.earned)} 币，${n0(s.sold)} 尾`:'还没卖过')}${row('图鉴',`${dexCount()} / ${KINDS.length*4}，${dexRank()}`)}${row('斗鱼场',A.win+A.lose?`${AR.ranks[rankOf()]}，赢 ${A.win} 输 ${A.lose}`:'还没上过场')}</div>
 <div class="set"><span><b>环境音</b><small>雨声、水声和按钮声</small></span><button class="switch" role="switch" aria-checked="${soundOn}" aria-label="环境音" data-sound></button></div>
 ${LOOK=='b'?'<div class="set"><span><b>玩法教学</b><small>从头带你走一遍</small></span><button class="soft" data-teach>再看一次</button></div>':''}${u?'<button class="plain wide" data-c="out">退出登录</button><p class="note">名字、头像和邮箱只显示给你自己看，不会存进云端存档。找回上一份、删除云端存档，在「记录」的「存档」里。</p>':''}`
 }
@@ -1295,10 +1400,14 @@ const CLOUD_DO={
   go:()=>goNew(),
   async in(){
     const b=event?.currentTarget;if(b)b.disabled=true
-    try{await C.api.signIn(()=>writeBox(BACK,1))}catch(e){if(!/popup-closed|cancelled-popup|user-cancelled/.test(e?.code||''))toast(/network/.test(e?.code||'')?'连不上网，请稍后再试':/popup-blocked|not-supported/.test(e?.code||'')?'登录窗口被浏览器拦下了，允许弹出窗口后再试':'没登录成功，请再试一次',3200)}
-    paintCloud()},
-  retry(){C.state='out';connect()},sync(){C.denied=0;sync().then?.(()=>{if(myMeta()?.edits>myMeta()?.done)upload()})},ask(){C.later=false;openPanel('choose')},
-  again(){writeBox(META,null);C.state='sync';sync()},wipe(){openPanel('wipe')},restore,
+    C.fresh=true
+    try{await C.api.signIn(()=>writeBox(BACK,1));setTimeout(()=>C.fresh&&C.user&&!C.busy&&sync(),500)}catch(e){C.fresh=false;if(!/popup-closed|cancelled-popup|user-cancelled/.test(e?.code||''))toast(/network/.test(e?.code||'')?'连不上网，请稍后再试':/popup-blocked|not-supported/.test(e?.code||'')?'登录窗口被浏览器拦下了，允许弹出窗口后再试':'没登录成功，请再试一次',3200)}
+    if(b)b.disabled=false;paintCloud()},
+  retry(){C.state='out';connect()},async sync(){
+    if(C.ask||C.move)return CLOUD_DO.ask();if(C.busy)return toast('正在核对，稍等一下')
+    C.denied=C.tries=0;await sync();if(dirty()&&C.state=='ok')await upload()
+    if(!C.ask&&!panelIs('came'))toast(C.state=='ok'&&!dirty()?'存上云端了':cloudLine(),2600)},ask(){C.later=false;openPanel('choose')},
+  again(){writeBox(META,null);C.state='sync';sync()},wipe(){openPanel('wipe')},restore:()=>restore(),lost:()=>restore(KEY+'.synced'),
   out(){PANELS.leave.back=panel?.name=='book'?'book':'me';openPanel('leave');sync()},
   async leave(){
     if(C.busy)return toast('正在存，稍等一下再退')
@@ -1317,10 +1426,10 @@ async function connect(){
   try{
     const m=await import(CLOUD_FILE);let seen;const first=new Promise(r=>seen=r)
     C.api=m.open(CLOUD,u=>{
-      C.user=u;C.ask=null;C.again=false;C.saved=0;clearTimeout(C.timer);C.timer=0;C.denied=0
+      C.user=u;C.ask=null;C.again=false;C.saved=0;clearTimeout(C.timer);C.timer=0;C.denied=C.tries=C.at=C.pushed=0
       if(u){writeBox(ON,1);C.state='sync';setTimeout(sync)}else C.state='out'
       seen();paintCloud()})
-    await first;if(readBox(BACK)){writeBox(BACK,null);await C.api.back().catch(()=>toast('没登录成功，请再试一次',2600))}
+    await first;if(readBox(BACK)){writeBox(BACK,null);if(C.user)C.fresh=true;await C.api.back().catch(()=>toast('没登录成功，请再试一次',2600))}
   }catch{if(!C.api)C.state='fail'}
   C.opening=false;paintCloud()
 }
@@ -1358,15 +1467,16 @@ function wasMoved(d){
 }
 function greet(){
   $('goNew').hidden=!GO||!!s.starter
+  $('cloudIn').textContent=s.starter?'以前养过？登录把鱼带过来':'登录，换手机鱼也在'
   if(isNew){$('hello').textContent='五尾锦鲤，等你来养';$('learn').textContent='跳过教学，直接进去';$('learn').onclick=()=>enter(false)}
   else{$('hello').textContent=s.fish.length?`欢迎回来，${s.fish.length} 尾鱼在等你`:'欢迎回来，池子等着新的鱼';$('learn').textContent='先看玩法教学';$('learn').onclick=()=>enter(true)}
 }
 setInterval(()=>{
   if(C.again&&!bout&&!C.busy){C.again=false;sync()}
-  if((C.move||C.ask)&&!C.later&&!bout&&!panel&&!intro&&lesson==-1)openPanel('choose')
+  if((C.move||C.ask)&&!C.later&&!bout&&!panel&&!intro){endLesson();openPanel('choose')}
 },700)
 if(CLOUD){
-  document.addEventListener('visibilitychange',()=>{const m=myMeta();if(document.hidden){if(m?.edits>m?.done&&now()-C.pushed>15000)upload()}else if(now()-C.at>60000)sync()})
+  document.addEventListener('visibilitychange',()=>{const m=myMeta();if(document.hidden){if(m?.edits>m?.done)upload()}else if(now()-C.at>20000)sync()})
   addEventListener('online',()=>sync())
 }
 
@@ -1374,23 +1484,24 @@ if(CLOUD){
 c.addEventListener('click',e=>{
   if(intro)return;const p={x:e.clientX,y:e.clientY};if(!inPond(p))return;ripple(p.x,p.y,40);ui.spot=p
   if(!s.fish.length)return openPanel('shop')
-  if(!ui.feedOpen){openFeed();sfx.plop();return}
+  if(!ui.feedOpen){const f=fishAt(p);if(f){sfx.plop();return openFish(f)}openFeed();sfx.plop();return}
   ui.spot=p;s.stock[ui.food]?doFeed(p):toast('这种饲料用完了，去小铺补一包')
 })
 $('kFeed').onclick=()=>!s.fish.length?openPanel('shop'):ui.feedOpen?closeFeed():(ui.spot=null,openFeed())
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPanel(b.dataset.open)) // 底部和侧边按钮：换位置只改 body.html
-$('plus').onclick=()=>{s.money+=RULES.freeCoins;s.book.gift+=RULES.freeCoins;save();render();if(panel)drawPanel();sfx.coin();toast('+100 虚拟币',1200)}
+function gift(){s.money+=RULES.freeCoins;s.book.gift+=RULES.freeCoins;save();render();if(panel)drawPanel();sfx.coin();toast('+100 虚拟币',1200)}
+$('plus').onclick=gift
 $('help').onclick=()=>{closePanel();closeFeed();teach()}
 function enter(learn){
   startAudio();intro=false;$('app').classList.remove('opening');$('intro').style.opacity=0;setTimeout(()=>$('intro').hidden=true,600)
-  poses.forEach(p=>p.until=0);sfx.plop();rollNews(true);relayout();if(learn)setTimeout(teach,900)
+  poses.forEach(p=>p.until=0);sfx.plop();rollNews(true);relayout();if(learn)setTimeout(()=>C.ask||C.move||C.busy||panel?.name=='came'||teach(),900)
   else if(away?.sick)setTimeout(()=>toast(`你不在时，${away.sick} 尾鱼病了`,2800),900)
 }
 if(LOOK=='b')$('news').prepend($('hint'))
 const away=pass()
 $('enter').onclick=()=>enter(isNew)
 greet();paintMe();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=()=>goNew();moveOut();if(CLOUD){$('cloudIn').onclick=()=>{enter(false);ui.book='cloud';openPanel('book')};if(readBox(ON)||readBox(BACK))connect();addEventListener('hashchange',()=>{if(/^#movez?=/.test(location.hash))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
-addEventListener('resize',relayout);Promise.all(Object.values(img).flat().map(i=>i.decode().catch(()=>0))).then(()=>{const have=new Set(mine());KINDS.forEach((_,i)=>{const f=koiFrame(i,4,1);if(f)portrait[i]=f.k.toDataURL();if(!have.has(i))frames.delete(i*1000+41)});if(panel)drawPanel()})
+addEventListener('resize',relayout);Promise.all(Object.values(img).flat().map(i=>i.decode().catch(()=>0))).then(()=>{const have=new Set(mine());KINDS.forEach((_,i)=>{const f=koiFrame(i,4);if(f)portrait[i]=f.k.toDataURL();if(!have.has(i))frames.delete(i*100+4)});if(panel)drawPanel()})
 let tick=slot()
 setInterval(()=>{
   const p=pass();if(p){save(true);if(p.sick)toast(`${p.sick} 尾鱼病了`)}
@@ -1400,7 +1511,7 @@ setInterval(()=>{
   let up=false;document.querySelectorAll('[data-until]').forEach(e=>{const ms=e.dataset.until-now();e.textContent=clock(ms);if(ms<=0)up=true})
   if(up&&panel?.name=='arena')drawPanel() // 休息好了，按钮变回能点
   if(slot()==tick)return;tick=slot()
-  if(panel?.name=='sell')drawPanel()
+  if(panel?.name=='sell'||panel?.name=='one'&&!panel.args.edit)drawPanel()
   if(panel?.name=='confirm'){const old=panel.args.total,t=appraise(panel.args.fish).total;panel.args.changed=true;drawPanel();panel.args.changed=false;if(t!=old)toast(`行情变了，现在得 ${n0(t)} 币`)}
 },500)
 requestAnimationFrame(frame)
