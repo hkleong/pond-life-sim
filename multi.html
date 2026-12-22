@@ -19,6 +19,6 @@ let n=0;window.err=t=>e.textContent+=(++n)+' '+t+'\n';window.fr={}
   document.body.append(f);window.fr[name]=f;await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,900))
   if(act!==0){try{f.contentWindow.eval("save=()=>{};enter(false);setTimeout(()=>{"+act+"},700)")}catch(x){err(name+' '+x)}await new Promise(r=>setTimeout(r,900))}
   // 量一量有没有溢出、被截断的字
-  setTimeout(()=>{const d=f.contentDocument,W=f.contentWindow;for(const b of d.querySelectorAll('button,#hint,.guess,.info,.quotes div,#stats div,h2')){if(!b.offsetParent)continue;if(b.scrollWidth>b.clientWidth+1&&!b.matches('.fit'))err(name+' clipped '+b.textContent.slice(0,20)+' '+b.scrollWidth+'>'+b.clientWidth)}if(d.documentElement.scrollWidth>w)err(name+' overflow')},1200)}
+  setTimeout(()=>{const d=f.contentDocument,W=f.contentWindow;for(const b of d.querySelectorAll('button,#hint,.guess,.info,.quotes div,#stats div,h2')){if(!b.offsetParent)continue;if(b.scrollWidth>b.clientWidth+1&&!b.matches('.fit'))err(name+' clipped '+b.textContent.slice(0,20)+' '+b.scrollWidth+'>'+b.clientWidth)}if(d.documentElement.scrollWidth>w)err(name+' overflow');W.requestAnimationFrame=()=>0},+v('hold',900));await new Promise(r=>setTimeout(r,1000))}
  document.title='done'})()
 </script>
