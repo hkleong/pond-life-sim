@@ -303,7 +303,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .decos .item>button{min-width:82px;padding:0 10px;min-height:46px}
 /* 塘主等级 */
 .card.shut{background:#f1e7cf;box-shadow:inset 0 0 0 1px #dccba3}.card.shut .fishpic{background:#ddcfa9}.card.shut .fishpic img{filter:brightness(0) opacity(.5)}.card.shut strong{color:#5d5a48}.lock{margin-top:auto;min-height:46px;display:grid;place-items:center;border-radius:14px;background:#e2d3ae;color:#5b5237;font-weight:700;font-size:14.5px}
-.lv{margin-bottom:10px}#toast .up{display:block;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff33;font-weight:600;font-size:14.5px;line-height:1.45}#toast .up b{display:block;color:#ffd977;font:700 20px/1.35 var(--serif)}
+.lv{margin-bottom:10px}#toast .grade{display:block;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff33;font-weight:600;font-size:14.5px;line-height:1.45}#toast .grade b{display:block;color:#ffd977;font:700 20px/1.35 var(--serif)}
 </style></head><body>
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
@@ -1100,7 +1100,7 @@ function sellFish({fish,total}){
   const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return goBack()
   if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
   const a=sell(fish),[p]=poses.splice(i,1);if(p)ripple(p.x,p.y,70)
-  save();render();holdTaps();goBack();rollNews(true);const win=fish.cost==null?null:a.total-round(fish.cost);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币${win==null?'':`<br><small>扣掉买和喂的，${win?(win>0?'赚 ':'亏 ')+n0(Math.abs(win))+' 币':'刚好回本'}</small>`}${a.level?`<span class="up"><b>升到${LV(a.level)}塘主</b>${a.fresh.length?`小铺开了${a.fresh.join('、')}`:'鱼种你都养过了'}</span>`:''}`,a.level?5200:2600);if(a.level)setTimeout(()=>sfx.coin(),420);emit('sold')
+  save();render();holdTaps();goBack();rollNews(true);const win=fish.cost==null?null:a.total-round(fish.cost);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币${win==null?'':`<br><small>扣掉买和喂的，${win?(win>0?'赚 ':'亏 ')+n0(Math.abs(win))+' 币':'刚好回本'}</small>`}${a.level?`<span class="grade"><b>升到${LV(a.level)}塘主</b>${a.fresh.length?`小铺开了${a.fresh.join('、')}`:'鱼种你都养过了'}</span>`:''}`,a.level?5200:2600);if(a.level)setTimeout(()=>sfx.coin(),420);emit('sold')
 }
 
 /* ───────── 斗鱼对战画面 ───────── */
