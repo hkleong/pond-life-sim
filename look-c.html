@@ -250,7 +250,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #again{flex:none;color:#ffe3a3}#again svg{width:24px;height:24px}#again.turn svg,#again.turn img{animation:turn .9s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
 #meal{order:1;font-size:12px;line-height:1.1;font-weight:700}:root:not([data-look=c]) #meal{display:none}
 .set .soft{min-height:44px;padding:0 14px}
-.team .tag{margin:3px 0 1px}.note.plus{margin:10px 0 2px}.note.plus .tag{margin:0 7px 0 0}.note.plus b{color:var(--jade-2)}
+.team .tag{margin:3px 0 1px}.team small{display:block}.note.plus{margin:10px 0 2px}.note.plus .tag{margin:0 7px 0 0}.note.plus b{color:var(--jade-2)}
 
 /* 两个方向共用：面板里的列表、卡片、按钮、分页同一套 */
 #panel h2{font-size:22px}#panel .x{width:44px;height:44px;margin:-6px -6px -6px 6px}
@@ -770,11 +770,11 @@ function fishPage({fish:f,edit}){
   return`<div class="one">${pic(f.type)}${edit?`<form class="rename"><input maxlength="8" value="${safe(f.name||'')}" placeholder="最多 8 个字" aria-label="给它取个名字" autocomplete="off" enterkeyhint="done"><button class="buy">存好</button></form>`:`<div class="called"><h3>${callIt(f)}</h3><button class="soft" data-name>${f.name?'改名':'取名字'}</button></div>`}
 <p class="kindof">${f.name?K.full+' ':''}${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}</p>
 <span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span><div class="bill plainbill">
-${row('体重',grams(g))}${row('身长',f.length.toFixed(1)+' cm')}${row('健康',round(f.h)+'%')}${row('肚子',hunger(f)>.5?'饿了':'饱着')}${row('能不能卖',no||'可以卖了')}${row(no?'按现在的体重估价':'眼下估价',n0(a.total)+' 币')}${f.tr?row('力量、速度、耐力',f.tr.join('、'))+row('斗鱼时的品相加成',edge4(f)?`${RULES.grades[f.grade].name} · 力道和体力 ${edge4(f)}`:'良品没有加成'):''}</div>
+${row('体重',grams(g))}${row('身长',f.length.toFixed(1)+' cm')}${row('健康',round(f.h)+'%')}${row('肚子',hunger(f)>.5?'饿了':'饱着')}${row('能不能卖',no||'可以卖了')}${row(no?'按现在的体重估价':'眼下估价',n0(a.total)+' 币')}${f.tr&&AR.types.includes(f.type)?row('力量、速度、耐力',f.tr.join('、'))+row('斗鱼时的品相加成',edge4(f)?`${RULES.grades[f.grade].name} · 力道和体力 ${edge4(f)}`:'良品没有加成'):''}</div>
 <div class="two"><button class="plain" data-feed>喂食</button><button class="cta" data-off ${no?'disabled':''}>${no?'还不能卖':'去卖这尾'}</button></div></div>`
 }
 // 会斗的鱼：品相给斗鱼的加成
-const edge4=f=>{const g=RULES.grades[f.grade];return f.tr&&g.fight?`+${round(g.fight*100)}%`:''}
+const edge4=f=>{const g=RULES.grades[f.grade];return AR.types.includes(f.type)&&g.fight?`+${round(g.fight*100)}%`:''}
 function openFish(f,from){PANELS.one.back=from;openPanel('one',{fish:f})}
 function fishAt(p){ // 点到哪一尾：按鱼身的长条形算，太小的鱼也给够手指大小
   let hit=null,best=1;s.fish.forEach((f,i)=>{const q=poses[i];if(!q)return;const z=q.z||1,dx=p.x-q.x,dy=p.y-q.y,u=dx*cos(q.a)+dy*sin(q.a)+7*z,v=dy*cos(q.a)-dx*sin(q.a),d=hypot(u/max(24,48*z),v/max(18,17*z));if(d<best){best=d;hit=f}});return hit
