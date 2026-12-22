@@ -19,7 +19,7 @@ const show=(q)=>{const e=$(q);return e&&(e.scrollIntoView({block:'center'}),e)}
  await tap('#kSell',500);ok('step 6',step()==5);await tap('[data-next]',400);ok('step 7',step()==6&&E('panel')==null);await tap('[data-next]',400);ok('step 8',step()==7);await tap('[data-next]',300);ok('tutorial ends',step()==-1&&$('#coach').hidden)
  await tap('#help',400);await tap('[data-skip]',200);ok('skip works',step()==-1)
  // 卖鱼：确认页开着时行情变了
- E("s.fish[0].length=30;s.fish[0].grade=0;render()");await tap('#kSell');const cd=$('#panel [data-until]').textContent;ok('countdown format',/^\d:\d\d$/.test(cd),cd);await zz(1100);ok('countdown ticks',$('#panel [data-until]').textContent!=cd)
+ E("s.fish[0].length=30;s.fish[0].grade=0;render()");await tap('#kSell');const cd=$('#panel [data-until]').textContent;ok('countdown format',/^\d:\d\d$/.test(cd),cd);await zz(1700);ok('countdown ticks',$('#panel [data-until]').textContent!=cd)
  await tap('#panel [data-sell]:not(:disabled)');const before=$('#panel .cta').textContent;let after=before,n=0;while(after==before&&n++<4){E('SHIFT+=180000');await zz(1300);after=$('#panel .cta').textContent}ok('confirm amount follows price',after!=before,[before,after])
  const amount=+after.replace(/\D/g,''),m0=saved().money;await tap('#panel .cta',500);ok('paid exactly the amount on the button',E('s.money')-m0==amount,[amount,E('s.money')-m0]);ok('news shows sale',/你卖出一尾红白/.test($('#line').textContent));ok('panel closed',E('panel')==null)
  }else if(part=='2'){

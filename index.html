@@ -923,6 +923,6 @@ setInterval(()=>{
   if(slot()==tick)return;tick=slot()
   if(panel?.name=='sell')drawPanel()
   if(panel?.name=='confirm'){const old=panel.args.total,t=appraise(panel.args.fish).total;panel.args.changed=true;drawPanel();panel.args.changed=false;if(t!=old)toast(`行情变了，现在得 ${n0(t)} 币`)}
-},1000)
+},500)
 requestAnimationFrame(frame)
 </script></body></html>
