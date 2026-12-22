@@ -101,7 +101,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 
 /* panels */
 #veil{position:absolute;inset:0;background:#04222799;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
-#panel{width:100%;max-width:560px;max-height:calc(100% - var(--sat) - 44px);display:flex;flex-direction:column;border-radius:28px 28px 0 0;padding:16px 0 0;animation:rise .3s cubic-bezier(.2,.8,.2,1);outline:0}
+#panel{width:100%;max-width:560px;max-height:calc(100% - var(--sat) - 44px);display:flex;flex-direction:column;overflow:hidden;border-radius:28px 28px 0 0;padding:16px 0 0;animation:rise .3s cubic-bezier(.2,.8,.2,1);outline:0}
 #panel .top{padding:0 16px 12px}
 #panel .purse{display:flex;align-items:center;gap:5px;font-weight:700;margin-left:auto}#panel .purse+.x{margin-left:4px}#panel .purse i{width:22px;height:22px}
 #panel .body{scrollbar-width:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px calc(var(--sab) + 18px)}
@@ -114,6 +114,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .card strong{font-size:16px}.card small{color:var(--ink-2);font-size:12px;min-height:18px}
 .card .line{display:flex;justify-content:space-between;align-items:baseline;padding:7px 3px 7px}
 .fishpic{display:block;position:relative;height:76px;border-radius:13px;overflow:hidden;background:radial-gradient(circle at 35% 25%,#5cc1ae,#17706f 60%,#0c494f)}
+.card .fishpic{height:auto;aspect-ratio:3/2}.card .fishpic img{height:120%}
 .photo{display:block;aspect-ratio:3/2;border-radius:13px;overflow:hidden;background:#d3eedd}.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .fishpic img{position:absolute;left:50%;top:50%;height:150%;transform:translate(-50%,-50%) rotate(90deg);filter:drop-shadow(5px -5px 4px #0225)}
 .buy{min-height:44px;border-radius:14px;font-weight:700;background:linear-gradient(180deg,#24907f,var(--jade-2));color:#fff;box-shadow:0 3px 0 #0c4a42,inset 0 1px 0 #fff5}
@@ -317,7 +318,7 @@ function render(){
   if(ui.feedOpen)renderFeed()
 }
 function news(){
-  const m=RULES.breeds.map((b,i)=>{const q=quote(i),d=round((q/quote(i,slot()-1)-1)*100);return`<em>${b.name} ${round(b.per*q*100)} 币/百克 <b class="${d<0?'down':'up'}">${d<0?'▼'+-d:d>0?'▲'+d:'持平'}${d?'%':''}</b></em>`})
+  const m=RULES.breeds.map((b,i)=>{const q=quote(i),d=round((q/quote(i,slot()-1)-1)*100);return`<em>${b.name} ${round(b.per*q*100)} 币/百克 <b class="${d<0?'down':d>0?'up':''}">${d<0?'▼'+-d:d>0?'▲'+d:'持平'}${d?'%':''}</b></em>`})
   const sales=s.log.slice(-3).reverse().map(l=>`<em>${ago(l.t)}，你卖出一尾${l.fish}，${grams(l.g)}，得 ${l.coins} 币</em>`)
   const best=RULES.breeds.map((_,i)=>i).sort((a,b)=>quote(b)-quote(a))[0]
   const extra=[`<em>${raining()?'池上下着细雨，鱼的胃口小一些':'池上天晴，鱼的胃口正好'}</em>`]
@@ -406,7 +407,7 @@ const PANELS={
     const left=RULES.market.ms-now()%RULES.market.ms,list=s.fish.map((f,i)=>({f,i,a:appraise(f),no:cannotSell(f)})).sort((a,b)=>!!a.no-!!b.no||b.a.total-a.a.total)
     return`<h3>眼下鱼价 <small>币/百克，约 ${Math.ceil(left/60000)} 分钟后变价</small></h3><div class="quotes">${RULES.breeds.map((b,i)=>{
       const t=slot(),v=[...Array(9)].map((_,k)=>quote(i,t-8+k)),d=round((v[8]/v[7]-1)*100)
-      return`<div>${b.name}<b>${round(b.per*v[8]*100)}</b><span class="${d<0?'down':'up'}">${d<0?'▼ '+-d:d>0?'▲ '+d:'持平'}${d?'%':''}</span><svg viewBox="0 0 64 20" preserveAspectRatio="none"><path d="M${v.map((q,k)=>k*7.6+1.5+' '+(18-(q-.75)/.55*16).toFixed(1)).join('L')}"/></svg></div>`}).join('')}</div>
+      return`<div>${b.name}<b>${round(b.per*v[8]*100)}</b><span class="${d<0?'down':d>0?'up':''}">${d<0?'▼ '+-d:d>0?'▲ '+d:'持平'}${d?'%':''}</span><svg viewBox="0 0 64 20" preserveAspectRatio="none"><path d="M${v.map((q,k)=>k*7.6+1.5+' '+(18-(q-.75)/.55*16).toFixed(1)).join('L')}"/></svg></div>`}).join('')}</div>
 <h3>池里的鱼 <small>满 ${RULES.minSale} 克才收</small></h3>${list.length?list.map(({f,i,a,no})=>`<div class="row">${pic(f.type)}<div class="info"><b>${RULES.breeds[f.type].name}</b>${tag(f.grade)}<br>${grams(a.g)} · 健康 ${round(f.h)}%</div><button class="buy" data-sell="${i}" ${no?'disabled':''}>${no||a.total+' 币'}</button></div>`).join(''):'<div class="empty">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'}
 <p class="note">卖价看体重、行情、品相和健康。满 300、600、900 克，再加价 10%、20%、30%。</p>`},
     bind(el){el.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>openPanel('confirm',{fish:s.fish[+b.dataset.sell]}));el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go))}},
