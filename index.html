@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a2f33"><meta name="apple-mobile-web-app-title" content="摸鱼塘"><meta name="description" content="摸鱼塘 · 偷闲养鱼：安静养鱼的单机小游戏，只用虚拟币。">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/app/koi-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/app/koi-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/koi-180.png"><link rel="manifest" href="assets/app/app.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/koi2-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/app/koi2-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/koi2-180.png"><link rel="manifest" href="assets/app/app2.webmanifest">
 <title>摸鱼塘 · 偷闲养鱼</title>
 <style>
 :root{
@@ -180,6 +180,14 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 /* cloud */
 .cloud h3{display:block;margin-top:4px}.cloud h3 small{display:block;overflow:hidden;text-overflow:ellipsis}.cloud p{margin:6px 0 12px}.cloud .now{padding:11px 14px;border-radius:14px;background:#e2f3ea;font-weight:700}.cloud .cta{width:100%}.cloud .two{margin-top:12px}.cloud .note{margin-top:13px}.cloud :disabled{opacity:.5}
 .save{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:12px}.save>b{font-size:17px}.save div{margin:7px 0;font-size:13px;color:var(--ink-2)}.save div b{display:block;font-size:15px;color:var(--ink)}.save .buy{width:100%;margin-top:4px}
+/* account */
+#me{position:relative;flex:none;color:#d9f1e6}#me>svg{stroke:none;width:27px;height:27px}#me>img{width:36px;height:36px;border-radius:50%;object-fit:cover}#me>b{font-size:18px;color:#fff}#me.dot:after{content:"";position:absolute;right:0;top:0;width:11px;height:11px;border-radius:50%;background:#e2452c;box-shadow:0 0 0 2px #fff}
+.who{display:flex;align-items:center;gap:13px;margin:2px 0 13px}.who>div{flex:1;min-width:0;line-height:1.4}.who div b{display:block;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{display:block;font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.face{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--jade-3),var(--jade));box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}.face svg{width:34px;height:34px;stroke:none}.face img{width:100%;height:100%;object-fit:cover}.face b{font-size:27px}
+.cloud .now small{display:block;font-weight:400;font-size:13px;color:var(--ink-2)}.cloud .now.bad{background:#fbe3da;color:#97280f}.plain.wide{display:block;width:100%;margin-top:12px}
+.bill.plainbill div{gap:12px}.bill.plainbill div b{text-align:right}
+.set{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.set span{flex:1}.set b{display:block;font-size:15px}.set small{font-size:13px;color:var(--ink-2)}
+.switch{position:relative;flex:none;width:56px;height:44px;padding:0;background:none}.switch:before{content:"";position:absolute;left:0;right:0;top:6px;height:32px;border-radius:16px;background:#cfc7b2;transition:background .2s}.switch:after{content:"";position:absolute;left:3px;top:9px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005;transition:transform .2s}.switch[aria-checked=true]:before{background:var(--jade-3)}.switch[aria-checked=true]:after{transform:translateX(24px)}
 /* arena */
 .tip{padding:12px 14px;border-radius:18px;background:#e2f3ea;box-shadow:inset 0 0 0 1px #a9d8c4;font-size:14px;margin-bottom:12px}.tip b{font-size:16px}.tip p{margin:5px 0}.tip ul{margin:0;padding-left:20px;font-weight:700}
 .rank{padding:11px 14px;border-radius:18px;background:linear-gradient(120deg,#17756a,#0c4544);color:#fff}.rank div{display:flex;align-items:center;gap:12px}.rank b{font:700 24px/1.3 var(--serif)}.rank small{color:#cfe8dc;font-size:13px}
@@ -226,7 +234,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
 <header id="hud">
-  <div class="bar"><img class="brand" alt="摸鱼塘"><div class="coin glass" id="purse"><i data-icon="coin"></i><span class="num" id="coins"></span><button id="plus" aria-label="领取 100 虚拟币">+100</button></div><button class="round glass" id="help" aria-label="玩法教学" data-icon="help"></button><button class="round glass sound" aria-label="环境音" data-icon="sound"></button></div>
+  <div class="bar"><img class="brand" alt="摸鱼塘"><div class="coin glass" id="purse"><i data-icon="coin"></i><span class="num" id="coins"></span><button id="plus" aria-label="领取 100 虚拟币">+100</button></div><button class="round glass" id="help" aria-label="玩法教学" data-icon="help"></button><button class="round glass" id="me" data-open="me" aria-label="我的账户"></button></div>
   <div id="stats" class="glass"></div>
   <div id="news" aria-label="鱼塘播报"><span>播报</span><div><p id="line"></p></div></div>
 </header>
@@ -257,7 +265,7 @@ const PICS={"shop": ["angelfish", "arowana", "betta", "catfish", "discus", "gupp
 /* 五个池子的水面形状，按图量出来的 */
 const WATER={"courtyard":{"cx":0.4839,"cy":0.4902,"r":[0.193,0.188,0.187,0.192,0.211,0.26,0.329,0.381,0.411,0.434,0.45,0.457,0.459,0.456,0.445,0.421,0.389,0.361,0.334,0.309,0.29,0.275,0.266,0.261,0.259,0.261,0.263,0.266,0.267,0.27,0.277,0.285,0.292,0.306,0.347,0.409,0.447,0.455,0.449,0.432,0.406,0.377,0.348,0.322,0.289,0.248,0.218,0.203]},"deep":{"cx":0.4897,"cy":0.4827,"r":[0.233,0.233,0.238,0.251,0.277,0.314,0.352,0.386,0.417,0.441,0.454,0.461,0.463,0.458,0.447,0.431,0.406,0.373,0.341,0.314,0.293,0.277,0.262,0.251,0.247,0.25,0.259,0.273,0.29,0.31,0.331,0.352,0.374,0.4,0.428,0.453,0.465,0.464,0.454,0.433,0.403,0.373,0.344,0.318,0.292,0.267,0.247,0.236]},"rock":{"cx":0.4907,"cy":0.4997,"r":[0.249,0.245,0.245,0.25,0.269,0.304,0.338,0.366,0.393,0.418,0.437,0.45,0.454,0.449,0.435,0.415,0.386,0.353,0.323,0.301,0.282,0.268,0.259,0.254,0.253,0.254,0.258,0.264,0.273,0.287,0.31,0.339,0.368,0.395,0.416,0.434,0.448,0.451,0.444,0.422,0.392,0.36,0.329,0.306,0.289,0.274,0.263,0.255]},"plant":{"cx":0.4858,"cy":0.4925,"r":[0.204,0.211,0.225,0.245,0.268,0.295,0.327,0.358,0.387,0.412,0.431,0.44,0.442,0.436,0.419,0.393,0.361,0.328,0.297,0.275,0.26,0.249,0.243,0.238,0.236,0.237,0.242,0.25,0.261,0.275,0.294,0.322,0.353,0.385,0.414,0.434,0.443,0.443,0.435,0.413,0.384,0.352,0.318,0.285,0.253,0.226,0.208,0.202]},"tropic":{"cx":0.4854,"cy":0.5049,"r":[0.193,0.194,0.199,0.214,0.251,0.301,0.341,0.371,0.397,0.42,0.437,0.446,0.447,0.442,0.429,0.405,0.374,0.341,0.315,0.295,0.278,0.264,0.254,0.249,0.248,0.249,0.254,0.262,0.271,0.281,0.289,0.294,0.304,0.332,0.38,0.421,0.438,0.441,0.435,0.419,0.394,0.365,0.335,0.303,0.265,0.232,0.211,0.198]}}
 /* 登录和云存档的网站配置，是公开的；null 就是不开 */
-const CLOUD=location.hostname=='chillkoi.web.app'?{"apiKey":"AIzaSyB8sXYISMV_K2AstsC89Lllifw3vtU3_OI","authDomain":"chillkoi.firebaseapp.com","projectId":"chillkoi","storageBucket":"chillkoi.firebasestorage.app","messagingSenderId":"524799604421","appId":"1:524799604421:web:abe750d29b811d284062ac"}:null,CLOUD_FILE='./cloud.js?v=95534ef6d2'
+const CLOUD=location.hostname=='chillkoi.web.app'?{"apiKey":"AIzaSyB8sXYISMV_K2AstsC89Lllifw3vtU3_OI","authDomain":"chillkoi.firebaseapp.com","projectId":"chillkoi","storageBucket":"chillkoi.firebasestorage.app","messagingSenderId":"524799604421","appId":"1:524799604421:web:abe750d29b811d284062ac"}:null,CLOUD_FILE='./cloud.js?v=68b8169b95'
 /* 只有旧网址有：搬去的新网址 */
 const GO=location.hostname=='hkleong.github.io'?'https://chillkoi.web.app/':''
 </script>
@@ -515,6 +523,7 @@ const ICON={
   close:'<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>',
   back:'<svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg>',
   coin:'<svg viewBox="0 0 26 26" stroke="none"><circle cx="13" cy="13.600" r="12" fill="#b06a10"/><circle cx="13" cy="12.500" r="12" fill="#ffd064"/><circle cx="13" cy="12.500" r="9" fill="#f0a62c"/><path d="M6.500 12.500c2.400-3.700 7-4.300 10-1.200l3-2.100v6.600l-3-2.100c-3 3.100-7.600 2.500-10-1.200Z" fill="#fff3cf"/></svg>',
+  me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.300" r="4" fill="currentColor"/><path d="M4.300 20.500c.7-4.300 3.700-6.400 7.700-6.400s7 2.100 7.700 6.400Z" fill="currentColor"/></svg>',
   arena:'<svg viewBox="0 0 24 24"><path d="M2 9c2-2.600 5.500-3 7.500-.5L12 6.500v5L9.500 9.500C7.500 12 4 11.600 2 9ZM22 15c-2-2.600-5.500-3-7.500-.5L12 12.500v5l2.500-2C16.500 18 20 17.600 22 15Z" fill="currentColor" fill-opacity=".22"/></svg>',
   attack:'<svg viewBox="0 0 24 24"><path d="M3 12h11M10 6l7 6-7 6M20 5v14"/></svg>',
   guard:'<svg viewBox="0 0 24 24"><path d="M12 3 4.500 6v5.500c0 4.700 3 7.800 7.500 9.500 4.500-1.700 7.500-4.800 7.500-9.500V6Z" fill="currentColor" fill-opacity=".25"/></svg>',
@@ -895,7 +904,8 @@ const drip=()=>{const f=700+random()*700;tone(f,f*1.7,.13,.07);tone(f*1.2,f*2,.1
 const pluck=()=>{const f=[293.7,329.6,392,440,523.3,587.3][floor(random()*6)];tone(f,f*.998,2.6,.055,'triangle');tone(f*2,f*1.998,1.3,.018)}
 const sfx={feed(){for(let i=0;i<9;i++)tone(500+random()*600,1100+random()*500,.09,.07,'sine',.15+i*.05+random()*.04)},plop(){tone(240,560,.22,.25);drip()},water(){for(let i=0;i<16;i++)tone(300+random()*500,700+random()*700,.16,.08,'sine',i*.07)},coin(){[784,988,1319].forEach((f,i)=>tone(f,f,.35,.10,'triangle',i*.08))},no(){tone(260,200,.2,.12,'triangle')}}
 function paintSound(){document.querySelectorAll('.sound').forEach(b=>{b.setAttribute('aria-pressed',soundOn);b.querySelector('.on').style.display=soundOn?'':'none';b.querySelector('.off').style.display=soundOn?'none':''})}
-document.querySelectorAll('.sound').forEach(b=>b.onclick=()=>{soundOn=!soundOn;try{localStorage.setItem(SOUND,soundOn?'on':'off')}catch{}paintSound();soundOn?startAudio():ac?.suspend();if(!document.querySelector('.opening'))toast(soundOn?'环境音开了':'环境音关了',1200)})
+function flipSound(){soundOn=!soundOn;try{localStorage.setItem(SOUND,soundOn?'on':'off')}catch{}paintSound();soundOn?startAudio():ac?.suspend();if(!document.querySelector('.opening'))toast(soundOn?'环境音开了':'环境音关了',1200)}
+document.querySelectorAll('.sound').forEach(b=>b.onclick=flipSound)
 paintSound()
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():soundOn&&ac.resume();render()})
 addEventListener('pointerup',()=>{if(ac&&soundOn&&ac.state!='running')ac.resume()})
@@ -1088,7 +1098,7 @@ function pellet(q,sink){
 /* ───────── 云存档：登录是可选的，不登录就和以前一样只存本机 ───────── */
 // CLOUD 是网站的 Firebase 配置（公开的，不是密钥），没填时这一段完全不出现
 const META='hejian.cloud',ON='hejian.cloud.on',BACK='hejian.cloud.back',BEFORE=KEY+'.before',MOVE='hejian.move',MOVED='hejian.moved',LIMIT=60000,OLD='https://hkleong.github.io/pond-life-sim/',HOME='摸鱼塘搬到这里了，以后直接打开这个网址就好'
-const C={api:null,user:null,state:CLOUD?'out':'none',busy:false,opening:false,at:0,pushed:0,ask:null,move:null,later:false,again:false,denied:0,timer:0}
+const C={api:null,user:null,state:CLOUD?'out':'none',busy:false,opening:false,at:0,pushed:0,ask:null,move:null,later:false,again:false,denied:0,timer:0,saved:0,badPhoto:''}
 const readBox=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const writeBox=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 const print=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return((b>>>0)*2097152+(a>>>11)).toString(36)}
@@ -1121,7 +1131,7 @@ async function guard(work){
 }
 const sync=()=>guard(async()=>{
   const uid=C.user.uid,cloud=await C.api.get(uid);if(C.user?.uid!=uid)return
-  C.at=now();if(bout){C.again=true;return}
+  C.at=now();C.saved=num(cloud?.at,0,0,1e15);if(bout){C.again=true;return}
   if(cloud){const d=openSave(cloud.data);if(!d||num(d.v,0,0,99)>2){C.state=d?'newer':'err';return}}
   let m=myMeta()
   // 上次存上去了但没收到回音：认出是自己存的
@@ -1141,7 +1151,7 @@ async function push(base){
   writeBox(META,{uid,gen,rev:rev-1,edits,done:base?base.done||0:-1,sent:{rev,edits,sum:print(data)}})
   await C.api.put(uid,{data,gen,rev,coins:floor(s.money),fish:s.fish.length,played:lastPlayed(s)})
   const m=readBox(META);if(m?.uid==uid&&m.gen==gen)writeBox(META,{...m,rev,done:edits,sent:null})
-  C.state='ok';C.pushed=C.at=now();C.denied=0;if(m?.edits>edits)soon()
+  C.state='ok';C.pushed=C.at=C.saved=now();C.denied=0;if(m?.edits>edits)soon()
 }
 // 换上另一份存档：不用刷新网页
 function adopt(text){
@@ -1182,15 +1192,42 @@ async function wipe(){
   C.busy=false;openPanel('book')
 }
 const SAYS_CLOUD={load:'正在连接…',sync:'正在核对…',wait:'开始玩以后会自动存上去',offline:'现在连不上网，先存在本机，连上再补存',err:'这次没存上去，过几分钟会再试',newer:'云端是更新的版本存的，请刷新网页再玩',ask:'两份存档不一样，等你选一份',gone:'云端存档已在别的设备删除，现在只存本机',off:'云端没有存档，现在只存本机',fail:'登录功能没读出来，请检查网络'}
+const cloudLine=()=>C.busy?SAYS_CLOUD.sync:SAYS_CLOUD[C.state]||(C.pushed||C.at?`云端和这里一样，${ago(max(C.pushed,C.at))}核对过`:'云端和这里一样')
+const dirty=()=>{const m=myMeta();return!!m&&m.edits>m.done}
+const cloudButton=()=>C.ask||C.move?'<button class="cta" data-c="ask">选一份存档</button>':C.state=='gone'||C.state=='off'?'<button class="cta" data-c="again">重新存一份到云端</button>':`<button class="cta" data-c="sync" ${C.busy?'disabled':''}>现在就存</button>`
+const loginButton=()=>`<button class="cta" data-c="in" ${C.api?'':'disabled'}>${C.api?'用 Google 登录':C.state=='fail'?'暂时登录不了':'正在准备登录…'}</button>${C.state=='fail'?'<button class="more" data-c="retry">再试一次</button>':''}`
 function cloudPage(){
   if(!CLOUD)return s.starter?`<div class="cloud"><h3>摸鱼塘搬新家了</h3><p>新网址可以登录，换手机鱼也在。这里还没开始养，直接去新网址就好。</p><button class="cta" data-c="go">去新网址</button></div>`
     :`<div class="cloud"><h3>摸鱼塘搬新家了</h3><p>新网址可以登录，换手机鱼也在。你的 ${n0(s.money)} 币和 ${s.fish.length} 尾鱼都能带过去。</p><button class="cta" data-c="go">把我的鱼带到新网址</button><p class="note">这里的鱼不会删，会留着。带过去以后，两边是分开的，请在新网址接着养。</p></div>`
   const b=readBox(BEFORE),d=b&&openSave(b.data),back=d?`<h3>找回上一份</h3><div class="item"><div class="info"><b>${{mine:'这台设备换下来的',cloud:'没选的云端存档',old:'没选的旧网址存档'}[b.from]||'上一份'}</b><br>${n0(num(d.money,0,0,1e12))} 币，${min(200,d.fish.length)} 尾鱼，${when(num(b.t,0,0,1e15))} 换下</div><button class="buy" data-c="restore">换回来</button></div>`:''
-  const line=C.busy?SAYS_CLOUD.sync:SAYS_CLOUD[C.state]||(C.pushed||C.at?`云端和这里一样，${ago(max(C.pushed,C.at))}核对过`:'云端和这里一样')
-  if(!C.user)return`<div class="cloud"><h3>换手机，鱼也在</h3><p>用 Google 登录后，会存一份进度到云端，换设备接着养。不登录也能一直玩，只是存档只在这台设备上。</p><button class="cta" data-c="in" ${C.api?'':'disabled'}>${C.api?'用 Google 登录':C.state=='fail'?'暂时登录不了':'正在准备登录…'}</button>${C.state=='fail'?'<button class="more" data-c="retry">再试一次</button>':''}<p class="note">云端只存游戏进度，不存邮箱，只有你自己能读写。</p></div>${back}`
-  return`<div class="cloud"><h3>已登录 <small>${safe(C.user.name||C.user.email)}</small></h3><p class="now">${line}</p>${C.ask||C.move?'<button class="cta" data-c="ask">选一份存档</button>':C.state=='gone'||C.state=='off'?'<button class="cta" data-c="again">重新存一份到云端</button>':`<button class="cta" data-c="sync" ${C.busy?'disabled':''}>现在就存</button>`}
+  if(!C.user)return`<div class="cloud"><h3>换手机，鱼也在</h3><p>用 Google 登录后，会存一份进度到云端，换设备接着养。不登录也能一直玩，只是存档只在这台设备上。</p>${loginButton()}<p class="note">云端只存游戏进度，不存邮箱，只有你自己能读写。</p></div>${back}`
+  return`<div class="cloud"><h3>已登录 <small>${safe(C.user.name||C.user.email)}</small></h3><p class="now">${cloudLine()}</p>${cloudButton()}
 <div class="two"><button class="plain" data-c="out">退出登录</button><button class="plain" data-c="wipe" ${C.state=='off'||C.state=='gone'?'disabled':''}>删除云端存档</button></div><p class="note">平时会自动存。退出登录后，鱼还留在这台设备上。</p></div>${back}`
 }
+/* ───────── 我的账户：右上角头像 ───────── */
+// 头像、名字、邮箱只在登录时由 Google 给到这台设备，画在页面上，不写进存档，也不上传
+const facePic=()=>{const p=C.user?.photo||'';return/^https:\/\/[\w-]+\.googleusercontent\.com\//.test(p)&&p!=C.badPhoto?p:''}
+const face=()=>C.user?facePic()?`<img data-face alt="" referrerpolicy="no-referrer" src="${safe(facePic())}">`:`<b>${safe([...(C.user.name||C.user.email||'我').trim()][0]?.toUpperCase()||'我')}</b>`:ICON.me
+const day=t=>{const d=new Date(t);return`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`}
+function paintMe(){const h=face(),b=$('me');if(b.dataset.h!=h){b.dataset.h=h;b.innerHTML=h}b.setAttribute('aria-label',C.user?'我的账户，已登录':'我的账户，未登录')}
+document.addEventListener('error',e=>{if(e.target.dataset?.face==null)return;C.badPhoto=C.user?.photo||'';paintMe();if(panel?.name=='me')drawPanel()},true) // 头像读不出来就用名字第一个字
+function mePage(){
+  const u=C.user,b=s.book,A=s.arena,n=s.fish.length,can=s.fish.filter(f=>!cannotSell(f)),row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`
+  return`<div class="who"><span class="face">${face()}</span><div>${u?`<b>${safe(u.name||'已登录')}</b>${u.email?`<small>${safe(u.email)}</small>`:''}`:`<b>还没登录</b><small>${CLOUD?'鱼只存在这台设备上，登录后换手机也在':'这里是旧网址，去新网址可以登录'}</small>`}</div></div>
+<div class="cloud">${u?`<p class="now">${cloudLine()}${C.saved?`<small>上次存上：${when(C.saved)}</small>`:''}</p>${cloudButton()}`:CLOUD?loginButton():`<button class="cta" data-c="go">${s.starter?'去新网址':'把我的鱼带到新网址'}</button>`}</div>
+<h3>我的鱼塘</h3><div class="bill plainbill">${s.starter?'':row('开始记录的日子',day(b.since))}${row('虚拟币',n0(s.money))}${row('鱼',n?`${n} 尾，共 ${grams(sum(s.fish,weigh))}`:'还没有鱼')}${can.length?row(`够重能卖的 ${can.length} 尾，按眼下行情`,n0(sum(can,f=>appraise(f).total))+' 币'):''}${row('累计卖鱼收入',s.sold?`${n0(s.earned)} 币，${n0(s.sold)} 尾`:'还没卖过')}${row('斗鱼场',A.win+A.lose?`${AR.ranks[rankOf()]}，赢 ${A.win} 输 ${A.lose}`:'还没上过场')}</div>
+<div class="set"><span><b>环境音</b><small>雨声、水声和按钮声</small></span><button class="switch" role="switch" aria-checked="${soundOn}" aria-label="环境音" data-sound></button></div>
+${u?'<button class="plain wide" data-c="out">退出登录</button><p class="note">名字、头像和邮箱只显示给你自己看，不会存进云端存档。找回上一份、删除云端存档，在「记录」的「存档」里。</p>':''}`
+}
+PANELS.me={title:'我的账户',html:mePage,bind(el){bindCloud(el);el.querySelector('[data-sound]').onclick=()=>{flipSound();drawPanel()};connect()}}
+// 退出前先和云端核对一次，说清楚鱼留在哪里
+PANELS.leave={title:'退出登录',back:'me',html(){
+    if(!C.user)return'<div class="empty">已经退出了</div>'
+    const ok=C.state=='ok'&&!dirty(),none=C.state=='gone'||C.state=='off'||C.state=='wait',bad=!C.busy&&!ok&&!none
+    return`<div class="cloud"><p class="now ${bad?'bad':''}">${C.busy?'正在确认云端存好了没有…':ok?'都存上云端了':none?'云端没有这池鱼的存档':SAYS_CLOUD[C.state]||'最新的进度还没存上云端'}${ok&&C.saved?`<small>上次存上：${when(C.saved)}</small>`:''}</p>
+<p>${ok?'退出后，鱼还留在这台设备上，不登录也能接着养。云端那份也在，用同一个 Google 账号登录就能找回。':C.busy?'稍等一下。':'现在退出，这池鱼只留在这台设备上，换手机看不到最新的进度。'}</p>
+${bad?`${C.ask||C.move?cloudButton():'<button class="cta" data-c="sync">再存一次</button>'}<button class="plain wide" data-c="leave">还是退出</button>`:`<button class="cta" data-c="leave" ${C.busy?'disabled':''}>退出登录</button>`}</div>`},
+  bind:bindCloud}
 // 旧网址：带着存档去新网址。存档放在网址 # 后面，不会发给服务器，这里的那份不动
 const pack=b=>btoa(Array.from(b,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 const unpack=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
@@ -1223,15 +1260,17 @@ const CLOUD_DO={
     paintCloud()},
   retry(){C.state='out';connect()},sync(){C.denied=0;sync().then?.(()=>{if(myMeta()?.edits>myMeta()?.done)upload()})},ask(){C.later=false;openPanel('choose')},
   again(){writeBox(META,null);C.state='sync';sync()},wipe(){openPanel('wipe')},restore,
-  async out(){
-    if(C.busy)return toast('正在存，稍等一下再退');const m=myMeta();if(m?.edits>m?.done&&!C.ask)await upload()
-    try{await C.api.signOut();writeBox(ON,null);toast('已退出，鱼还在这台设备上')}catch{toast('没退出成功，请再试一次')}paintCloud()}
+  out(){PANELS.leave.back=panel?.name=='book'?'book':'me';openPanel('leave');sync()},
+  async leave(){
+    if(C.busy)return toast('正在存，稍等一下再退')
+    try{await C.api.signOut();writeBox(ON,null);toast('已退出，鱼还在这台设备上')}catch{toast('没退出成功，请再试一次')}
+    if(panel?.name=='leave')goBack();paintCloud()}
 }
-const bindCloud=el=>el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>CLOUD_DO[b.dataset.c]())
+function bindCloud(el){el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>CLOUD_DO[b.dataset.c]())}
 function paintCloud(){
   if(!CLOUD)return
-  $('kBook').classList.toggle('dot',!!(C.ask||C.move)||C.state=='gone'||C.state=='newer');$('cloudIn').hidden=!!(C.user||readBox(ON))
-  if(panel?.name=='book'&&ui.book=='cloud')drawPanel()
+  paintMe();for(const k of['kBook','me'])$(k).classList.toggle('dot',!!(C.ask||C.move)||C.state=='gone'||C.state=='newer');$('cloudIn').hidden=!!(C.user||readBox(ON))
+  if(panel?.name=='book'&&ui.book=='cloud'||panel?.name=='me'||panel?.name=='leave')drawPanel()
 }
 // 登录的程序有点大，要用时才读
 async function connect(){
@@ -1239,7 +1278,7 @@ async function connect(){
   try{
     const m=await import(CLOUD_FILE);let seen;const first=new Promise(r=>seen=r)
     C.api=m.open(CLOUD,u=>{
-      C.user=u;C.ask=null;C.again=false;clearTimeout(C.timer);C.timer=0;C.denied=0
+      C.user=u;C.ask=null;C.again=false;C.saved=0;clearTimeout(C.timer);C.timer=0;C.denied=0
       if(u){writeBox(ON,1);C.state='sync';setTimeout(sync)}else C.state='out'
       seen();paintCloud()})
     await first;if(readBox(BACK)){writeBox(BACK,null);await C.api.back().catch(()=>toast('没登录成功，请再试一次',2600))}
@@ -1310,7 +1349,7 @@ function enter(learn){
 }
 const away=pass()
 $('enter').onclick=()=>enter(isNew)
-greet();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=()=>goNew();moveOut();if(CLOUD){$('cloudIn').onclick=()=>{enter(false);ui.book='cloud';openPanel('book')};if(readBox(ON)||readBox(BACK))connect();addEventListener('hashchange',()=>{if(/^#movez?=/.test(location.hash))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
+greet();paintMe();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=()=>goNew();moveOut();if(CLOUD){$('cloudIn').onclick=()=>{enter(false);ui.book='cloud';openPanel('book')};if(readBox(ON)||readBox(BACK))connect();addEventListener('hashchange',()=>{if(/^#movez?=/.test(location.hash))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
 addEventListener('resize',relayout);Promise.all(Object.values(img).flat().map(i=>i.decode().catch(()=>0))).then(()=>{const have=new Set(mine());KINDS.forEach((_,i)=>{const f=koiFrame(i,4,1);if(f)portrait[i]=f.k.toDataURL();if(!have.has(i))frames.delete(i*1000+41)});if(panel)drawPanel()})
 let tick=slot()
 setInterval(()=>{
