@@ -172,7 +172,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #intro #hello{margin:0 0 14px;font-size:16px;text-shadow:0 1px 4px #000a}
 #intro .cta{min-height:58px;font-size:20px;border-radius:29px}
 #intro .link{background:none;color:#fff;min-height:44px;margin-top:10px;padding:0 16px;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#fff8}
-#intro .go{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:25px;background:#0b3437d9;box-shadow:inset 0 0 0 2px #ffd98a;color:#ffe7b0;font-weight:700;font-size:17px}#intro .go[hidden]{display:none}
+#intro .go{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:25px;background:#0b3437d9;box-shadow:inset 0 0 0 2px #ffd98a;color:#ffe7b0;font-weight:700;font-size:17px}#intro .go[hidden],#intro.going .cta,#intro.going .go,#intro.going .links{display:none}
 #intro .links{display:flex;flex-wrap:wrap;justify-content:center}#intro .links .link{padding:0 10px;white-space:nowrap}
 #intro .legal{margin-top:6px}
 .opening #hud{transform:translateY(-110%);opacity:0}.opening #foot{transform:translateY(110%);opacity:0}
@@ -258,7 +258,7 @@ const PICS={"shop": ["angelfish", "arowana", "betta", "catfish", "discus", "gupp
 const WATER={"courtyard":{"cx":0.4839,"cy":0.4902,"r":[0.193,0.188,0.187,0.192,0.211,0.26,0.329,0.381,0.411,0.434,0.45,0.457,0.459,0.456,0.445,0.421,0.389,0.361,0.334,0.309,0.29,0.275,0.266,0.261,0.259,0.261,0.263,0.266,0.267,0.27,0.277,0.285,0.292,0.306,0.347,0.409,0.447,0.455,0.449,0.432,0.406,0.377,0.348,0.322,0.289,0.248,0.218,0.203]},"deep":{"cx":0.4897,"cy":0.4827,"r":[0.233,0.233,0.238,0.251,0.277,0.314,0.352,0.386,0.417,0.441,0.454,0.461,0.463,0.458,0.447,0.431,0.406,0.373,0.341,0.314,0.293,0.277,0.262,0.251,0.247,0.25,0.259,0.273,0.29,0.31,0.331,0.352,0.374,0.4,0.428,0.453,0.465,0.464,0.454,0.433,0.403,0.373,0.344,0.318,0.292,0.267,0.247,0.236]},"rock":{"cx":0.4907,"cy":0.4997,"r":[0.249,0.245,0.245,0.25,0.269,0.304,0.338,0.366,0.393,0.418,0.437,0.45,0.454,0.449,0.435,0.415,0.386,0.353,0.323,0.301,0.282,0.268,0.259,0.254,0.253,0.254,0.258,0.264,0.273,0.287,0.31,0.339,0.368,0.395,0.416,0.434,0.448,0.451,0.444,0.422,0.392,0.36,0.329,0.306,0.289,0.274,0.263,0.255]},"plant":{"cx":0.4858,"cy":0.4925,"r":[0.204,0.211,0.225,0.245,0.268,0.295,0.327,0.358,0.387,0.412,0.431,0.44,0.442,0.436,0.419,0.393,0.361,0.328,0.297,0.275,0.26,0.249,0.243,0.238,0.236,0.237,0.242,0.25,0.261,0.275,0.294,0.322,0.353,0.385,0.414,0.434,0.443,0.443,0.435,0.413,0.384,0.352,0.318,0.285,0.253,0.226,0.208,0.202]},"tropic":{"cx":0.4854,"cy":0.5049,"r":[0.193,0.194,0.199,0.214,0.251,0.301,0.341,0.371,0.397,0.42,0.437,0.446,0.447,0.442,0.429,0.405,0.374,0.341,0.315,0.295,0.278,0.264,0.254,0.249,0.248,0.249,0.254,0.262,0.271,0.281,0.289,0.294,0.304,0.332,0.38,0.421,0.438,0.441,0.435,0.419,0.394,0.365,0.335,0.303,0.265,0.232,0.211,0.198]}}
 /* 登录和云存档的网站配置，是公开的；null 就是不开 */
 const CLOUD=location.hostname=='chillkoi.web.app'?{"apiKey":"AIzaSyB8sXYISMV_K2AstsC89Lllifw3vtU3_OI","authDomain":"chillkoi.firebaseapp.com","projectId":"chillkoi","storageBucket":"chillkoi.firebasestorage.app","messagingSenderId":"524799604421","appId":"1:524799604421:web:abe750d29b811d284062ac"}:null,CLOUD_FILE='./cloud.js?v=95534ef6d2'
-/* 旧网址上才有的「带到新网址」按钮 */
+/* 只有旧网址有：搬去的新网址 */
 const GO=location.hostname=='hkleong.github.io'?'https://chillkoi.web.app/':''
 </script>
 <script>
@@ -1087,7 +1087,7 @@ function pellet(q,sink){
 
 /* ───────── 云存档：登录是可选的，不登录就和以前一样只存本机 ───────── */
 // CLOUD 是网站的 Firebase 配置（公开的，不是密钥），没填时这一段完全不出现
-const META='hejian.cloud',ON='hejian.cloud.on',BACK='hejian.cloud.back',BEFORE=KEY+'.before',MOVE='hejian.move',MOVED='hejian.moved',LIMIT=60000
+const META='hejian.cloud',ON='hejian.cloud.on',BACK='hejian.cloud.back',BEFORE=KEY+'.before',MOVE='hejian.move',MOVED='hejian.moved',LIMIT=60000,OLD='https://hkleong.github.io/pond-life-sim/',HOME='摸鱼塘搬到这里了，以后直接打开这个网址就好'
 const C={api:null,user:null,state:CLOUD?'out':'none',busy:false,opening:false,at:0,pushed:0,ask:null,move:null,later:false,again:false,denied:0,timer:0}
 const readBox=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const writeBox=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
@@ -1191,17 +1191,32 @@ function cloudPage(){
   return`<div class="cloud"><h3>已登录 <small>${safe(C.user.name||C.user.email)}</small></h3><p class="now">${line}</p>${C.ask||C.move?'<button class="cta" data-c="ask">选一份存档</button>':C.state=='gone'||C.state=='off'?'<button class="cta" data-c="again">重新存一份到云端</button>':`<button class="cta" data-c="sync" ${C.busy?'disabled':''}>现在就存</button>`}
 <div class="two"><button class="plain" data-c="out">退出登录</button><button class="plain" data-c="wipe" ${C.state=='off'||C.state=='gone'?'disabled':''}>删除云端存档</button></div><p class="note">平时会自动存。退出登录后，鱼还留在这台设备上。</p></div>${back}`
 }
-// 旧网址：点了按钮才带着存档去新网址。存档放在网址 # 后面，不会发给服务器，这里的那份不动
+// 旧网址：带着存档去新网址。存档放在网址 # 后面，不会发给服务器，这里的那份不动
 const pack=b=>btoa(Array.from(b,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 const unpack=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
 const pipe=(b,s)=>new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer().then(x=>new Uint8Array(x))
-async function goNew(){
+async function goNew(auto){
   let tail='';if(!s.starter){save(true);const b=new TextEncoder().encode(JSON.stringify(s));tail='#move='+pack(b)
     try{tail='#movez='+pack(await pipe(b,new CompressionStream('deflate-raw')))}catch{}} // 压小，网址短很多；老浏览器不会压就照原样带
-  location.href=GO+tail
+  if(!auto){location.href=GO+tail;return true}
+  if(tail.length>9000)return false // 太长的不自动带，留按钮给玩家自己按
+  location.replace(GO+tail+(tail&&'&auto'));return true
+}
+// 打开旧网址就自动去新网址。先确认新网址连得上；去不了就留在这里，鱼和按钮都在。网址加 ?stay 就不跳
+async function moveOut(){
+  const stay=location.search.match(/[?&]stay(=fail)?/);if(!GO||stay&&!stay[1])return
+  const say=t=>{$('intro').classList.remove('going');if(intro){greet();$('hello').textContent=t}}
+  if(stay)return say(s.starter?'新网址没打开成功，可以先在这里玩':'这次没带过去，鱼都还在这里')
+  $('intro').classList.add('going');$('hello').textContent=s.starter?'摸鱼塘搬家了，正在带你过去':'摸鱼塘搬家了，正在带你的鱼过去'
+  try{
+    const stop=new AbortController(),t=setTimeout(()=>stop.abort(),5000)
+    await fetch(GO,{method:'HEAD',mode:'no-cors',cache:'no-store',signal:stop.signal});clearTimeout(t)
+    if(await goNew(true))await new Promise(r=>setTimeout(r,8000))
+  }catch{}
+  say(s.starter?'新网址暂时打不开，可以先在这里玩':'新网址暂时打不开，鱼都还在这里')
 }
 const CLOUD_DO={
-  go:goNew,
+  go:()=>goNew(),
   async in(){
     const b=event?.currentTarget;if(b)b.disabled=true
     try{await C.api.signIn(()=>writeBox(BACK,1))}catch(e){if(!/popup-closed|cancelled-popup|user-cancelled/.test(e?.code||''))toast(/network/.test(e?.code||'')?'连不上网，请稍后再试':/popup-blocked|not-supported/.test(e?.code||'')?'登录窗口被浏览器拦下了，允许弹出窗口后再试':'没登录成功，请再试一次',3200)}
@@ -1234,26 +1249,35 @@ async function connect(){
 // 旧网址带来的存档：在网址 # 后面，先收好、把网址清干净，再让玩家选。没选之前刷新也还在
 function moveIn(){
   if(!CLOUD)return
-  const h=location.hash,text=b=>new TextDecoder().decode(b),clean=()=>history.replaceState(null,'',location.pathname+location.search)
+  const full=location.hash,auto=full.endsWith('&auto'),h=auto?full.slice(0,-5):full,text=b=>new TextDecoder().decode(b),clean=()=>history.replaceState(null,'',location.pathname+location.search)
   if(h.startsWith('#movez=')){
     C.coming=true;let b;try{b=unpack(h.slice(7))}catch{}
-    Promise.resolve().then(()=>pipe(b,new DecompressionStream('deflate-raw'))).then(text).catch(()=>'').then(d=>{C.coming=false;arrive(d);clean();if(C.api)sync()})
-  }else if(h.startsWith('#move=')){let d='';try{d=text(unpack(h.slice(6)))}catch{}arrive(d);clean()}
+    Promise.resolve().then(()=>pipe(b,new DecompressionStream('deflate-raw'))).then(text).catch(()=>'').then(d=>{C.coming=false;if(!arrive(d,auto))return;clean();if(C.api)sync()})
+  }else if(h.startsWith('#move=')){let d='';try{d=text(unpack(h.slice(6)))}catch{}if(arrive(d,auto))clean()}
   else arrive()
 }
-function arrive(data){ // 不带参数：只看有没有上次还没选的
+// auto：旧网址自动转过来的。带来过、之后没再玩过的就不再问；读不出来就送回旧网址，鱼还在那里
+function arrive(data,auto){ // 不带参数：只看有没有上次还没选的
   let came=null,said=''
   if(data!=null){
     const o=openSave(data);if(o)came={id:moveId(o),data}
+    if(!came&&auto){location.replace(OLD+'?stay=fail');return false}
     if(!came)said='带来的存档没读出来，请回旧网址再点一次'
-    else if(!s.starter&&came.id==moveId(s)){came=null;writeBox(MOVE,null);said='你的鱼已经在这里了'}
+    else if(!s.starter&&came.id==moveId(s)){came=null;writeBox(MOVE,null);said=auto?HOME:'你的鱼已经在这里了'}
+    else if(auto&&wasMoved(o)){came=null;said=HOME}
     else writeBox(MOVE,came)
   }
   const mv=came||readBox(MOVE);if(mv&&openSave(mv.data)){C.move=mv;C.later=false;paintCloud();if(intro)enter(false)}
-  if(said)setTimeout(()=>toast(said,3200),900);C.said=said
+  if(said)setTimeout(()=>toast(said,3200),900);C.said=said;return true
 }
 // 认出是不是同一份进度：时间自己流逝不算，玩过才算
 const moveId=d=>print([lastPlayed(d),floor(num(d.money,0,0,1e12)),d.fish.length,num(d.sold,0,0,1e9),num(d.earned,0,0,1e12)].join())
+// 这份是不是带来过、之后没再玩过。放着不管时鱼生病会多记几条日记，去掉这些再认
+function wasMoved(d){
+  const ids=readBox(MOVED);if(!Array.isArray(ids))return false
+  const x={...d,diary:Array.isArray(d.diary)?d.diary.slice(-60):[]}
+  for(;;){if(ids.includes(moveId(x)))return true;if(!/^(sick|care)$/.test(x.diary.at(-1)?.k))return false;x.diary.pop()}
+}
 function greet(){
   $('goNew').hidden=!GO||!!s.starter
   if(isNew){$('hello').textContent='五尾锦鲤，等你来养';$('learn').textContent='跳过教学，直接进去';$('learn').onclick=()=>enter(false)}
@@ -1286,7 +1310,7 @@ function enter(learn){
 }
 const away=pass()
 $('enter').onclick=()=>enter(isNew)
-greet();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=goNew;if(CLOUD){$('cloudIn').onclick=()=>{enter(false);ui.book='cloud';openPanel('book')};if(readBox(ON)||readBox(BACK))connect();addEventListener('hashchange',()=>{if(/^#movez?=/.test(location.hash))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
+greet();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=()=>goNew();moveOut();if(CLOUD){$('cloudIn').onclick=()=>{enter(false);ui.book='cloud';openPanel('book')};if(readBox(ON)||readBox(BACK))connect();addEventListener('hashchange',()=>{if(/^#movez?=/.test(location.hash))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
 addEventListener('resize',relayout);Promise.all(Object.values(img).flat().map(i=>i.decode().catch(()=>0))).then(()=>{const have=new Set(mine());KINDS.forEach((_,i)=>{const f=koiFrame(i,4,1);if(f)portrait[i]=f.k.toDataURL();if(!have.has(i))frames.delete(i*1000+41)});if(panel)drawPanel()})
 let tick=slot()
 setInterval(()=>{
