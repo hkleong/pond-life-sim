@@ -638,7 +638,7 @@ function render(){
   else if(sick)act='care',bad=true,say=sick+' 尾鱼病了，点这里用药'
   else say=hungry?hungry+' 尾饿了，点水面喂食':`都吃饱了，${until(nextMeal())} 后再喂`
   if(LOOK=='b'&&!act&&!ui.feedOpen&&!bad)say=n&&hungry?hungry+' 尾饿了':`${until(nextMeal())} 后再喂`
-  const calm=LOOK=='c'&&!act&&!ui.feedOpen&&!bad;h.hidden=calm;$('meal').innerHTML=!calm?'':hungry?hungry+' 尾饿了':until(nextMeal())+' 后' // 平时写在喂食按钮上，有事才另外提示
+  const calm=LOOK=='c'&&!act&&!ui.feedOpen&&!bad;h.hidden=calm;$('meal').innerHTML=!calm?'':hungry?hungry+' 尾饿了':until(nextMeal())+' 后再喂' // 平时写在喂食按钮上，有事才另外提示
   h.innerHTML=say;$('app').classList.toggle('call',!!act||ui.feedOpen);h.className=(bad?'bad':'')+(act?' act':'');h.onclick=act?()=>openPanel(act):null
   $('kCare').classList.toggle('dot',!!sick||s.water<RULES.dirty)
 }
@@ -963,7 +963,7 @@ const LESSON=[
   {el:()=>$('kSell'),say:'鱼养到起收体重就能卖。点右边的「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1300,before:closePanel},
   {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。养得越大，每克越值钱。这里先看看，不会真的卖。',next:'下一步'},
   {el:()=>$('kShop'),say:'小铺有新鱼和饲料。有些鱼合不来，买之前看卡片上的红字提醒。',next:'下一步',before:closePanel},
-  {el:()=>$('side'),say:'右边还有鱼塘、鱼只和记录：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。',next:'学会了'}
+  {el:()=>ROUND?document.querySelector('#side [data-open=fish]'):$('side'),also:()=>ROUND?document.querySelector('#side [data-open=pond]'):$('side'),say:(ROUND?'左边是鱼塘和鱼只，右上角是记录':'右边还有鱼塘、鱼只和记录')+'：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。',next:'学会了'}
 ]
 const starving=()=>s.fish.some(f=>hunger(f)>.5),FROM={1:1,3:2,5:4} // 从中间接着学时，退回到能操作的那一步
 let lesson=-1,coachTimer
@@ -1035,7 +1035,7 @@ const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
 function measure(){ // 池子能用的上下范围
   const y=e=>$('foot').offsetTop+$(e).offsetTop // offset 不受开场滑入动画影响
-  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(ROUND?4:6),bottom:y(ui.feedOpen?'feed':'dock')-(LOOK=='b'&&ui.feedOpen?8:38)}
+  view=intro?{top:max(56,H*.07),bottom:H-max(238,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(ROUND?4:6),bottom:y(ui.feedOpen?'feed':'dock')-(LOOK=='b'&&ui.feedOpen?8:38)}
   if(view.bottom-view.top<150)view.top=view.bottom-150
 }
 // 池子图：assets/ponds 里一张整图、一张水面遮罩。WATER 是量好的水面：中心，和 48 个方向上水边离中心多远（占图宽的比例）
