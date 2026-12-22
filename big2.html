@@ -1,6 +1,6 @@
-<!doctype html><meta charset="utf-8"><title>big2</title><script>
-const T=Date.now(),mk=(n,d)=>({v:2,money:100000+n,water:92,stock:[10,5,0,0,0],dead:0,sold:9,earned:900,pond:1,own:[0,1],grown:[0,5,0,0,0],tick:T,gear:{},log:[],diary:[...Array(d)].map(()=>({t:T,k:'feed',x:'喂了 20 份高蛋白饲料，水质 93%，剩 0.1 份，鱼都很精神'})),played:T-5e4,fish:[...Array(n)].map((_,i)=>({type:4,length:12.3456789+i%9,h:95.12345678,sick:0,grade:i%4,full:.1234567,at:T,cost:12.345678,rest:T,tr:[1,2,3],won:9}))})
-const enc=o=>'#move='+btoa(Array.from(new TextEncoder().encode(JSON.stringify(o)),c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
-document.write('<p id="where">here, hash length '+location.hash.length+'</p>')
-for(const[name,base,n,d]of[['self72',location.pathname,72,60],['new20','https://chillkoi.web.app/',20,10],['new40','https://chillkoi.web.app/',40,30],['new72','https://chillkoi.web.app/',72,60]]){const b=document.createElement('button'),h=enc(mk(n,d));b.textContent=name+' '+h.length;b.onclick=()=>{if(name=='self72'){location.href=base+'?x=1'+h}else location.href=base+h};document.body.append(b)}
+<!doctype html><meta charset="utf-8"><title>big2</title><button id="b">wait</button><script>
+const T=Date.now(),R=Math.random,big={v:2,money:123456,water:92.3456,stock:[10,5,0,0,0],dead:0,sold:9,earned:900,pond:1,own:[0,1],grown:[0,5,0,0,0],tick:T,gear:{},log:[],diary:[...Array(60)].map((_,i)=>({t:T-i*7654321,k:'feed',x:`喂了 ${i%9+1} 份高蛋白饲料，水质 ${90-i}%，剩 0.${i%10} 份`})),played:T-5e4,fish:[...Array(72)].map((_,i)=>({type:4,length:12+R()*8,h:80+R()*20,sick:0,grade:i%4,full:R(),at:T-i*1234567,cost:R()*90,rest:T-i*7654,tr:[1,2,3],won:i}))}
+;(async()=>{const u8=new Uint8Array(await new Response(new Blob([JSON.stringify(big)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())
+const u='https://chillkoi.web.app/#movez='+btoa(Array.from(u8,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+b.textContent='go '+u.length+' from '+JSON.stringify(big).length;b.onclick=()=>location.href=u})()
 </script>
