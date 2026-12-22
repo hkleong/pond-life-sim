@@ -617,7 +617,7 @@ function doFeed(spot){
 const waterFee=()=>min(pondNow().fee,s.money)
 function changeWater(){
   const fee=waterFee();spend('water',fee);s.water=100;s.fish.forEach(f=>f.h=min(100,f.h+RULES.waterHeal))
-  note('care','换了一池清水'+(fee?`，花 ${fee} 币`:''));pellets=[];rinse=1;sfx.water();save();render();if(panel)drawPanel();toast(`池水清了，鱼也精神了${fee?' · −'+fee+' 币':''}`);emit('watered')
+  note('care','换了一池清水'+(fee?`，花 ${fee} 币`:''));pellets=[];rinse=1;sfx.water();save();render();holdTaps();if(panel)drawPanel();toast(`池水清了，鱼也精神了${fee?' · −'+fee+' 币':''}`);emit('watered')
 }
 
 /* ───────── 面板：加新页面只要往 PANELS 里添一项 ───────── */
@@ -626,7 +626,7 @@ const item=(id,name,say,extra,btn)=>`<div class="item">${itemPic(id)}<div class=
 function buyFish(i){
   const K=KINDS[i];if(used()+K.room>capacity())return toast('池子放不下了，可以扩建或换个池子');if(!pay(K.price,'fry'))return
   const f=makeFish(i,K.from,100,K.price),m=middle();s.fish.push(f);poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
-  save();render();closePanel();sfx.plop();toast(`${K.full}入池<br>${tag(f.grade)}`,2600)
+  save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${tag(f.grade)}`,2600)
 }
 const PAGE={
   fish:()=>`<p class="note first">池里用了 ${used()} / ${capacity()} 位。品相入池时揭晓，越好卖价越高。</p><div class="cards">${KINDS.map((k,i)=>{const full=used()+k.room>capacity(),c=clash(i)
@@ -644,14 +644,14 @@ function pageButtons(el){
   on('tab',t=>{ui.tab=t;drawPanel(true)})
   el.querySelectorAll('.photo img').forEach(m=>m.onerror=()=>m.parentNode.outerHTML=pic(+m.dataset.type)) // 商品图读不到时改用小像
   on('buy',i=>clash(+i)?openPanel('mix',{type:+i}):buyFish(+i))
-  on('food',i=>{const f=RULES.foods[i];if(!pay(f.price,'food'))return;s.stock[i]+=f.pack;note('shop',`买了一包${f.name}，花 ${f.price} 币`);sfx.coin();done();toast(`${f.name} +${f.pack} 份`)})
+  on('food',i=>{const f=RULES.foods[i];if(!pay(f.price,'food'))return;holdTaps(true);s.stock[i]+=f.pack;note('shop',`买了一包${f.name}，花 ${f.price} 币`);sfx.coin();done();toast(`${f.name} +${f.pack} 份`)})
   on('water',changeWater)
-  on('care',id=>{const c=CARE[id];if(!pay(c.price,'care'))return
+  on('care',id=>{const c=CARE[id];if(!pay(c.price,'care'))return;holdTaps(true)
     if(c.cure){const r=dose(c);note('care',`用${c.name}，${r.all} 尾病鱼治好 ${r.ok} 尾`);sfx.plop();toast(r.ok==r.all?`${r.ok} 尾鱼都好了`:`治好 ${r.ok} 尾，还有 ${r.all-r.ok} 尾没好`,2600)}
     else{s.gear[id]=max(now(),s.gear[id]||0)+c.days*DAY;note('care',`放了${c.name}，管 ${c.days} 天`);sfx.coin();toast(`${c.name}开始用了`)}done()})
-  on('pond',i=>{const p=PONDS[i];if(!pay(p.price,'pond'))return;s.own.push(+i);note('pond',`买下${p.name}，花 ${n0(p.price)} 币`);sfx.coin();if(used()<=capacity(+i))moveTo(+i);else{done();toast(`${p.name}是你的了，鱼少一些才搬得进去`,2800)}})
+  on('pond',i=>{const p=PONDS[i];if(s.own.includes(+i)||!pay(p.price,'pond'))return;holdTaps();s.own.push(+i);note('pond',`买下${p.name}，花 ${n0(p.price)} 币`);sfx.coin();if(used()<=capacity(+i))moveTo(+i);else{done();toast(`${p.name}是你的了，鱼少一些才搬得进去`,2800)}})
   on('move',i=>moveTo(+i))
-  on('grow',i=>{const c=RULES.expand.price[s.grown[i]];if(!c||!pay(c,'pond'))return;s.grown[i]++;note('pond',`${PONDS[i].name}扩建，容量到 ${capacity(+i)} 位`);sfx.coin();done();toast(`${PONDS[i].name}容量 +${RULES.expand.room} 位`)})
+  on('grow',i=>{const c=RULES.expand.price[s.grown[i]];if(!c||!pay(c,'pond'))return;holdTaps();s.grown[i]++;note('pond',`${PONDS[i].name}扩建，容量到 ${capacity(+i)} 位`);sfx.coin();done();toast(`${PONDS[i].name}容量 +${RULES.expand.room} 位`)})
     }
 function fishList(){
   const bad=bullied(),list=s.fish.map((f,i)=>({f,b:bad[i]})).sort((x,y)=>ill(y.f)-ill(x.f)||x.f.type-y.f.type||y.f.length-x.f.length),sick=s.fish.filter(ill).length,n=bad.filter(x=>x).length
@@ -668,7 +668,7 @@ const PANELS={
   fish:{title:'鱼只',html:fishList,bind(el){el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go))}},
   mix:{title:'混养提醒',back:'shop',html({type:i}){const K=KINDS[i]
     return`<div class="confirm">${photo(i)}<h3>${K.full}</h3><p class="warn">${clash(i)}。</p><p class="note">被追咬的鱼吃得少，健康会慢慢掉，但不会因此死掉。${K.chase=='others'||K.chase=='small'?'它只追比自己小的鱼，长大前不明显。':''}放一间躲避屋，或搬去岩石池，会好很多。</p><div class="two"><button class="plain">再想想</button><button class="cta">还是带回家，${K.price} 币</button></div></div>`},
-    bind(el,{type}){el.querySelector('.plain').onclick=()=>openPanel('shop');el.querySelector('.cta').onclick=()=>buyFish(type)}},
+    bind(el,{type}){el.querySelector('.plain').onclick=goBack;el.querySelector('.cta').onclick=()=>buyFish(type)}},
   sell:{title:'卖鱼',html(){
     const bad=bullied(),list=s.fish.map((f,i)=>({f,i,a:appraise(f),no:cannotSell(f),b:bad[i]})).sort((a,b)=>!!a.no-!!b.no||b.a.total-a.a.total)
     const show=ui.all||!mine().length?KINDS.map((_,i)=>i):mine()
@@ -684,7 +684,7 @@ const PANELS={
 <div><span>体重 ${grams(a.g)} × 每克 ${a.per.toFixed(2)} 币</span><b>${n0(a.g*a.per)}</b></div><div><span>${kind(f).name}行情，${until(nextPrice())} 后变价</span><b>×${a.q.toFixed(2)}</b></div><div><span>品相 ${a.grade.name}</span><b>×${a.grade.mul.toFixed(1)}</b></div>
 ${a.heavy?`<div><span>大鱼加价</span><b>+${round(a.heavy*100)}%</b></div>`:''}<div><span>健康 ${round(f.h)}%</span><b>×${a.health.toFixed(2)}</b></div><div><span>你会得到</span><b class="${panel.args.changed?'fresh':''}">${n0(a.total)} 币</b></div></div>
 <p class="note">${win==null?'':`买它和喂它花了约 ${n0(f.cost)} 币，这笔${win>=0?'赚 '+n0(win):'亏 '+n0(-win)} 币。`}卖出后，这尾鱼会离开池子，不能找回。</p><div class="two"><button class="plain">再养养</button><button class="cta">卖出，得 ${n0(a.total)} 币</button></div></div>`},
-    bind(el,args){el.querySelector('.plain').onclick=()=>openPanel('sell');el.querySelector('.cta').onclick=()=>sellFish(args)}},
+    bind(el,args){el.querySelector('.plain').onclick=goBack;el.querySelector('.cta').onclick=()=>sellFish(args)}},
   book:{title:'记录',html(){return tabs([['money','账本'],['days','日记']],ui.book)+(ui.book=='money'?ledger():diary())},
     bind(el){el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ui.book=b.dataset.tab;drawPanel(true)})}}
 }
@@ -702,7 +702,7 @@ ${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-
     s.arena.seen=1;save()
     el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go,{tab:'fish'}))
     el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ui.fighter=s.fish[+b.dataset.pick];drawPanel()})
-    el.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{const f=ui.fighter,i=+b.dataset.train;if(canFight(f)||f.tr[i]>=AR.top||!pay(AR.train(f.tr[i]),'arena'))return
+    el.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{const f=ui.fighter,i=+b.dataset.train;if(canFight(f)||f.tr[i]>=AR.top||!pay(AR.train(f.tr[i]),'arena'))return;holdTaps(true)
       f.tr[i]++;f.rest=now()+AR.trainRest;if(f.cost!=null)f.cost+=AR.train(f.tr[i]-1);note('arena',`${kind(f).name}练了${AR.skill[i]}，到 ${f.tr[i]} 级`);save();render();drawPanel();sfx.plop();toast(`${AR.skill[i]} 到 ${f.tr[i]} 级`)})
     el.querySelectorAll('[data-fight]').forEach(b=>b.onclick=()=>startBout(ui.fighter,+b.dataset.fight))
   }}
@@ -721,34 +721,49 @@ function diary(){
 }
 function moveTo(i){
   if(!s.own.includes(i)||used()>capacity(i))return
-  s.pond=i;note('pond',`搬到${PONDS[i].name}`);pellets=[];rings=[];save();closePanel();relayout();render();poses.forEach(p=>{Object.assign(p,spotFor());p.x=p.tx;p.y=p.ty;p.until=0});rinse=1;sfx.water();toast(`搬到${PONDS[i].name}了`)
+  s.pond=i;note('pond',`搬到${PONDS[i].name}`);pellets=[];rings=[];save();holdTaps();if(panel)drawPanel();relayout();render();poses.forEach(p=>{Object.assign(p,spotFor());p.x=p.tx;p.y=p.ty;p.until=0});rinse=1;sfx.water();toast(`搬到${PONDS[i].name}了`)
 }
-let panel=null,lastFocus=null
-function openPanel(name,args={}){
+let panel=null,lastFocus=null,cameFrom=null
+function openPanel(name,args={},y=0){
   if(!panel)lastFocus=document.activeElement
-  closeFeed();panel={name,args};$('veil').hidden=false;drawPanel(true);$('panel').focus({preventScroll:true});emit('open-'+name)
+  else if(PANELS[name].back==panel.name)cameFrom={name:panel.name,y:$('panel').querySelector('.body').scrollTop}
+  closeFeed();panel={name,args};$('veil').hidden=false;drawPanel(true,y);$('panel').focus({preventScroll:true});emit('open-'+name)
 }
-function drawPanel(fresh){
-  const p=PANELS[panel.name],el=$('panel'),y=fresh?0:el.querySelector('.body')?.scrollTop||0
+function goBack(){const b=PANELS[panel.name].back;openPanel(b,{},cameFrom?.name==b?cameFrom.y:0)} // 回到上一页刚才看的位置
+// 买卖完页面不关，半秒内的连点不算数。same：只挡同一个按钮，页面会变样的就全挡
+let hold={till:0},lastTap=''
+const tapKey=b=>JSON.stringify(b.dataset)
+function holdTaps(same){hold={till:performance.now()+500,key:same?lastTap:null}}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||'x'in b.dataset||'back'in b.dataset)return
+  if(performance.now()<hold.till&&(hold.key==null||hold.key==tapKey(b))){e.stopPropagation();e.preventDefault()}else lastTap=tapKey(b)
+},true)
+function drawPanel(fresh,top=0){
+  const p=PANELS[panel.name],el=$('panel'),y=fresh?top:el.querySelector('.body')?.scrollTop||0
+  const on=!fresh&&el.contains(document.activeElement)&&document.activeElement!=el?tapKey(document.activeElement):'',pics={}
+  if(!fresh)el.querySelectorAll('img').forEach(m=>(pics[m.outerHTML]??=[]).push(m))
   el.setAttribute('aria-label',p.title)
   const html=p.html(panel.args)
   el.innerHTML=`<div class="top">${p.back?`<button class="x" style="margin:-4px 0 -4px -6px" data-back aria-label="返回">${ICON.back}</button>`:''}<h2>${p.title}</h2><span class="purse"><i>${ICON.coin}</i><b>${n0(s.money)}</b></span><button class="x" data-x aria-label="关闭">${ICON.close}</button></div><div class="body">${html}</div>`
+  el.querySelectorAll('img').forEach(m=>{const o=pics[m.outerHTML]?.pop();if(o)m.replaceWith(o)}) // 沿用已经显示的图，重画时不闪
+  if(on)([...el.querySelectorAll('button:not(:disabled)')].find(b=>tapKey(b)==on)||el).focus({preventScroll:true})
   el.querySelector('[data-x]').onclick=closePanel
-  if(p.back)el.querySelector('[data-back]').onclick=()=>openPanel(p.back)
+  if(p.back)el.querySelector('[data-back]').onclick=goBack
   p.bind?.(el.querySelector('.body'),panel.args);el.querySelector('.body').scrollTop=y
 }
 function closePanel(){if(!panel)return;const n=panel.name;panel=null;$('veil').hidden=true;lastFocus?.focus?.({preventScroll:true});emit('close-'+n)}
 $('veil').onclick=e=>{if(e.target==$('veil'))closePanel()}
 addEventListener('keydown',e=>{
   if(e.key=='Escape'&&!bout)panel?closePanel():closeFeed()
+  if(e.key=='Enter'&&e.repeat&&panel)e.preventDefault() // 按住回车不连着买
   if(e.key=='Tab'&&panel){const b=[...$('panel').querySelectorAll('button:not(:disabled)')],i=b.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}}
 })
 function pay(n,k){if(s.money<n){toast(`还差 ${n0(n-s.money)} 币，点上面的 +100 就能领`,2600);sfx.no();return false}spend(k,n);return true}
 function sellFish({fish,total}){
-  const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return openPanel('sell')
+  const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return goBack()
   if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
   const a=sell(fish),[p]=poses.splice(i,1);if(p)ripple(p.x,p.y,70)
-  save();render();closePanel();rollNews(true);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币`,2600);emit('sold')
+  save();render();holdTaps();goBack();rollNews(true);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币`,2600);emit('sold')
 }
 
 /* ───────── 斗鱼对战画面 ───────── */
