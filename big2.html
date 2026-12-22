@@ -1,6 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>big2</title><button id="b">wait</button><script>
-const T=Date.now(),R=Math.random,big={v:2,money:123456,water:92.3456,stock:[10,5,0,0,0],dead:0,sold:9,earned:900,pond:1,own:[0,1],grown:[0,5,0,0,0],tick:T,gear:{},log:[],diary:[...Array(60)].map((_,i)=>({t:T-i*7654321,k:'feed',x:`喂了 ${i%9+1} 份高蛋白饲料，水质 ${90-i}%，剩 0.${i%10} 份`})),played:T-5e4,fish:[...Array(72)].map((_,i)=>({type:4,length:12+R()*8,h:80+R()*20,sick:0,grade:i%4,full:R(),at:T-i*1234567,cost:R()*90,rest:T-i*7654,tr:[1,2,3],won:i}))}
-;(async()=>{const u8=new Uint8Array(await new Response(new Blob([JSON.stringify(big)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())
-const u='https://chillkoi.web.app/#movez='+btoa(Array.from(u8,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
-b.textContent='go '+u.length+' from '+JSON.stringify(big).length;b.onclick=()=>location.href=u})()
-</script>
