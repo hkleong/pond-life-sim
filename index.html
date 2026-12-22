@@ -356,6 +356,7 @@ function buildFeed(){
   $('fGo').onclick=()=>!s.fish.length||!s.stock[ui.food]?(closeFeed(),openPanel('shop')):doFeed()
 }
 function renderFeed(){
+  if(ui.eating){const go=$('fGo');go.className='cta';go.disabled=true;go.textContent='鱼正在抢食…';return}
   const top=max(1,min(RULES.feedMax,s.stock[ui.food]));ui.q=clamp(ui.q,1,top)
   const p=feedPlan(ui),r=$('fRange'),f=$('feed'),one=v=>+v.toFixed(1)
   f.querySelectorAll('[data-food]').forEach((b,i)=>{b.setAttribute('aria-checked',i==ui.food);b.querySelector('small').textContent='还有 '+s.stock[i]+' 份'})
@@ -368,8 +369,7 @@ function renderFeed(){
   $('fHungry').textContent=s.fish.length?`全池吃得下约 ${one(p.total)} 份`:'池里还没有鱼'
   $('fSay').className=p.hurt||p.left>=1?'red':'green'
   $('fSay').textContent=p.hurt?`喂完水会太浑，每尾鱼掉 ${p.hurt} 点健康`:p.total<.3?'鱼还饱着，撒下去几乎都会剩':p.left>=1?'吃不完的会沉底，把水弄浑':p.left?'只剩一点点，影响不大':'能吃干净，每尾大约长 '+(p.grow.reduce((a,b)=>a+b,0)/max(1,s.fish.length)).toFixed(1)+' cm'
-  const go=$('fGo');go.disabled=!!ui.eating;if(ui.eating){go.className='cta';go.textContent='鱼正在抢食…';return}
-  go.className='cta'+(s.fish.length&&s.stock[ui.food]&&(p.hurt||p.left>=1)?' warn':'')
+  const go=$('fGo');go.disabled=false;go.className='cta'+(s.fish.length&&s.stock[ui.food]&&(p.hurt||p.left>=1)?' warn':'')
   go.textContent=!s.fish.length?'去小铺买鱼':!s.stock[ui.food]?'去小铺买饲料':p.hurt||p.left>=1?'剩饵也撒下':'撒下饲料'
 }
 function doFeed(spot){
@@ -378,9 +378,9 @@ function doFeed(spot){
   spot??=ui.spot&&ui.spot.y>view.top&&ui.spot.y<view.bottom?ui.spot:{x:W/2,y:(view.top+view.bottom)/2}
   const alive=s.fish.slice(),o={food:ui.food,big:ui.big,q:ui.q},p=applyFeed(o)
   poses=poses.filter((_,i)=>s.fish.includes(alive[i]))
+  if(feedPlan(ui).total<1)ui.eating=setTimeout(closeFeed,4000);else fitFeed() // 都喂饱了：看它们抢完食再收起
   scatter(spot,p,o);sfx.feed();save();render()
   toast(p.died?`水太浑，${p.died} 尾鱼没撑住`:p.hurt?'水太浑，鱼不舒服，请换水':p.left>=1?`剩了 ${p.left.toFixed(1)} 份残饵，水变浑了`:'吃得干干净净')
-  if(feedPlan(ui).total<1){ui.eating=setTimeout(()=>{ui.eating=0;closeFeed()},4000);renderFeed()}else{fitFeed();renderFeed()} // 都喂饱了：看它们抢完食再收起
   emit('fed')
 }
 function changeWater(){
