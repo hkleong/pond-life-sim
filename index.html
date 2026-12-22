@@ -1111,7 +1111,7 @@ function touched(){
 }
 // 省着存：两次之间至少隔两分钟，离开页面时补存一次
 function soon(){if(!C.user||C.timer||C.state=='off')return;C.timer=setTimeout(()=>{C.timer=0;upload()},max(15000,C.pushed+120000-now()))}
-const waiting=()=>!C.api||!C.user||C.busy||C.move||C.ask
+const waiting=()=>!C.api||!C.user||C.busy||C.coming||C.move||C.ask
 async function guard(work){
   if(waiting())return;if(bout){C.again=true;return}
   C.busy=true;paintCloud();try{await work()}catch(e){
@@ -1192,8 +1192,12 @@ function cloudPage(){
 <div class="two"><button class="plain" data-c="out">退出登录</button><button class="plain" data-c="wipe" ${C.state=='off'||C.state=='gone'?'disabled':''}>删除云端存档</button></div><p class="note">平时会自动存。退出登录后，鱼还留在这台设备上。</p></div>${back}`
 }
 // 旧网址：点了按钮才带着存档去新网址。存档放在网址 # 后面，不会发给服务器，这里的那份不动
-function goNew(){
-  let tail='';if(!s.starter){save(true);tail='#move='+btoa(Array.from(new TextEncoder().encode(JSON.stringify(s)),c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+const pack=b=>btoa(Array.from(b,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+const unpack=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+const pipe=(b,s)=>new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer().then(x=>new Uint8Array(x))
+async function goNew(){
+  let tail='';if(!s.starter){save(true);const b=new TextEncoder().encode(JSON.stringify(s));tail='#move='+pack(b)
+    try{tail='#movez='+pack(await pipe(b,new CompressionStream('deflate-raw')))}catch{}} // 压小，网址短很多；老浏览器不会压就照原样带
   location.href=GO+tail
 }
 const CLOUD_DO={
@@ -1230,16 +1234,23 @@ async function connect(){
 // 旧网址带来的存档：在网址 # 后面，先收好、把网址清干净，再让玩家选。没选之前刷新也还在
 function moveIn(){
   if(!CLOUD)return
-  const h=location.hash;let came=null
-  if(h.startsWith('#move=')){
-    history.replaceState(null,'',location.pathname+location.search)
-    try{const data=new TextDecoder().decode(Uint8Array.from(atob(h.slice(6).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));if(openSave(data))came={id:moveId(openSave(data)),data}}catch{}
-    if(!came)C.said='带来的存档没读出来，请回旧网址再点一次'
-    else if(!s.starter&&came.id==moveId(s)){came=null;writeBox(MOVE,null);C.said='你的鱼已经在这里了'}
+  const h=location.hash,text=b=>new TextDecoder().decode(b),clean=()=>history.replaceState(null,'',location.pathname+location.search)
+  if(h.startsWith('#movez=')){
+    C.coming=true;let b;try{b=unpack(h.slice(7))}catch{}
+    Promise.resolve().then(()=>pipe(b,new DecompressionStream('deflate-raw'))).then(text).catch(()=>'').then(d=>{C.coming=false;arrive(d);clean();if(C.api)sync()})
+  }else if(h.startsWith('#move=')){let d='';try{d=text(unpack(h.slice(6)))}catch{}arrive(d);clean()}
+  else arrive()
+}
+function arrive(data){ // 不带参数：只看有没有上次还没选的
+  let came=null,said=''
+  if(data!=null){
+    const o=openSave(data);if(o)came={id:moveId(o),data}
+    if(!came)said='带来的存档没读出来，请回旧网址再点一次'
+    else if(!s.starter&&came.id==moveId(s)){came=null;writeBox(MOVE,null);said='你的鱼已经在这里了'}
     else writeBox(MOVE,came)
   }
-  const mv=came||readBox(MOVE);if(!mv||!openSave(mv.data))return
-  C.move=mv;C.arrive=true
+  const mv=came||readBox(MOVE);if(mv&&openSave(mv.data)){C.move=mv;C.later=false;paintCloud();if(intro)enter(false)}
+  if(said)setTimeout(()=>toast(said,3200),900);C.said=said
 }
 // 认出是不是同一份进度：时间自己流逝不算，玩过才算
 const moveId=d=>print([lastPlayed(d),floor(num(d.money,0,0,1e12)),d.fish.length,num(d.sold,0,0,1e9),num(d.earned,0,0,1e12)].join())
@@ -1275,7 +1286,7 @@ function enter(learn){
 }
 const away=pass()
 $('enter').onclick=()=>enter(isNew)
-greet();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=goNew;if(CLOUD){$('cloudIn').onclick=()=>{enter(false);ui.book='cloud';openPanel('book')};if(readBox(ON)||readBox(BACK))connect();if(C.arrive)enter(false);if(C.said)setTimeout(()=>toast(C.said,3200),900);addEventListener('hashchange',()=>{if(location.hash.startsWith('#move='))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
+greet();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=goNew;if(CLOUD){$('cloudIn').onclick=()=>{enter(false);ui.book='cloud';openPanel('book')};if(readBox(ON)||readBox(BACK))connect();addEventListener('hashchange',()=>{if(/^#movez?=/.test(location.hash))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
 addEventListener('resize',relayout);Promise.all(Object.values(img).flat().map(i=>i.decode().catch(()=>0))).then(()=>{const have=new Set(mine());KINDS.forEach((_,i)=>{const f=koiFrame(i,4,1);if(f)portrait[i]=f.k.toDataURL();if(!have.has(i))frames.delete(i*1000+41)});if(panel)drawPanel()})
 let tick=slot()
 setInterval(()=>{
