@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="zh-CN" data-look=c><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a2f33"><meta name="apple-mobile-web-app-title" content="摸鱼塘"><meta name="description" content="摸鱼塘 · 偷闲养鱼：安静养鱼的单机小游戏，只用虚拟币。">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/app/koi3-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/app/koi3-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/koi3-180.png"><link rel="manifest" href="assets/app/app3.webmanifest">
 <title>摸鱼塘 · 偷闲养鱼</title>
@@ -250,6 +250,47 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #again{flex:none;color:#ffe3a3}#again svg{width:24px;height:24px}#again.turn svg,#again.turn img{animation:turn .9s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
 #meal{order:1;font-size:12px;line-height:1.1;font-weight:700}:root:not([data-look=c]) #meal{display:none}
 .set .soft{min-height:44px;padding:0 14px}
+.team .tag{margin:3px 0 1px}.team small{display:block}.note.plus{margin:10px 0 2px}.note.plus .tag{margin:0 7px 0 0}.note.plus b{color:var(--jade-2)}
+
+/* 两个方向共用：面板里的列表、卡片、按钮、分页同一套 */
+#panel h2{font-size:22px}#panel .x{width:44px;height:44px;margin:-6px -6px -6px 6px}
+.note,.item .info,.row .info,.pond .info,.set small,.who small{font-size:13.5px}.card small,.team small,h3 small,.row .state{font-size:13px}
+.legal{font-size:12px}.tabs button{min-height:44px;font-size:16px}
+.buy,.soft,.more,.plain{min-height:46px;border-radius:15px;font-size:15px}.skills .buy{min-height:44px}
+.list{display:grid;gap:9px}
+.list .item,.list .row,.row.foe,.pond,.card,.set,.save,.team button,.net,.bill{background:#fff;border:0;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 2px 6px #6b562014}
+.list .item,.list .row,.row.foe{padding:10px 12px 10px 10px}.row.foe{margin-bottom:9px}
+.empty{padding:22px 0 10px;font-size:15px;line-height:1.6}.empty img{display:block;width:92px;height:92px;margin:0 auto 10px;padding:12px;border-radius:50%;background:#e2f3ea}
+/* 顶部：标题、金币、一行状态、播报 */
+#hud{padding-top:calc(var(--sat) + 8px)}
+#stats{margin-top:6px;border-radius:14px;padding:0 4px;height:34px;align-items:center}
+#stats div{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;height:100%}#stats b{display:inline;font-size:15px;line-height:1}
+#stats .meter{position:absolute;left:10px;right:10px;bottom:4px;margin:0;height:3px}
+#stats div+div:before{top:9px;bottom:9px}
+#news{margin-top:3px;height:24px;border-radius:0;background:none;text-shadow:0 1px 2px #000b;-webkit-mask:linear-gradient(90deg,#000 0,#000 90%,#0000)}#news>span{height:18px;border-radius:9px;padding:0 8px;box-shadow:none}#news div{margin-left:4px}
+/* 池子最大，其他按钮收在角落，靠近拇指 */
+#side{left:0;right:0;top:0;bottom:0;transform:none;display:block;pointer-events:none;max-width:560px;margin:auto}
+#side button{pointer-events:auto;position:absolute;width:58px!important;height:66px!important;padding:0;background:none;box-shadow:none;color:#fff;font-size:13.5px;text-shadow:0 1px 3px #000c,0 0 6px #0008}#side button:active{background:none;box-shadow:none}
+#side i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#fffdf5,#f0e2c0);box-shadow:0 3px 0 #b79f6b,0 6px 12px #0320256b,inset 0 2px 0 #fff}#side i img{width:38px;height:38px;margin:0}
+#side [data-open=sell]{right:6px;bottom:calc(var(--low) - 2px)}#side [data-open=care]{right:6px;bottom:calc(var(--low) + 68px)}#side [data-open=fish]{left:6px;bottom:calc(var(--low) - 2px)}#side [data-open=pond]{left:6px;bottom:calc(var(--low) + 68px)}#side [data-open=book]{right:6px;top:calc(var(--top) + 6px)}
+.feeding #side{opacity:0;pointer-events:none}.feeding #side button{pointer-events:none}
+#gear{top:calc(var(--top) + 6px)}
+#foot{padding-left:0;padding-right:0;padding-bottom:0;max-width:560px}#feed{margin:0 10px 50px}
+#hint{margin-bottom:46px;font-size:14px;height:30px;line-height:20px}.feeding #hint{margin-bottom:8px}#hint[hidden]{display:none}
+#dock{position:relative;gap:0;grid-template-columns:1fr 112px 1fr;align-items:center;height:62px;padding:0 6px;background:linear-gradient(180deg,#fffdf5,#f3e7ca);box-shadow:0 -5px 18px #03202559,inset 0 2px 0 #fff;border-radius:24px 24px 0 0}
+#dock .key{height:62px;flex-direction:row;gap:7px;background:none;box-shadow:none;font-size:17px}#dock .key i img{width:46px;height:46px;margin:0}#kArena i img{transform:scale(1.15)}
+#dock .key.go{flex-direction:column;gap:0;align-self:end;width:102px;height:102px;margin:-64px auto 11px;border-radius:50%;font-size:19px;line-height:1.15;background:radial-gradient(circle at 50% 30%,#ffe9ae,var(--amber) 62%,#eba02a);color:#4e2b02;box-shadow:0 0 0 5px #fff8e6,0 5px 0 5px #cdb27c,0 9px 16px 5px #03202559,inset 0 2px 0 #fff9}#dock .key.go i img{width:50px;height:50px;margin:-22px 0 1px}
+#foot .legal{margin:0;padding:1px 0 calc(max(var(--sab) - 8px,0px) + 7px);background:#f3e7ca;color:var(--ink-2);text-shadow:none}
+@media(max-height:700px){#side button{height:60px!important}#side i{width:44px;height:44px}#dock .key.go{width:92px;height:92px}#dock .key.go i img{width:42px;height:42px;margin:-18px 0 0}#feed{margin-bottom:42px}}
+/* 面板：鱼用大图、两列 */
+.list:has(>.tap){grid-template-columns:1fr 1fr}.list .tap{flex-direction:column;align-items:stretch;gap:7px;padding:8px}.list .tap .fishpic{width:100%;height:84px}.list .tap .fishpic img{height:170%}.list .tap .info{flex:1;padding:0 3px}.list .tap .info b{font-size:16px}.list .tap .state{text-align:left;padding:0 3px 2px;font-weight:700;color:var(--jade-2)}.list .tap .state br{display:none}.list .tap .state .sep{display:inline}.list .tap .buy{width:100%}
+.list .item .thing{width:66px;height:66px}
+.pond>img{width:112px;height:168px}
+.cards{gap:10px}
+.soft+.list{margin-top:12px}.sep{display:none}
+.coin,.round{height:44px}.round{width:44px}.coin{border-radius:22px}.coin button,.guess .fit{position:relative}.coin button:after,.guess .fit:after{content:"";position:absolute;inset:-6px -4px}.guess .fit{height:28px;font-size:13px;padding:0 12px}.guess .fit:after{inset:-8px -8px}
+.seg button{min-height:40px;min-width:44px}.seg{align-items:center}.qty{min-height:46px}#fGo{height:46px;min-height:46px}
+.note.first+.more{margin-bottom:12px}
 </style></head><body>
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
@@ -310,8 +351,8 @@ const RULES={
     {id:'catfish',name:'鲶鱼',full:'鲶鱼',price:100,per:1.05,max:45,k:.011,min:150,from:10,room:3,clean:.15,chase:'small',say:'会吃残饵，水更干净'},
     {id:'ranchu',name:'兰寿',full:'兰寿金鱼',price:110,per:2.7,max:22,k:.03,min:60,from:6,room:2,say:'性子慢，和气不惹事'},
     {id:'betta',name:'斗鱼',full:'泰国斗鱼',price:60,per:9,max:10,k:.022,min:10,from:5,room:1,fast:1.5,fins:1,warm:1,chase:'fins',say:'能上斗鱼场，会追同类和长鳍的鱼'}],
-  grades:[ // odds 出现机会；mul 卖价倍数
-    {name:'良品',odds:.60,mul:1},{name:'优品',odds:.27,mul:1.3},{name:'精品',odds:.10,mul:1.8},{name:'极品',odds:.03,mul:2.8}],
+  grades:[ // odds 出现机会；mul 卖价倍数；fight 斗鱼时出招力道和体力加多少
+    {name:'良品',odds:.60,mul:1,fight:0},{name:'优品',odds:.27,mul:1.3,fight:.08},{name:'精品',odds:.10,mul:1.8,fight:.16},{name:'极品',odds:.03,mul:2.8,fight:.30}],
   // grow 每份长多少；ate/left 吃掉和剩下时弄脏水的倍数；quick 消化快几倍；soft 病鱼也肯吃
   foods:[
     {id:'daily',name:'日常饲料',short:'日常',price:20,pack:20,grow:.9,ate:1,left:1,color:'#c98a45',say:'便宜，长得稳'},
@@ -341,7 +382,7 @@ const RULES={
     types:[11,8], pose:{11:'betta',8:'datnoid'}, skill:['力量','速度','耐力'], top:10,
     train:l=>10+8*l, trainRest:60000, winRest:180000, loseRest:360000,
     ranks:['浅水','清溪','深潭','大湖','沧海'], stars:5,      // 每个段位五颗星；输了掉一颗，但不掉段位
-    prize:r=>20+9*r, tier:[{name:'轻松',mul:.7,star:1,lv:-1.2},{name:'相当',mul:1,star:1,lv:.4},{name:'厉害',mul:1.4,star:2,lv:2.2}],
+    prize:r=>20+9*r, tier:[{name:'轻松',mul:.7,star:1,lv:-1.2},{name:'相当',mul:1,star:1,lv:.4,up:.05},{name:'厉害',mul:1.4,star:2,lv:2.2,up:.1}], // up：第三个段位起，每多一颗星再强多少
     paidWins:8                                                  // 每天前几场胜利有奖金，之后只加星
   },
   heavy:[[.9375,.30],[.625,.20],[.3125,.10]], // 达到该鱼种最大体重的几成，加价多少
@@ -500,12 +541,12 @@ const AR=RULES.arena, rankOf=(n=s.arena.star)=>floor(n/AR.stars)
 const BEATS={rush:'dodge',guard:'attack',sneak:'guard'}, INTENT={attack:'rush',guard:'guard',dodge:'sneak'} // 对手的意图 → 该出的招
 const canFight=f=>{const K=kind(f),g=weigh(f);return!AR.types.includes(f.type)?'不会斗':g<K.min?'再长 '+(K.min-g<1?1:round(K.min-g))+' 克就能上场':ill(f)?'先治好病':f.rest>now()?'rest':''}
 function fighter(f){
-  const [a,b,c]=f.tr,w=weigh(f)/fullWeight(kind(f)),size=.88+.24*w,tiger=f.type==8
-  return{type:f.type,hp:round((100+9*c)*size*(tiger?1.06:1)),hit:(15+1.9*a)*(1+.03*f.grade)*(.8+.2*f.h/100),peck:2.6+.32*a,gap:max(.85,1.7-.055*b-(tiger?0:.08)),see:2+.08*b}
+  const [a,b,c]=f.tr,w=weigh(f)/fullWeight(kind(f)),size=.88+.24*w,tiger=f.type==8,good=1+RULES.grades[f.grade].fight
+  return{type:f.type,hp:round((100+9*c)*size*(tiger?1.06:1)*good),hit:(15+1.9*a)*good*(.8+.2*f.h/100),peck:2.6+.32*a,gap:max(.85,1.7-.055*b-(tiger?0:.08)),see:2+.08*b}
 }
 // 三个电脑对手由段位和场次算出来，刷新网页也不会变
 function foe(i,star=s.arena.star,no=s.arena.no){
-  const T=AR.tier[i],lv=clamp(star*.36+T.lv,0,11),r=k=>hash(no*3+i+k*17,star+5),tr=[0,1,2].map(k=>clamp(lv+(r(k)-.5)*3,0,12)),type=AR.types[r(4)<.5?0:1],size=.92+.02*lv
+  const T=AR.tier[i],lv=clamp(star*.36+T.lv+max(0,star-9)*(T.up||0),0,13),r=k=>hash(no*3+i+k*17,star+5),tr=[0,1,2].map(k=>clamp(lv+(r(k)-.5)*3,0,14)),type=AR.types[r(4)<.5?0:1],size=.92+.02*lv
   return{i,type,name:['小浪','阿礁','珊瑚','石斑','乌云','金沙','青藻','漩涡','月牙'][(floor(hash(no,star+5)*9)+i*4)%9],hue:[-70,55,140,200,-120][floor(r(6)*5)],lv,hp:round((92+9*tr[2])*size),hit:14+1.9*tr[0],peck:2.4+.32*tr[0],gap:max(.9,1.75-.055*tr[1]),feint:clamp((star-7)*.02+i*.04-.04,0,.34),hurry:star*.035,coins:round(AR.prize(rankOf(star))*T.mul),star:T.star}
 }
 const newBout=(me,foe)=>({me:{...me,left:me.hp,peckIn:1.2},foe:{...foe,left:foe.hp,peckIn:1.5},t:0,mode:'swim',next:2.4,events:[],over:0})
@@ -598,7 +639,7 @@ function render(){
   else if(sick)act='care',bad=true,say=sick+' 尾鱼病了，点这里用药'
   else say=hungry?hungry+' 尾饿了，点水面喂食':`都吃饱了，${until(nextMeal())} 后再喂`
   if(LOOK=='b'&&!act&&!ui.feedOpen&&!bad)say=n&&hungry?hungry+' 尾饿了':`${until(nextMeal())} 后再喂`
-  const calm=LOOK=='c'&&!act&&!ui.feedOpen&&!bad;h.hidden=calm;$('meal').innerHTML=!calm?'':hungry?hungry+' 尾饿了':until(nextMeal())+' 后' // 平时写在喂食按钮上，有事才另外提示
+  const calm=LOOK=='c'&&!act&&!ui.feedOpen&&!bad;h.hidden=calm;$('meal').innerHTML=!calm?'':hungry?hungry+' 尾饿了':until(nextMeal())+' 后再喂' // 平时写在喂食按钮上，有事才另外提示
   h.innerHTML=say;$('app').classList.toggle('call',!!act||ui.feedOpen);h.className=(bad?'bad':'')+(act?' act':'');h.onclick=act?()=>openPanel(act):null
   $('kCare').classList.toggle('dot',!!sick||s.water<RULES.dirty)
 }
@@ -729,9 +770,11 @@ function fishPage({fish:f,edit}){
   return`<div class="one">${pic(f.type)}${edit?`<form class="rename"><input maxlength="8" value="${safe(f.name||'')}" placeholder="最多 8 个字" aria-label="给它取个名字" autocomplete="off" enterkeyhint="done"><button class="buy">存好</button></form>`:`<div class="called"><h3>${callIt(f)}</h3><button class="soft" data-name>${f.name?'改名':'取名字'}</button></div>`}
 <p class="kindof">${f.name?K.full+' ':''}${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}</p>
 <span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span><div class="bill plainbill">
-${row('体重',grams(g))}${row('身长',f.length.toFixed(1)+' cm')}${row('健康',round(f.h)+'%')}${row('肚子',hunger(f)>.5?'饿了':'饱着')}${row('能不能卖',no||'可以卖了')}${row(no?'按现在的体重估价':'眼下估价',n0(a.total)+' 币')}${f.tr?row('力量、速度、耐力',f.tr.join('、')):''}</div>
+${row('体重',grams(g))}${row('身长',f.length.toFixed(1)+' cm')}${row('健康',round(f.h)+'%')}${row('肚子',hunger(f)>.5?'饿了':'饱着')}${row('能不能卖',no||'可以卖了')}${row(no?'按现在的体重估价':'眼下估价',n0(a.total)+' 币')}${f.tr&&AR.types.includes(f.type)?row('力量、速度、耐力',f.tr.join('、'))+row('斗鱼时的品相加成',edge4(f)?`${RULES.grades[f.grade].name} · 力道和体力 ${edge4(f)}`:'良品没有加成'):''}</div>
 <div class="two"><button class="plain" data-feed>喂食</button><button class="cta" data-off ${no?'disabled':''}>${no?'还不能卖':'去卖这尾'}</button></div></div>`
 }
+// 会斗的鱼：品相给斗鱼的加成
+const edge4=f=>{const g=RULES.grades[f.grade];return AR.types.includes(f.type)&&g.fight?`+${round(g.fight*100)}%`:''}
 function openFish(f,from){PANELS.one.back=from;openPanel('one',{fish:f})}
 function fishAt(p){ // 点到哪一尾：按鱼身的长条形算，太小的鱼也给够手指大小
   let hit=null,best=1;s.fish.forEach((f,i)=>{const q=poses[i];if(!q)return;const z=q.z||1,dx=p.x-q.x,dy=p.y-q.y,u=dx*cos(q.a)+dy*sin(q.a)+7*z,v=dy*cos(q.a)-dx*sin(q.a),d=hypot(u/max(24,48*z),v/max(18,17*z));if(d<best){best=d;hit=f}});return hit
@@ -781,7 +824,8 @@ PANELS.arena={title:'斗鱼场',html(){
     const f=ui.fighter,no=f&&canFight(f),day=floor((now()-new Date().getTimezoneOffset()*6e4)/DAY),paid=A.day==day?A.paid:0
     const intro=A.seen?'':`<div class="tip"><b>第一次来，先看三句</b><p>两尾鱼会自己过招。对手每隔几秒会露出下一步，你点一招接住。</p><ul><li>对手要猛冲：点「闪避」</li><li>对手张鳍防守：点「猛攻」</li><li>对手绕侧偷袭：点「防守」</li></ul><p>圈缩到金色时再点，力道更大。输了鱼只是累，歇几分钟就好，不会受伤也不会丢。</p></div>`
     return`${intro}<div class="rank"><div><b>${AR.ranks[r]}</b><span class="stars">${[...Array(AR.stars)].map((_,i)=>`<i class="${i<=A.star%AR.stars?'on':''}"></i>`).join('')}</span></div><small>赢 ${A.win} 场，输 ${A.lose} 场。今天的奖金还能领 ${AR.paidWins-paid} 场</small></div>
-${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-label="上场的鱼">${list.map(x=>{const w=canFight(x);return`<button role="radio" aria-checked="${x==f}" data-pick="${s.fish.indexOf(x)}">${pic(x.type)}<b>${callIt(x)}</b><small>${w=='rest'?`歇 ${until(x.rest)}`:w||'可以上场'}</small></button>`}).join('')}</div>
+${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-label="上场的鱼">${list.map(x=>{const w=canFight(x);return`<button role="radio" aria-checked="${x==f}" data-pick="${s.fish.indexOf(x)}">${pic(x.type)}<b>${callIt(x)}</b>${tag(x.grade)}<small>${w=='rest'?`歇 ${until(x.rest)}`:w||'可以上场'}</small></button>`}).join('')}</div>
+<p class="note plus">${tag(f.grade)}${edge4(f)?`力道和体力 <b>${edge4(f)}</b>`:'没有加成。品相越好，力道和体力越高，极品加 '+round(RULES.grades[3].fight*100)+'%'}</p>
 <div class="skills">${AR.skill.map((n,i)=>{const l=f.tr[i],c=AR.train(l);return`<div><span>${n} <b>${l}</b></span><span class="grow"><i style="width:${l/AR.top*100}%"></i></span><button class="buy" data-train="${i}" ${l>=AR.top||no?'disabled':''}>${l>=AR.top?'练满了':'练 '+c+' 币'}</button></div>`}).join('')}</div><p class="note">${['力量让每一下更重','速度让你有更久时间看清对手','耐力让鱼撑得更久'].join('，')}。练一次歇 1 分钟。</p>
 <h3>电脑对手 <small>都是电脑控制，不是真人</small></h3>${[0,1,2].map(i=>{const o=foe(i);return`<div class="row foe"><span class="fishpic"><img alt="" src="${portrait[o.type]||ART.koi[o.type]}" style="filter:hue-rotate(${o.hue}deg)"></span><div class="info"><b>${o.name}</b><span class="tag ${['g0','g1','g3'][i]}">${AR.tier[i].name}</span><br>${kind(o).full}${LOOK?'<br>':' · '}赢得 ${paid<AR.paidWins?o.coins+' 币、':''}${o.star} 星</div><button class="buy" data-fight="${i}" ${no?'disabled':''}>${no=='rest'?'你的鱼在歇':no?'不能上场':'挑战'}</button></div>`}).join('')}`
 :'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有会斗的鱼<br>泰国斗鱼和泰国虎鱼养到起收体重就能上场<button class="buy" data-go="shop">去小铺看看</button></div>'}`},
@@ -923,7 +967,7 @@ const LESSON=[
   {el:()=>$('kSell'),say:'鱼养到起收体重就能卖。点右边的「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1300,before:closePanel},
   {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。养得越大，每克越值钱。这里先看看，不会真的卖。',next:'下一步'},
   {el:()=>$('kShop'),say:'小铺有新鱼和饲料。有些鱼合不来，买之前看卡片上的红字提醒。',next:'下一步',before:closePanel},
-  {el:()=>$('side'),say:'右边还有鱼塘、鱼只和记录：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。',next:'学会了'}
+  {el:()=>ROUND?document.querySelector('#side [data-open=fish]'):$('side'),also:()=>ROUND?document.querySelector('#side [data-open=pond]'):$('side'),say:(ROUND?'左边是鱼塘和鱼只，右上角是记录':'右边还有鱼塘、鱼只和记录')+'：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。',next:'学会了'}
 ]
 const starving=()=>s.fish.some(f=>hunger(f)>.5),FROM={1:1,3:2,5:4} // 从中间接着学时，退回到能操作的那一步
 let lesson=-1,coachTimer
@@ -995,7 +1039,7 @@ const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
 function measure(){ // 池子能用的上下范围
   const y=e=>$('foot').offsetTop+$(e).offsetTop // offset 不受开场滑入动画影响
-  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(ROUND?4:6),bottom:y(ui.feedOpen?'feed':'dock')-(LOOK=='b'&&ui.feedOpen?8:38)}
+  view=intro?{top:max(56,H*.07),bottom:H-max(238,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(ROUND?4:6),bottom:y(ui.feedOpen?'feed':'dock')-(LOOK=='b'&&ui.feedOpen?8:38)}
   if(view.bottom-view.top<150)view.top=view.bottom-150
 }
 // 池子图：assets/ponds 里一张整图、一张水面遮罩。WATER 是量好的水面：中心，和 48 个方向上水边离中心多远（占图宽的比例）
