@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>big</title><script>
+const T=Date.now(),big={v:2,money:123456,water:92,stock:[10,5,0,0,0],dead:0,sold:9,earned:900,pond:1,own:[0,1],grown:[0,5,0,0,0],tick:T,gear:{},log:[],diary:[...Array(60)].map(()=>({t:T,k:'feed',x:'喂了 20 份高蛋白饲料，水质 93%，剩 0.1 份，鱼都很精神'})),played:T-5e4,fish:[...Array(72)].map((_,i)=>({type:4,length:12.3456789+i%9,h:95.12345678,sick:0,grade:i%4,full:.1234567,at:T,cost:12.345678,rest:T,tr:[1,2,3],won:9}))}
+const u='https://chillkoi.web.app/#move='+btoa(Array.from(new TextEncoder().encode(JSON.stringify(big)),c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+document.write('<a id="a">go '+u.length+'</a>');a.href=u
+</script>
