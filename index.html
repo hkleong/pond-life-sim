@@ -262,7 +262,7 @@ function appraise(f){
   const g=weigh(f),b=RULES.breeds[f.type],q=quote(f.type),grade=RULES.grades[f.grade],heavy=heavyBonus(g),health=.6+.4*f.h/100
   return{g,per:b.per,q,grade,heavy,health,total:max(1,round(g*b.per*q*grade.mul*(1+heavy)*health))}
 }
-const cannotSell=f=>weigh(f)<RULES.minSale?'还差 '+Math.ceil(RULES.minSale-weigh(f))+' 克':f.h<RULES.minSaleHealth?'先养好病':''
+const cannotSell=f=>weigh(f)<RULES.minSale?'还差 '+max(1,RULES.minSale-round(weigh(f)))+' 克':f.h<RULES.minSaleHealth?'先养好病':''
 const appetite=(f,big)=>hunger(f)*(.4+.8*f.length/RULES.maxLength)*(s.water<RULES.dirty?.5:1)*(f.h<60?.5:1)*(raining()?RULES.weather.appetite:1)*(big&&f.length<RULES.bigPellet?.5:1)
 function feedPlan({food,big,q}){
   const want=s.fish.map(f=>appetite(f,big)),total=want.reduce((a,b)=>a+b,0),eaten=min(q,total),left=q-eaten<.05?0:q-eaten
@@ -337,7 +337,7 @@ function openFeed(){
   if(!s.stock[ui.food])ui.food=s.stock.findIndex(v=>v>0)<0?0:s.stock.findIndex(v=>v>0)
   buildFeed();fitFeed();$('app').classList.add('feeding');$('dock').hidden=true;$('feed').hidden=false;render();measure();emit('feed-open')
 }
-function closeFeed(){if(!ui.feedOpen)return;ui.feedOpen=false;$('app').classList.remove('feeding');$('dock').hidden=false;$('feed').hidden=true;render();measure()}
+function closeFeed(){clearTimeout(ui.eating);ui.eating=0;if(!ui.feedOpen)return;ui.feedOpen=false;$('app').classList.remove('feeding');$('dock').hidden=false;$('feed').hidden=true;render();measure()}
 function fitFeed(){const t=feedPlan({...ui,q:RULES.feedMax}).total;ui.q=clamp(floor(t+.2),1,max(1,min(RULES.feedMax,s.stock[ui.food])))}
 function buildFeed(){
   $('feed').innerHTML=`<div class="top"><h2>投喂</h2><small>大粒适合 15 cm 以上的鱼</small><button class="x" aria-label="收起">${ICON.close}</button></div>
@@ -367,17 +367,19 @@ function renderFeed(){
   $('fHungry').textContent=s.fish.length?`全池吃得下约 ${one(p.total)} 份`:'池里还没有鱼'
   $('fSay').className=p.hurt||p.left>=1?'red':'green'
   $('fSay').textContent=p.hurt?`喂完水会太浑，每尾鱼掉 ${p.hurt} 点健康`:p.total<.3?'鱼还饱着，撒下去几乎都会剩':p.left>=1?'吃不完的会沉底，把水弄浑':p.left?'只剩一点点，影响不大':'能吃干净，每尾大约长 '+(p.grow.reduce((a,b)=>a+b,0)/max(1,s.fish.length)).toFixed(1)+' cm'
-  const go=$('fGo');go.className='cta'+(s.fish.length&&s.stock[ui.food]&&(p.hurt||p.left>=1)?' warn':'')
+  const go=$('fGo');go.disabled=!!ui.eating;if(ui.eating){go.className='cta';go.textContent='鱼正在抢食…';return}
+  go.className='cta'+(s.fish.length&&s.stock[ui.food]&&(p.hurt||p.left>=1)?' warn':'')
   go.textContent=!s.fish.length?'去小铺买鱼':!s.stock[ui.food]?'去小铺买饲料':p.hurt||p.left>=1?'剩饵也撒下':'撒下饲料'
 }
 function doFeed(spot){
+  if(ui.eating)return
   if(!s.fish.length||s.stock[ui.food]<1)return renderFeed()
   spot??=ui.spot&&ui.spot.y>view.top&&ui.spot.y<view.bottom?ui.spot:{x:W/2,y:(view.top+view.bottom)/2}
   const alive=s.fish.slice(),o={food:ui.food,big:ui.big,q:ui.q},p=applyFeed(o)
   poses=poses.filter((_,i)=>s.fish.includes(alive[i]))
   scatter(spot,p,o);sfx.feed();save();render()
   toast(p.died?`水太浑，${p.died} 尾鱼没撑住`:p.hurt?'水太浑，鱼不舒服，请换水':p.left>=1?`剩了 ${p.left.toFixed(1)} 份残饵，水变浑了`:'吃得干干净净')
-  if(feedPlan(ui).total<1)setTimeout(closeFeed,250);else{fitFeed();renderFeed()} // 吃饱就收起，看鱼抢食
+  if(feedPlan(ui).total<1){ui.eating=setTimeout(()=>{ui.eating=0;closeFeed()},4000);renderFeed()}else{fitFeed();renderFeed()} // 都喂饱了：看它们抢完食再收起
   emit('fed')
 }
 function changeWater(){
@@ -448,7 +450,7 @@ function sellFish({fish,total}){
 const LESSON=[
   {el:()=>$('kFeed'),say:'锦鲤饿了，先点「喂食」。',until:'feed-open'},
   {el:()=>$('fGo'),also:()=>document.querySelector('.guess'),say:'撒之前先看这里：会吃掉多少、剩多少。残饵是 0 就放心撒。',until:'fed',before:()=>{openFeed();fitFeed();renderFeed()}},
-  {el:()=>$('kWater'),say:'喂过的水会慢慢变浑。点「换水」，池子就清了。',until:'watered',before:closeFeed,wait:2600},
+  {el:()=>$('kWater'),say:'喂过的水会慢慢变浑。点「换水」，池子就清了。',until:'watered',before:closeFeed,wait:4100},
   {el:()=>$('kSell'),say:'养到 100 克就能卖。点「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1200},
   {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。点价钱能看明细，想留着养就点「学会了」。',until:'open-confirm',last:true}
 ]
