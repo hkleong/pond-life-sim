@@ -1,0 +1,15 @@
+{
+  "name": "摸鱼塘",
+  "short_name": "摸鱼塘",
+  "description": "偷闲养鱼：安静养鱼的小游戏，只用虚拟币。",
+  "lang": "zh-CN",
+  "start_url": "../../",
+  "scope": "../../",
+  "display": "browser",
+  "background_color": "#0a2f33",
+  "theme_color": "#0a2f33",
+  "icons": [
+    { "src": "koi3-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "koi3-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
