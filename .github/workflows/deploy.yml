@@ -1,0 +1,47 @@
+# 把 main 发布到 https://chillkoi.web.app（Firebase Hosting）和存档规则（Firestore rules）。
+# 推到 main 会自动跑，也可以在 Actions 里手动跑；拉取请求不会跑。
+name: Deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+  workflow_dispatch:
+concurrency: { group: deploy, cancel-in-progress: false }
+permissions:
+  contents: read
+  id-token: write
+env:
+  PROJECT: chillkoi
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'hkleong/pond-life-sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Files for the site
+        run: |
+          mkdir site
+          cp -r index.html cloud.js assets site/
+          du -sh site
+      # 登录 Google Cloud 只在这一步：用 GitHub 的临时身份，仓库里没有密钥
+      - name: Google Cloud sign-in
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: ${{ env.PROJECT }}
+          workload_identity_provider: projects/524799604421/locations/global/workloadIdentityPools/github/providers/pond-life-sim
+          service_account: github-deploy@chillkoi.iam.gserviceaccount.com
+      - name: Deploy
+        run: npx --yes firebase-tools@16.0.1 deploy --only hosting,firestore:rules --project "$PROJECT" --non-interactive
+      - name: Look at the live site
+        run: |
+          want=$(sha256sum < index.html)
+          for i in 1 2 3 4 5; do
+            got=$(curl -fsS "https://$PROJECT.web.app/?check=$GITHUB_RUN_ID-$i" | sha256sum)
+            [ "$got" = "$want" ] && echo "live page matches this commit" && exit 0
+            sleep 6
+          done
+          echo "::error::The live page does not match this commit"; exit 1

@@ -1,0 +1,29 @@
+rules_version = '2';
+// 每个人只有一份云存档：saves/{自己的 uid}，只有本人登录 Google 后能读写。
+// rev 每次只能加 1，gen 建好后不能改：两台设备同时改时，后写的会被拒绝，不会悄悄盖掉。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /saves/{uid} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      function fits(d) {
+        return d.keys().hasOnly(['data', 'gen', 'rev', 'coins', 'fish', 'played', 'at'])
+          && d.keys().hasAll(['data', 'gen', 'rev', 'coins', 'fish', 'played', 'at'])
+          && d.data is string && d.data.size() > 1 && d.data.size() <= 60000
+          && d.gen is string && d.gen.size() >= 8 && d.gen.size() <= 40
+          && d.rev is int
+          && d.coins is int && d.coins >= 0 && d.coins <= 1000000000000
+          && d.fish is int && d.fish >= 0 && d.fish <= 200
+          && d.played is int && d.played >= 0
+          && d.at == request.time;
+      }
+      allow get, delete: if mine();
+      allow create: if mine() && fits(request.resource.data) && request.resource.data.rev == 1;
+      allow update: if mine() && fits(request.resource.data)
+        && request.resource.data.gen == resource.data.gen
+        && request.resource.data.rev == resource.data.rev + 1;
+    }
+  }
+}
