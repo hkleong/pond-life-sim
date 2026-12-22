@@ -252,6 +252,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #meal{order:1;font-size:12px;line-height:1.1;font-weight:700}:root:not([data-look=c]) #meal{display:none}
 .set .soft{min-height:44px;padding:0 14px}
 .team .tag{margin:3px 0 1px}.team small{display:block}.note.plus{margin:10px 0 2px}.note.plus .tag{margin:0 7px 0 0}.note.plus b{color:var(--jade-2)}
+.quotes em{display:block;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.25;color:#ffd58a;margin-top:2px}.tag.full{background:#c47a12}.note.many{margin:10px 0 0;color:#7a4a08}
 
 /* 两个方向共用：面板里的列表、卡片、按钮、分页同一套 */
 #panel h2{font-size:22px}#panel .x{width:44px;height:44px;margin:-6px -6px -6px 6px}
@@ -350,27 +351,27 @@ const RULES={
   // price 买价；per 每克基础卖价；max 最长 cm；k 体重系数；min 起收克数；from 幼鱼 cm；room 占几位；fast 长得多快
   // chase 追咬：fins 追长鳍和同类，others 追比自己小的，small 只追很小的；fins 长鳍；warm 热带鱼；frail 娇气；clean 帮忙吃残饵
   kinds:[
-    {id:'kohaku',name:'红白',full:'红白锦鲤',price:80,per:.90,max:40,k:.015,min:100,from:10,room:2,say:'好养，新手首选'},
-    {id:'ogon',name:'黄金',full:'黄金锦鲤',price:120,per:1.30,max:40,k:.015,min:100,from:10,room:2,say:'一身金鳞，价钱稳'},
-    {id:'showa',name:'昭和',full:'昭和锦鲤',price:160,per:1.75,max:40,k:.015,min:100,from:10,room:2,say:'三色分明，养大值钱'},
-    {id:'tancho',name:'丹顶',full:'丹顶锦鲤',price:180,per:1.95,max:40,k:.015,min:100,from:10,room:2,say:'头顶一点红，锦鲤里最贵'},
-    {id:'guppy',name:'孔雀鱼',full:'孔雀鱼',price:30,per:3.6,max:12,k:.02,min:12,from:5,room:1,fast:2,fins:1,warm:1,say:'小巧便宜，长得快一倍'},
-    {id:'angelfish',name:'神仙鱼',full:'神仙鱼',price:90,per:2.6,max:18,k:.022,min:40,from:6,room:2,fast:1.3,fins:1,warm:1,say:'长鳍飘逸，怕被追咬'},
-    {id:'discus',name:'七彩神仙',full:'七彩神仙鱼',price:220,per:4.6,max:20,k:.026,min:60,from:7,room:2,warm:1,frail:2,say:'价钱高，水差时更容易病'},
-    {id:'arowana',name:'银龙鱼',full:'银龙鱼',price:320,per:1.75,max:60,k:.006,min:250,from:15,room:5,warm:1,chase:'small',say:'个头最大，会追很小的鱼'},
-    {id:'tiger',name:'泰国虎鱼',full:'泰国虎鱼',price:200,per:1.85,max:36,k:.016,min:120,from:9,room:3,warm:1,chase:'others',say:'能上斗鱼场，会追比它小的鱼'},
-    {id:'catfish',name:'鲶鱼',full:'鲶鱼',price:100,per:1.05,max:45,k:.011,min:150,from:10,room:3,clean:.15,chase:'small',say:'会吃残饵，水更干净'},
-    {id:'ranchu',name:'兰寿',full:'兰寿金鱼',price:110,per:2.7,max:22,k:.03,min:60,from:6,room:2,say:'性子慢，和气不惹事'},
-    {id:'betta',name:'斗鱼',full:'泰国斗鱼',price:60,per:9,max:10,k:.022,min:10,from:5,room:1,fast:1.5,fins:1,warm:1,chase:'fins',say:'能上斗鱼场，会追同类和长鳍的鱼'}],
-  grades:[ // odds 出现机会；mul 卖价倍数；fight 斗鱼时出招力道和体力加多少
-    {name:'良品',odds:.60,mul:1,fight:0},{name:'优品',odds:.27,mul:1.3,fight:.08},{name:'精品',odds:.10,mul:1.8,fight:.16},{name:'极品',odds:.03,mul:2.8,fight:.30}],
-  // grow 每份长多少；ate/left 吃掉和剩下时弄脏水的倍数；quick 消化快几倍；soft 病鱼也肯吃
+    {id:'kohaku',name:'红白',full:'红白锦鲤',price:80,per:0.266,max:40,k:.015,min:100,from:10,room:2,say:'好养，新手首选'},
+    {id:'ogon',name:'黄金',full:'黄金锦鲤',price:120,per:0.341,max:40,k:.015,min:100,from:10,room:2,say:'一身金鳞，价钱稳'},
+    {id:'showa',name:'昭和',full:'昭和锦鲤',price:160,per:0.412,max:40,k:.015,min:100,from:10,room:2,say:'三色分明，养大值钱'},
+    {id:'tancho',name:'丹顶',full:'丹顶锦鲤',price:180,per:0.439,max:40,k:.015,min:100,from:10,room:2,say:'头顶一点红，锦鲤里最贵'},
+    {id:'guppy',name:'孔雀鱼',full:'孔雀鱼',price:30,per:2.54,max:12,k:.02,min:12,from:5,room:1,fast:2,fins:1,warm:1,say:'小巧便宜，长得快一倍'},
+    {id:'angelfish',name:'神仙鱼',full:'神仙鱼',price:90,per:2.07,max:18,k:.022,min:40,from:6,room:2,fast:1.3,fins:1,warm:1,say:'长鳍飘逸，怕被追咬'},
+    {id:'discus',name:'七彩神仙',full:'七彩神仙鱼',price:220,per:2.34,max:20,k:.026,min:60,from:7,room:2,warm:1,frail:2,say:'价钱高，水差时更容易病'},
+    {id:'arowana',name:'银龙鱼',full:'银龙鱼',price:320,per:0.666,max:60,k:.006,min:250,from:15,room:5,warm:1,chase:'small',say:'个头最大，会追很小的鱼'},
+    {id:'tiger',name:'泰国虎鱼',full:'泰国虎鱼',price:200,per:0.723,max:36,k:.016,min:120,from:9,room:3,warm:1,chase:'others',say:'能上斗鱼场，会追比它小的鱼'},
+    {id:'catfish',name:'鲶鱼',full:'鲶鱼',price:100,per:0.344,max:45,k:.011,min:150,from:10,room:3,clean:.15,chase:'small',say:'会吃残饵，水更干净'},
+    {id:'ranchu',name:'兰寿',full:'兰寿金鱼',price:110,per:0.991,max:22,k:.03,min:60,from:6,room:2,say:'性子慢，和气不惹事'},
+    {id:'betta',name:'斗鱼',full:'泰国斗鱼',price:60,per:6.79,max:10,k:.022,min:10,from:5,room:1,fast:1.5,fins:1,warm:1,chase:'fins',say:'能上斗鱼场，会追同类和长鳍的鱼'}],
+  grades:[ // odds 出现机会；mul 卖价倍数，良品大约刚好回本；fight 斗鱼时出招力道和体力加多少
+    {name:'良品',odds:.60,mul:1,fight:0},{name:'优品',odds:.27,mul:1.5,fight:.08},{name:'精品',odds:.10,mul:2.2,fight:.16},{name:'极品',odds:.03,mul:4,fight:.30}],
+  // price 一包的价钱；grow 每份长多少（日常是 1）；ate/left 吃掉和剩下时弄脏水的倍数；quick 消化快几倍；soft 病鱼也肯吃
   foods:[
-    {id:'daily',name:'日常饲料',short:'日常',price:20,pack:20,grow:.9,ate:1,left:1,color:'#c98a45',say:'便宜，长得稳'},
-    {id:'growth',name:'成长饲料',short:'成长',price:50,pack:20,grow:1.6,ate:1,left:1,color:'#5f9c43',say:'长得快，价钱也高'},
-    {id:'clear',name:'清水饲料',short:'清水',price:40,pack:20,grow:.9,ate:.5,left:.35,color:'#4f9fc0',say:'剩了也不太脏水'},
-    {id:'gentle',name:'易消化饲料',short:'易消化',price:45,pack:20,grow:1.1,ate:1,left:.9,quick:2,soft:1,color:'#dcb04a',say:'饿得快一倍，病鱼也肯吃'},
-    {id:'protein',name:'高蛋白饲料',short:'高蛋白',price:75,pack:20,grow:2.4,ate:1.6,left:1.5,color:'#c4502f',say:'长得最快，也最脏水'}],
+    {id:'daily',name:'日常饲料',short:'日常',price:40,pack:20,grow:1,ate:1,left:1,color:'#c98a45',say:'便宜，长得稳'},
+    {id:'growth',name:'成长饲料',short:'成长',price:80,pack:20,grow:1.75,ate:1,left:1,color:'#5f9c43',say:'长得快，每克多花一成多'},
+    {id:'clear',name:'清水饲料',short:'清水',price:50,pack:20,grow:1,ate:.5,left:.35,color:'#4f9fc0',say:'剩了也不太脏水'},
+    {id:'gentle',name:'易消化饲料',short:'易消化',price:58,pack:20,grow:1.2,ate:1,left:.9,quick:2,soft:1,color:'#dcb04a',say:'饿得快一倍，病鱼也肯吃'},
+    {id:'protein',name:'高蛋白饲料',short:'高蛋白',price:130,pack:20,grow:2.6,ate:1.6,left:1.5,color:'#c4502f',say:'长得最快，也最脏水'}],
   // room 容量；fee 换水价；dirt 弄脏水的倍数；left 残饵的影响；chase 追咬伤害；sick 生病机会；warm/cold 热带鱼和冷水鱼的长速
   ponds:[
     {id:'courtyard',name:'庭院池',price:0,room:32,fee:10,say:'最好打理，养什么都行'},
@@ -387,7 +388,15 @@ const RULES={
     {id:'filter',name:'过滤器',price:180,days:3,say:'水脏得慢四成'},
     {id:'house',name:'躲避屋',price:120,days:3,say:'追咬受伤减半，胆小的鱼照常吃'},
     {id:'stable',name:'水质稳定剂',price:60,days:1,say:'水质最低守在 60%'}],
-  minSaleHealth:60, bigPellet:15,        // 健康不到 60 算病；体长满 15 cm 适合大粒
+  minSaleHealth:60, bigPellet:15, bigGain:1.2, // 健康不到 60 算病；体长满 15 cm 适合大粒，多长两成
+  // 长肉：gain 每份长最大体重的几成；越大越慢，slow 越大慢得越厉害，floor 是最慢时剩几成。所以每尾鱼都有一个再养就不划算的时候
+  grow:{gain:.05,slow:2.6,floor:.02}, appetite:[.4,1], // 胃口：小鱼一次吃几份，长到最大再多吃几份
+  // 卖价的折扣：health 健康 0 时只剩几成；sick 病鱼再打几折；water 水质低于多少时打几折
+  worth:{health:.2,sick:.5,water:[[50,.7],[60,.85]]},
+  // 自己连着卖同一种会压低那一种的价钱：每尾 step，最多跌到 low；每 back 毫秒回升一尾
+  glut:{step:.07,low:.5,back:300000},
+  // 病太久会死：只算游戏开着、在眼前的时间；warn 剩多久开始提醒；新手（玩不到 calm 毫秒、也没卖满 sold 尾）不会死
+  illness:{dies:1500000,warn:[900000,300000],calm:3600000,sold:10},
   // 斗鱼场：只和电脑比，不下注；输了只是休息
   arena:{
     types:[11,8], pose:{11:'betta',8:'datnoid'}, skill:['力量','速度','耐力'], top:10,
@@ -396,10 +405,10 @@ const RULES={
     prize:r=>20+9*r, tier:[{name:'轻松',mul:.7,star:1,lv:-1.2},{name:'相当',mul:1,star:1,lv:.4,up:.05},{name:'厉害',mul:1.4,star:2,lv:2.2,up:.1}], // up：第三个段位起，每多一颗星再强多少
     paidWins:8                                                  // 每天前几场胜利有奖金，之后只加星
   },
-  heavy:[[.9375,.30],[.625,.20],[.3125,.10]], // 达到该鱼种最大体重的几成，加价多少
-  market:{ms:180000,low:.75,high:1.30},  // 行情每 3 分钟变一次
+  heavy:[[.7,.15],[.5,.10],[.3,.05]], // 达到该鱼种最大体重的几成，加价多少
+  market:{ms:180000,low:.5,high:1.6,waves:[[6,.55],[17,.41]]},  // 行情每 3 分钟变一次，只由时间算出来，人人一样；waves 是几次变价走完一波、占多重，剩下的是小波动
   weather:{ms:120000,rain:.35,appetite:.85},
-  feedMax:30, hungryAgain:120000,        // 吃饱后 2 分钟再饿
+  feedMax:40, hungryAgain:120000,        // 吃饱后 2 分钟再饿
   dirt:{eaten:.8,left:5,bigLeft:6}, dirty:50, murky:60, // 每份让水质下降多少；低于 50 会伤鱼，低于 60 容易病
   waterHeal:25,
   // 时间流逝：每 10 分钟算一次，离开再久也只算 6 小时；时间不会让鱼死掉
@@ -417,7 +426,7 @@ const rollGrade=()=>{let r=random(),i=0;for(const g of RULES.grades){if((r-=g.od
 const makeFish=(type,length,h=100,cost=0)=>({type,h,length,grade:rollGrade(),full:0,at:0,quick:1,sick:0,cost,...(RULES.arena.types.includes(type)?{tr:[0,0,0],rest:0,won:0}:{})})
 const newBook=()=>({since:now(),spend:{fry:0,food:0,water:0,care:0,pond:0,arena:0},sale:0,prize:0,gift:0,by:{}})
 const newDaily=(day=0)=>({day,on:0,n:{water:0,feed:0,buy:0,sell:0,win:0},got:[],ad:0})
-const fresh=()=>({v:2,pond:0,own:[0],grown:PONDS.map(()=>0),gear:{},tick:now(),book:newBook(),diary:[],arena:{star:0,win:0,lose:0,day:0,paid:0,seen:0,no:0},daily:newDaily()})
+const fresh=()=>({v:2,pond:0,own:[0],grown:PONDS.map(()=>0),gear:{},tick:now(),book:newBook(),diary:[],arena:{star:0,win:0,lose:0,day:0,paid:0,seen:0,no:0},daily:newDaily(),glut:{},age:0})
 function load(){
   let raw=null,old=null
   try{raw=localStorage.getItem(KEY);old=JSON.parse(raw)}catch{}
@@ -436,12 +445,12 @@ function load(){
     book:{since:num(b.since,f.book.since,0,now()),spend:Object.fromEntries(Object.keys(f.book.spend).map(k=>[k,num(b.spend?.[k],0,0,big)])),sale:num(b.sale,0,0,big),prize:num(b.prize,0,0,big),gift:num(b.gift,0,0,big),
       by:Object.fromEntries(KINDS.map((_,i)=>[i,b.by?.[i]]).filter(([,v])=>v&&typeof v=='object').map(([i,v])=>[i,{n:num(v.n,0,0,big),coins:num(v.coins,0,0,big),cost:num(v.cost,0,0,big)}]))},
     arena:Object.fromEntries(Object.keys(f.arena).map(k=>[k,num(old.arena?.[k],0,0,k=='star'?RULES.arena.ranks.length*RULES.arena.stars-1:big)|0])),
-    daily:readDaily(old.daily),
+    daily:readDaily(old.daily),age:num(old.age,0,0,1e12),glut:Object.fromEntries(KINDS.map((_,i)=>[i,old.glut?.[i]]).filter(([,g])=>Array.isArray(g)&&num(g[0],0,0,200)>=1).map(([i,g])=>[i,[num(g[0],0,0,200)|0,num(g[1],now(),0,now())]])),
     diary:Array.isArray(old.diary)?old.diary.filter(d=>d&&typeof d.x=='string').map(d=>({t:num(d.t,0,0,1e15),k:String(d.k||''),x:d.x.slice(0,120)})).slice(-60):[],
     money:num(old.money,200,0,big),water:num(old.water,96,0,100),dead:num(old.dead,0,0,1e9),sold:num(old.sold,0,0,1e9),earned:num(old.earned,0,0,big),
     stock:RULES.foods.map((_,i)=>num(old.stock?.[i],0,0,1e9)),log:Array.isArray(old.log)?old.log.filter(l=>l&&typeof l.fish=='string').map(l=>({t:num(l.t,0,0,1e15),fish:l.fish.slice(0,20),g:num(l.g,0,0,1e6),coins:num(l.coins,0,0,1e9)})).slice(-5):[],
     fish:old.fish.filter(f=>f&&typeof f=='object').slice(0,200).map(f=>{const type=num(f.type|0,0,0,KINDS.length-1);return{...f,type,h:num(f.h,98,1,100),length:num(f.length,10,1,KINDS[type].max),
-      grade:Number.isInteger(f.grade)?clamp(f.grade,0,RULES.grades.length-1):rollGrade(),full:num(f.full,0,0,1),at:num(f.at,0,0,1e15),quick:num(f.quick,1,1,9),sick:f.sick?1:0,cost:num(f.cost,null,0,big),
+      grade:Number.isInteger(f.grade)?clamp(f.grade,0,RULES.grades.length-1):rollGrade(),full:num(f.full,0,0,1),at:num(f.at,0,0,1e15),quick:num(f.quick,1,1,9),sick:f.sick?1:0,ill:num(f.ill,0,0,RULES.illness.dies-RULES.illness.warn[1]),cost:num(f.cost,null,0,big),
         ...(RULES.arena.types.includes(type)?{tr:[0,1,2].map(i=>num(f.tr?.[i],0,0,RULES.arena.top)|0),rest:num(f.rest,0,0,now()+36e5),won:num(f.won,0,0,1e9)|0}:{}),name:typeof f.name=='string'&&f.name.trim()?[...f.name.trim()].slice(0,8).join(''):undefined}})}
   d.dex=readDex(d,old.dex);return d
 }
@@ -470,7 +479,14 @@ const spend=(k,n)=>{s.money-=n;s.book.spend[k]+=n}
 /* ───────── 规则计算（不碰画面） ───────── */
 const hash=(a,b)=>{let x=sin(a*127.1+b*311.7+7.3)*43758.5453;return x-floor(x)}
 const slot=()=>floor(now()/RULES.market.ms)
-const quote=(type,t=slot())=>{const v=.5*hash(type,t)+.3*hash(type,t-1)+.2*hash(type,t-2),{low,high}=RULES.market;return round((low+(high-low)*clamp((v-.15)/.7,0,1))*100)/100}
+// 一波一波地涨跌：在两个随机的高低点之间平滑走过去，看得出是在涨还是在跌
+const wave=(type,t,len)=>{const x=t/len+type*.37,i=floor(x),u=x-i,k=u*u*(3-2*u);return hash(type*7+len,i)*(1-k)+hash(type*7+len,i+1)*k}
+const quote=(type,t=slot())=>{const{low,high,waves:w}=RULES.market,v=sum(w,([n,k])=>k*wave(type,t,n))+(1-sum(w,([,k])=>k))*hash(type,t);return round((low+(high-low)*clamp((v-.17)/.66,0,1))*100)/100}
+// 自己卖多了：[尾数, 从什么时候开始回升]，存在存档里
+const glut=(i,t=now())=>{const g=s.glut[i];return g?max(0,g[0]-floor(max(0,t-g[1])/RULES.glut.back)):0}
+const crowd=i=>round(max(RULES.glut.low,(1-RULES.glut.step)**glut(i))*100)/100
+const recover=i=>s.glut[i][1]+(floor(max(0,now()-s.glut[i][1])/RULES.glut.back)+1)*RULES.glut.back // 下一次回升的时刻
+function flood(i){const n=glut(i),g=s.glut[i],B=RULES.glut.back,t=now();s.glut[i]=[n+1,n&&g[1]<=t?g[1]+floor((t-g[1])/B)*B:t]}
 const raining=()=>hash(99,floor(now()/RULES.weather.ms))<RULES.weather.rain
 const kind=f=>KINDS[f.type], pondNow=()=>PONDS[s.pond], trait=(k,p=pondNow())=>p[k]??1
 const capacity=(i=s.pond)=>PONDS[i].room+s.grown[i]*RULES.expand.room, used=()=>sum(s.fish,f=>kind(f).room)
@@ -481,10 +497,10 @@ const grams=g=>g>=1000?(g/1000).toFixed(2)+' 千克':(g<20?+g.toFixed(1):round(g
 const hunger=f=>clamp(1-f.full+max(0,now()-f.at)/RULES.hungryAgain*(f.quick||1),0,1)
 const heavyBonus=f=>{const w=weigh(f)/fullWeight(kind(f))+1e-9;return(RULES.heavy.find(([k])=>w>=k)||[0,0])[1]}
 function appraise(f){
-  const g=weigh(f),b=kind(f),q=quote(f.type),grade=RULES.grades[f.grade],heavy=heavyBonus(f),health=.6+.4*f.h/100
-  return{g,per:b.per,q,grade,heavy,health,total:max(1,round(g*b.per*q*grade.mul*(1+heavy)*health))}
+  const g=weigh(f),b=kind(f),q=quote(f.type),grade=RULES.grades[f.grade],heavy=heavyBonus(f),many=crowd(f.type),W=RULES.worth,health=(W.health+(1-W.health)*f.h/100)*(f.sick?W.sick:1),murky=(W.water.find(([k])=>s.water<k)||[0,1])[1]
+  return{g,per:b.per,q,many,grade,heavy,health,murky,total:max(1,round(g*b.per*q*many*grade.mul*(1+heavy)*health*murky))}
 }
-const cannotSell=f=>{const g=weigh(f),m=kind(f).min;return g<m?'还差 '+(m-g<1?1:round(m-g))+' 克':ill(f)?'先治好病':''}
+const cannotSell=f=>{const g=weigh(f),m=kind(f).min;return g<m?'还差 '+(m-g<1?1:round(m-g))+' 克':''}
 // 混养：a 会不会追 b
 function chases(a,b){
   if(a==b)return false
@@ -500,11 +516,19 @@ function clash(i){
 }
 function appetite(f,big,food,scared){
   const F=RULES.foods[food],K=kind(f)
-  return hunger(f)*(.4+.8*f.length/K.max)*K.room/2*(s.water<RULES.dirty?.5:1)*(ill(f)&&!F.soft?.5:1)*(raining()&&!working('air')?RULES.weather.appetite:1)*(big&&f.length<RULES.bigPellet?.5:1)*(scared&&!working('house')?.7:1)
+  return hunger(f)*(RULES.appetite[0]+RULES.appetite[1]*f.length/K.max)*K.room/2*(s.water<RULES.dirty?.5:1)*(ill(f)&&!F.soft?.5:1)*(raining()&&!working('air')?RULES.weather.appetite:1)*(big&&f.length<RULES.bigPellet?.5:1)*(scared&&!working('house')?.7:1)
 }
 const dirtRate=(t=now())=>trait('dirt')*(working('filter',t)?.6:1)
-function growth(f,F,big){
-  const K=kind(f);return F.grow*(K.max/40)*(2/K.room)*(K.fast||1)*(big&&f.length>=RULES.bigPellet?1.5:1)*trait(K.warm?'warm':'cold')
+// 吃 n 份能长多少公分：按体重长，越接近最大体重越慢
+function growth(f,F,big,n){
+  const K=kind(f),G=RULES.grow,full=fullWeight(K),w=weigh(f),ease=max(G.floor,(1-w/full)**G.slow)
+  const add=n*F.grow*G.gain*full*(2/K.room)*(K.fast||1)*ease*(big&&f.length>=RULES.bigPellet?RULES.bigGain:1)*trait(K.warm?'warm':'cold')
+  return min(K.max,Math.cbrt((w+add)/K.k))-f.length
+}
+// 再喂一份日常饲料，行情平平时大约多卖几币、要花几币：花得比赚得多，就是养够了
+function nextBite(f){
+  const F=RULES.foods[0],a=appraise(f),n=.2,L=f.length+max(0,growth(f,F,f.length>=RULES.bigPellet,n)),more=(kind(f).k*L**3-a.g)/a.g*a.total/a.q/a.many/n
+  return{more,cost:F.price/F.pack,enough:more<F.price/F.pack}
 }
 function feedPlan({food,big,q}){
   const F=RULES.foods[food],scared=bullied(),want=s.fish.map((f,i)=>appetite(f,big,food,scared[i])),total=sum(want,x=>x),eaten=min(q,total),left=q-eaten<.05?0:q-eaten
@@ -512,7 +536,7 @@ function feedPlan({food,big,q}){
   let water=s.water-dirtRate()*(eaten*D.eaten*F.ate+left*(big?D.bigLeft:D.left)*F.left*trait('left')*clean)
   if(working('stable'))water=max(water,min(s.water,RULES.murky))
   water=round(max(0,water))
-  const each=want.map(w=>total?w/total*eaten:0),grow=s.fish.map((f,i)=>each[i]*growth(f,F,big))
+  const each=want.map(w=>total?w/total*eaten:0),grow=s.fish.map((f,i)=>growth(f,F,big,each[i]))
   return{total,eaten,left,water,each,grow,scared:scared.filter(x=>x).length,hurt:water<RULES.dirty?min(q,5)*4:0}
 }
 function applyFeed(o){
@@ -521,7 +545,7 @@ function applyFeed(o){
   s.fish.forEach((f,i)=>{
     const K=kind(f);f.full=1-hunger(f)*still;f.at=t;f.quick=F.quick||1
     if(f.cost!=null)f.cost+=p.each[i]*F.price/F.pack
-    f.length=min(K.max,f.length+p.grow[i]);f.h=min(100,f.h+(p.hurt?-p.hurt:f.sick?0:2))
+    f.length=min(K.max,f.length+p.grow[i]);f.h=min(100,max(tender()?min(f.h,10):0,f.h+(p.hurt?-p.hurt:f.sick?0:2)))
     if(!f.sick&&p.water<RULES.murky&&random()<RULES.time.feedSick*(K.frail||1)*trait('sick')){f.sick=1;f.h=min(f.h,58);p.sick++}
   })
   const n=s.fish.length;s.fish=s.fish.filter(f=>f.h>0);p.died=n-s.fish.length;s.dead+=p.died
@@ -548,10 +572,26 @@ function pass(){if(!live)return null;
   if(sick)note('sick',`${sick} 尾鱼病了`);if(cured)note('care',`${cured} 尾病鱼自己好了`)
   return{sick,cured,hurt}
 }
+// 新手期：不会因为还没学会照顾就死鱼
+const tender=()=>s.age<RULES.illness.calm&&s.sold<RULES.illness.sold
+const timeLeft=f=>f.sick&&!tender()?max(0,RULES.illness.dies-(f.ill||0)):Infinity
+// 病了多久：只由「在眼前玩」的时间往上加，离线和切到后台都不算。返回撑不住的鱼和要提醒的鱼
+const minutesLeft=f=>Math.ceil(timeLeft(f)/6e4)
+function suffer(ms){
+  const R=RULES.illness,out={gone:[],warn:null};s.age=min(1e12,(s.age||0)+ms)
+  for(const f of s.fish){
+    if(!f.sick){if(f.ill)f.ill=0;continue}
+    if(tender())continue
+    const a=timeLeft(f);f.ill=(f.ill||0)+ms;const b=timeLeft(f)
+    if(b<=0)out.gone.push(f);else if(R.warn.some(w=>a>w&&b<=w)&&!(out.warn&&timeLeft(out.warn)<b))out.warn=f
+  }
+  for(const f of out.gone){s.fish.splice(s.fish.indexOf(f),1);s.dead++;note('dead',`${f.name||kind(f).name}病太久没治，没撑住`)}
+  return out
+}
 function dose(c){let ok=0,all=0;for(const f of s.fish)if(ill(f)){all++;if(random()<c.cure){f.sick=0;f.h=max(f.h,c.to);ok++}}return{ok,all}}
 function sell(f){ // 从池里拿走并记账，返回成交
   const a=appraise(f),b=s.book,k=b.by[f.type]??={n:0,coins:0,cost:0}
-  s.fish.splice(s.fish.indexOf(f),1);count('sell');s.money+=a.total;s.sold++;s.earned+=a.total;b.sale+=a.total;k.n++;k.coins+=a.total;k.cost+=round(f.cost||0)
+  s.fish.splice(s.fish.indexOf(f),1);count('sell');s.money+=a.total;s.sold++;s.earned+=a.total;b.sale+=a.total;k.n++;k.coins+=a.total;k.cost+=round(f.cost||0);flood(f.type)
   s.log=[...s.log,{t:now(),fish:kind(f).name+a.grade.name,g:round(a.g),coins:a.total}].slice(-5);note('sale',`卖出${kind(f).name}${a.grade.name}，得 ${a.total} 币`)
   return a
 }
@@ -682,7 +722,7 @@ function render(){
   else if(!n)act='shop',say='池子空着，去小铺带几尾鱼回家'
   else if(ui.feedOpen)[say,bad]=renderFeed()
   else if(bad)act='care',say='水太浑了，点这里换水'
-  else if(sick)act='care',bad=true,say=sick+' 尾鱼病了，点这里用药'
+  else if(sick){act='care';bad=true;const w=s.fish.filter(f=>f.sick).sort((a,b)=>timeLeft(a)-timeLeft(b))[0];say=w&&timeLeft(w)<=RULES.illness.warn[0]?`${callIt(w)}病重，约 ${minutesLeft(w)} 分钟内要用药`:sick+' 尾鱼病了，点这里用药'}
   else say=hungry?hungry+' 尾饿了，点水面喂食':`都吃饱了，${until(nextMeal())} 后再喂`
   if(LOOK=='b'&&!act&&!ui.feedOpen&&!bad)say=n&&hungry?hungry+' 尾饿了':`${until(nextMeal())} 后再喂`
   const calm=LOOK=='c'&&!act&&!ui.feedOpen&&!bad;h.hidden=calm;$('meal').innerHTML=!calm?'':hungry?hungry+' 尾饿了':until(nextMeal())+' 后再喂' // 平时写在喂食按钮上，有事才另外提示
@@ -774,15 +814,15 @@ const item=(id,name,say,extra,btn)=>`<div class="item">${itemPic(id)}<div class=
 function buyFish(i){
   const K=KINDS[i];if(used()+K.room>capacity())return toast('池子放不下了，可以扩建或换个池子');if(!pay(K.price,'fry'))return
   const f=makeFish(i,K.from,100,K.price),m=middle(),isLit=s.dex[i]>>f.grade&1;s.fish.push(f);count('buy');poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
-  save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${tag(f.grade)}${isLit?'':`<br><small>${s.dex[i]==15?K.name+'四种品相集齐了，你是'+K.name+'大师':'图鉴新点亮一格'}</small>`}`,isLit?2600:3200)
+  save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${s.money<RULES.foods[0].price&&sum(s.stock,x=>x)<8?'<small>饲料快没了，记得留点币买</small><br>':''}${tag(f.grade)}${isLit?'':`<br><small>${s.dex[i]==15?K.name+'四种品相集齐了，你是'+K.name+'大师':'图鉴新点亮一格'}</small>`}`,isLit?2600:3200)
 }
 const PAGE={
-  fish:()=>`<p class="note first">池里用了 ${used()} / ${capacity()} 位。品相入池时揭晓，越好卖价越高。</p><div class="cards">${KINDS.map((k,i)=>{const full=used()+k.room>capacity(),c=clash(i)
+  fish:()=>`<p class="note first">池里用了 ${used()} / ${capacity()} 位。品相入池时揭晓：良品多半刚好回本，优品以上才明显赚。</p><div class="cards">${KINDS.map((k,i)=>{const full=used()+k.room>capacity(),c=clash(i)
     return`<div class="card">${photo(i)}<div class="line"><strong>${k.name}</strong><small>占 ${k.room} 位</small></div><small class="say">${k.say}</small>${c?`<small class="clash">${c}</small>`:''}${full?'<button class="soft" data-go="pond">放不下，去扩建</button>':`<button class="buy" data-buy="${i}">${k.price} 币</button>`}</div>`}).join('')}</div>
 <p class="note">品相机会：${RULES.grades.map(g=>g.name+' '+round(g.odds*100)+'%').join('，')}。</p>`,
   food:()=>`<p class="note first">每包 20 份。</p><div class="list">${RULES.foods.map((f,i)=>item(f.id,f.name,f.say,`还有 ${s.stock[i]} 份`,`<button class="buy" data-food="${i}">${f.price} 币</button>`)).join('')}</div>`,
   care:()=>{const n=s.fish.filter(ill).length
-    return`<p class="note first">${n?`池里有 ${n} 尾病鱼。病鱼吃得少，治好才能卖。`:'现在没有病鱼。水质保持 60% 以上，鱼就少生病。'}</p><div class="list">${RULES.care.map(c=>item(c.id,c.name,c.say,c.days?(working(c.id)?`还剩 ${roughly(s.gear[c.id]-now())}，再买加 ${c.days} 天`:`管 ${c.days} 天，不会自动续`):c.id=='water'&&s.money<pondNow().fee?`平时 ${pondNow().fee} 币，不够就先收你有的`:'',c.id=='water'?`<button class="buy" data-water>${waterFee()} 币</button>`:`<button class="buy" data-care="${c.id}" ${c.cure&&!n?'disabled':''}>${c.cure&&!n?'用不上':c.price+' 币'}</button>`)).join('')}</div>`},
+    return`<p class="note first">${n?`池里有 ${n} 尾病鱼。${s.fish.some(f=>timeLeft(f)<Infinity)?'病鱼只能半价卖，玩的时候放着超过 25 分钟会死；你不在时不会。':'病鱼吃得少，只能半价卖。新手期不会死，早点学会用药。'}`:'现在没有病鱼。水质保持 60% 以上，鱼就少生病，卖价也好。'}</p><div class="list">${RULES.care.map(c=>item(c.id,c.name,c.say,c.days?(working(c.id)?`还剩 ${roughly(s.gear[c.id]-now())}，再买加 ${c.days} 天`:`管 ${c.days} 天，不会自动续`):c.id=='water'&&s.money<pondNow().fee?`平时 ${pondNow().fee} 币，不够就先收你有的`:'',c.id=='water'?`<button class="buy" data-water>${waterFee()} 币</button>`:`<button class="buy" data-care="${c.id}" ${c.cure&&!n?'disabled':''}>${c.cure&&!n?'用不上':c.price+' 币'}</button>`)).join('')}</div>`},
   pond:()=>PONDS.map((p,i)=>{const own=s.own.includes(i),here=s.pond==i,g=s.grown[i],cost=RULES.expand.price[g],fits=used()<=capacity(i)
     return`<div class="pond ${here?'here':''}"><img alt="" src="assets/ponds/${p.id}-small.webp"><div class="info"><b>${p.name}${here?'<span class="tag g1">正在用</span>':''}</b><br>${p.say}<br><i>容量 ${capacity(i)} 位 · 换水 ${p.fee} 币${own?` · 扩建 ${g}/${RULES.expand.price.length}`:''}</i>
 <div class="acts">${own?(here?'':`<button class="buy" data-move="${i}" ${fits?'':'disabled'}>${fits?'搬过去':'装不下现在的鱼'}</button>`)+(cost?`<button class="${here?'buy':'soft'}" data-grow="${i}">扩建 +${RULES.expand.room} 位 · ${cost} 币</button>`:'<small>已扩到最大</small>'):`<button class="buy" data-pond="${i}">${p.price} 币</button>`}</div></div></div>`}).join('')+'<p class="note">买过的池子一直是你的，可以随时免费搬来搬去，扩建也会留着。</p>'
@@ -812,11 +852,11 @@ function dexPage(){
 const callIt=f=>safe(f.name||kind(f).name)
 function fishPage({fish:f,edit}){
   if(!s.fish.includes(f))return'<div class="empty">这尾鱼已经不在池里了</div>'
-  const K=kind(f),a=appraise(f),no=cannotSell(f),g=weigh(f),b=bullied()[s.fish.indexOf(f)],row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`
+  const K=kind(f),a=appraise(f),no=cannotSell(f),g=weigh(f),bite=nextBite(f),b=bullied()[s.fish.indexOf(f)],row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`
   return`<div class="one">${pic(f.type)}${edit?`<form class="rename"><input maxlength="8" value="${safe(f.name||'')}" placeholder="最多 8 个字" aria-label="给它取个名字" autocomplete="off" enterkeyhint="done"><button class="buy">存好</button></form>`:`<div class="called"><h3>${callIt(f)}</h3><button class="soft" data-name>${f.name?'改名':'取名字'}</button></div>`}
 <p class="kindof">${f.name?K.full+' ':''}${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}</p>
 <span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span><div class="bill plainbill">
-${row('体重',grams(g))}${row('身长',f.length.toFixed(1)+' cm')}${row('健康',round(f.h)+'%')}${row('肚子',hunger(f)>.5?'饿了':'饱着')}${row('能不能卖',no||'可以卖了')}${row(no?'按现在的体重估价':'眼下估价',n0(a.total)+' 币')}${f.tr&&AR.types.includes(f.type)?row('力量、速度、耐力',f.tr.join('、'))+row('斗鱼时的品相加成',edge4(f)?`${RULES.grades[f.grade].name} · 力道和体力 ${edge4(f)}`:'良品没有加成'):''}</div>
+${row('体重',grams(g))}${row('身长',f.length.toFixed(1)+' cm')}${row('健康',round(f.h)+'%')}${row('肚子',hunger(f)>.5?'饿了':'饱着')}${f.sick?row('一直不用药',tender()?'新手期不会死':`约 ${minutesLeft(f)} 分钟后撑不住`):''}${row('能不能卖',no||(f.sick?'能卖，但只有半价':'可以卖了'))}${row(no?'按现在的体重估价':'眼下估价',n0(a.total)+' 币')}${row('再喂一份日常饲料',bite.more<.05?'不会再长了':`多卖约 ${bite.more.toFixed(1)} 币，花 ${bite.cost} 币`)}${row('现在划算吗',bite.enough?'养够了，等好行情就卖':'还越养越值')}${f.tr&&AR.types.includes(f.type)?row('力量、速度、耐力',f.tr.join('、'))+row('斗鱼时的品相加成',edge4(f)?`${RULES.grades[f.grade].name} · 力道和体力 ${edge4(f)}`:'良品没有加成'):''}</div>
 <div class="two"><button class="plain" data-feed>喂食</button><button class="cta" data-off ${no?'disabled':''}>${no?'还不能卖':'去卖这尾'}</button></div></div>`
 }
 // 会斗的鱼：品相给斗鱼的加成
@@ -847,18 +887,18 @@ const PANELS={
     bind(el,{type}){el.querySelector('.plain').onclick=goBack;el.querySelector('.cta').onclick=()=>buyFish(type)}},
   sell:{title:'卖鱼',html(){
     const bad=bullied(),list=s.fish.map((f,i)=>({f,i,a:appraise(f),no:cannotSell(f),b:bad[i]})).sort((a,b)=>!!a.no-!!b.no||b.a.total-a.a.total)
-    const show=ui.all||!mine().length?KINDS.map((_,i)=>i):mine()
+    const show=ui.all||!mine().length?KINDS.map((_,i)=>i):[...new Set([...mine(),...KINDS.map((_,i)=>i).filter(glut)])].sort((a,b)=>a-b),pressed=KINDS.map((_,i)=>i).filter(glut)
     return`<h3>眼下鱼价 <small>币/百克，${until(nextPrice())} 后变价</small></h3><div class="quotes">${show.map(i=>{
-      const k=KINDS[i],t=slot(),v=[...Array(9)].map((_,j)=>quote(i,t-8+j)),c=change(i)
-      return`<div>${k.name}<b>${round(k.per*v[8]*100)}</b><span class="${c.cls}">${c.text}</span><svg viewBox="0 0 64 20" preserveAspectRatio="none"><path d="M${v.map((q,j)=>j*7.6+1.5+' '+(18-(q-.75)/.55*16).toFixed(1)).join('L')}"/></svg></div>`}).join('')}</div>${mine().length?`<button class="more" data-all>${ui.all?'只看池里有的':'看全部 '+KINDS.length+' 种'}</button>`:''}
-<h3>池里的鱼 <small>${s.fish.length} 尾</small></h3>${list.length?'<div class="list">'+list.map(({f,i,a,no,b})=>`<div class="row">${pic(f.type)}<div class="info"><b>${callIt(f)}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':b?'<span class="tag ill">被追咬</span>':''}<br>${grams(a.g)} · 健康 ${round(f.h)}%</div><button class="buy" data-sell="${i}" ${no?'disabled':''}>${no||n0(a.total)+' 币'}</button></div>`).join('')+'</div>':'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'}
-<p class="note">卖价看体重、行情、品相和健康。养得越接近最大体重，加价越多，最高 30%。</p>`},
+      const k=KINDS[i],t=slot(),v=[...Array(13)].map((_,j)=>quote(i,t-12+j)),c=change(i),{low,high}=RULES.market
+      return`<div>${k.name}<b>${round(k.per*v[12]*100)}</b><span class="${c.cls}">${c.text}</span><svg viewBox="0 0 64 20" preserveAspectRatio="none"><path d="M${v.map((q,j)=>(j*5.05+1.5).toFixed(1)+' '+(18-(q-low)/(high-low)*16).toFixed(1)).join('L')}"/></svg>${glut(i)?`<em>卖多了 −${round((1-crowd(i))*100)}%</em>`:''}</div>`}).join('')}</div>${mine().length?`<button class="more" data-all>${ui.all?'只看池里有的':'看全部 '+KINDS.length+' 种'}</button>`:''}
+${pressed.length?`<p class="note many">「卖多了」是你自己连着卖压低的，每 5 分钟回升一尾，下一次 ${until(min(...pressed.map(recover)))}。换别种卖，或等一等。</p>`:''}<h3>池里的鱼 <small>${s.fish.length} 尾</small></h3>${list.length?'<div class="list">'+list.map(({f,i,a,no,b})=>`<div class="row">${pic(f.type)}<div class="info"><b>${callIt(f)}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':b?'<span class="tag ill">被追咬</span>':!no&&nextBite(f).enough?'<span class="tag full">养够了</span>':''}<br>${grams(a.g)} · 健康 ${round(f.h)}%</div><button class="buy" data-sell="${i}" ${no?'disabled':''}>${no||n0(a.total)+' 币'}</button></div>`).join('')+'</div>':'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'}
+<p class="note">卖价看体重、行情、品相、健康和水质。行情人人一样，每 3 分钟变一次。同一种连着卖，每尾跌 7%。鱼越大越费饲料，「养够了」就是再喂不划算，等好行情卖。</p>`},
     bind(el){el.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>lesson==5?toast('教学先看到这里，点「下一步」'):openPanel('confirm',{fish:s.fish[+b.dataset.sell]}));el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPanel(b.dataset.go,{tab:'fish'}));const a=el.querySelector('[data-all]');if(a)a.onclick=()=>{ui.all=!ui.all;drawPanel()}}},
   confirm:{title:'确认卖出',back:'sell',html({fish:f}){
     const a=appraise(f);panel.args.total=a.total;const win=f.cost==null?null:a.total-round(f.cost)
     return`<div class="confirm">${pic(f.type)}<h3>${nameOf(f)}${tag(f.grade)}</h3><div class="bill">
-<div><span>体重 ${grams(a.g)} × 每克 ${a.per.toFixed(2)} 币</span><b>${n0(a.g*a.per)}</b></div><div><span>${kind(f).name}行情，${until(nextPrice())} 后变价</span><b>×${a.q.toFixed(2)}</b></div><div><span>品相 ${a.grade.name}</span><b>×${a.grade.mul.toFixed(1)}</b></div>
-${a.heavy?`<div><span>大鱼加价</span><b>+${round(a.heavy*100)}%</b></div>`:''}<div><span>健康 ${round(f.h)}%</span><b>×${a.health.toFixed(2)}</b></div><div><span>你会得到</span><b class="${panel.args.changed?'fresh':''}">${n0(a.total)} 币</b></div></div>
+<div><span>体重 ${grams(a.g)} × 每克 ${a.per.toFixed(2)} 币</span><b>${n0(a.g*a.per)}</b></div><div><span>${kind(f).name}行情，${until(nextPrice())} 后变价</span><b>×${a.q.toFixed(2)}</b></div>${a.many<1?`<div><span>${kind(f).name}你卖多了</span><b>×${a.many.toFixed(2)}</b></div>`:''}<div><span>品相 ${a.grade.name}</span><b>×${a.grade.mul.toFixed(1)}</b></div>
+${a.heavy?`<div><span>大鱼加价</span><b>+${round(a.heavy*100)}%</b></div>`:''}<div><span>健康 ${round(f.h)}%${f.sick?'，生病半价':''}</span><b>×${a.health.toFixed(2)}</b></div>${a.murky<1?`<div><span>水浑，鱼色发暗</span><b>×${a.murky.toFixed(2)}</b></div>`:''}<div><span>你会得到</span><b class="${panel.args.changed?'fresh':''}">${n0(a.total)} 币</b></div></div>
 <p class="note">${win==null?'':`买它和喂它花了约 ${n0(f.cost)} 币，这笔${win>=0?'赚 '+n0(win):'亏 '+n0(-win)} 币。`}卖出后，这尾鱼会离开池子，不能找回。</p><div class="two"><button class="plain">再养养</button><button class="cta">卖出，得 ${n0(a.total)} 币</button></div></div>`},
     bind(el,args){el.querySelector('.plain').onclick=goBack;el.querySelector('.cta').onclick=()=>sellFish(args)}},
   book:{title:'记录',html(){return tabs([['money','账本'],['days','日记'],...(CLOUD||GO?[['cloud','存档']]:[])],ui.book)+(ui.book=='cloud'?cloudPage():ui.book=='money'?ledger():diary())},
@@ -959,7 +999,7 @@ function sellFish({fish,total}){
   const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return goBack()
   if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
   const a=sell(fish),[p]=poses.splice(i,1);if(p)ripple(p.x,p.y,70)
-  save();render();holdTaps();goBack();rollNews(true);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币`,2600);emit('sold')
+  save();render();holdTaps();goBack();rollNews(true);const win=fish.cost==null?0:a.total-round(fish.cost);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币${win?`<br><small>扣掉买和喂的，${win>0?'赚':'亏'} ${n0(Math.abs(win))} 币</small>`:''}`,2600);emit('sold')
 }
 
 /* ───────── 斗鱼对战画面 ───────── */
@@ -1027,10 +1067,10 @@ addEventListener('keydown',e=>{const m={1:'attack',2:'guard',3:'dodge'}[e.key];i
 const LESSON=[
   {el:()=>$('kFeed'),say:()=>starving()?'鱼饿了，先点「喂食」。':'鱼现在饱着，先看看怎么喂。点「喂食」。',until:'feed-open'},
   {el:()=>$('feed'),say:()=>'撒之前先看最下面一行：会吃掉多少、剩多少。'+(starving()?'剩下 0 份就放心撒。':'鱼饱着时会剩，等饿了再撒。'),until:'fed',next:()=>starving()?'':'下一步',before:()=>{openFeed();fitFeed();render()}},
-  {el:()=>$('kCare'),say:'喂过的水会慢慢变浑，太浑鱼会生病。点「养护」。',until:'open-care',before:closeFeed,wait:3200},
+  {el:()=>$('kCare'),say:'喂过的水会慢慢变浑，太浑鱼会生病，病太久不治会死。点「养护」。',until:'open-care',before:closeFeed,wait:3200},
   {el:()=>document.querySelector('[data-water]'),say:'点这里换水，池子就清了。鱼药、增氧机和躲避屋也在这一页。',until:'watered'},
   {el:()=>$('kSell'),say:'鱼养到起收体重就能卖。点右边的「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1300,before:closePanel},
-  {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。养得越大，每克越值钱。这里先看看，不会真的卖。',next:'下一步'},
+  {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'良品多半刚好回本，优品以上才明显赚。行情每 3 分钟变，同一种连着卖会跌价。鱼标了「养够了」，就等好行情卖。这里先看看，不会真的卖。',next:'下一步'},
   {el:()=>$('kShop'),say:'小铺有新鱼和饲料。有些鱼合不来，买之前看卡片上的红字提醒。',next:'下一步',before:closePanel},
   {el:()=>ROUND?document.querySelector('#side [data-open=fish]'):$('side'),also:()=>ROUND?document.querySelector('#side [data-open=pond]'):$('side'),say:(ROUND?'左边是鱼塘和鱼只，右上角是记录':'右边还有鱼塘、鱼只和记录')+'：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。左上角的「任务」每天有币领。',next:'学会了'}
 ]
@@ -1641,6 +1681,11 @@ function online(){
   const d0=s.daily;dayBreak();if(s.daily!=d0){render();if(panel?.name=='task')drawPanel()}
   const D=s.daily,m0=floor(D.on/6e4);D.on=min(DAY,D.on+min(d,3000));const m=floor(D.on/6e4);unsaved+=d
   if(m!=m0){const hit=DR.list.some(j=>j.id.startsWith('on')&&j.need==m);if(hit)save();render();if(panel?.name=='task')drawPanel()} // 到时间才算一次改动，平时只存在本机
+  if(!bout&&(s.fish.some(f=>f.sick||f.ill)||s.sold<RULES.illness.sold)){
+    const was=s.fish.slice(),o=suffer(min(d,3000))
+    if(o.gone.length){poses=poses.filter((_,i)=>s.fish.includes(was[i]));save();render();if(panel)drawPanel();sfx.no();toast(`${callIt(o.gone[0])}${o.gone.length>1?`等 ${o.gone.length} 尾`:''}病太久，没撑住`,3600)}
+    else if(o.warn){render();sfx.no();toast(`${callIt(o.warn)}病得很重<br><small>再约 ${minutesLeft(o.warn)} 分钟没用药就撑不住</small>`,4200)}
+  }
   if(unsaved>15000){unsaved=0;if(otherTab()==null)save(true)}
 }
 // 同一个浏览器开了两个分页：另一页存过更新的，就用那份，不拿这页的旧进度盖过去
@@ -1657,7 +1702,7 @@ setInterval(()=>{
 },5000)
 setInterval(()=>{
   let up=false;document.querySelectorAll('[data-until]').forEach(e=>{const ms=e.dataset.until-now();e.textContent=clock(ms);if(ms<=0)up=true})
-  if(up&&panel?.name=='arena')drawPanel() // 休息好了，按钮变回能点
+  if(up&&/^(arena|sell)$/.test(panel?.name))drawPanel() // 休息好了，按钮变回能点
   if(slot()==tick)return;tick=slot()
   if(panel?.name=='sell'||panel?.name=='one'&&!panel.args.edit)drawPanel()
   if(panel?.name=='confirm'){const old=panel.args.total,t=appraise(panel.args.fish).total;panel.args.changed=true;drawPanel();panel.args.changed=false;if(t!=old)toast(`行情变了，现在得 ${n0(t)} 币`)}
