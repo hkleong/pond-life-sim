@@ -233,7 +233,9 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 @media(prefers-reduced-motion:reduce){*,*:before{animation-duration:.01s!important;transition-duration:.01s!important}#news p{animation:none!important;padding-left:12px}}
 .save.advised{box-shadow:0 0 0 2.5px var(--jade-2)}.save .tag{margin-left:6px;vertical-align:2px}.save .soft{width:100%;margin-top:4px;min-height:46px}.cards+.note+.note{margin-top:4px}
 :root:not([data-look]) .empty img,:root:not([data-look]) .sep{display:none}
-#panel .gift{height:32px;padding:0 11px;margin:0 2px 0 6px;border-radius:16px;position:relative;font-size:14px;font-weight:700;color:#5a3203;background:linear-gradient(180deg,#ffdf8d,var(--amber) 55%,#eda32c);box-shadow:0 2px 0 var(--amber-2)}#panel .gift:after{content:"";position:absolute;inset:-7px -4px}
+.job{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 10px 8px 14px;margin-bottom:8px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 2px 6px #6b562014}.job .info{flex:1;min-width:0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}.job .info b{font-size:16px;color:var(--ink)}.job small{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.pay{display:inline-flex;align-items:center;gap:4px;margin-left:9px;font-weight:700;font-size:15px;color:#94580a;vertical-align:-2px}.pay svg{width:18px;height:18px;stroke:none}.job .grow{height:7px;margin:6px 0 2px}
+.job .cta,.job .soft{flex:none;width:auto;min-height:44px;height:44px;margin:0;padding:0 15px;font-size:15px;border-radius:14px}.job .got{font-weight:700;font-size:14px;color:var(--jade-2);padding:0 8px}.job .got:before{content:"✓ "}.job.past{background:#f1ebd9;box-shadow:0 0 0 1px var(--line)}.job.past .grow{display:none}.job.help{background:#fbe9d2}.job.help b{color:#97400f}
 .feeding #toast{top:auto;bottom:calc(var(--low,240px) - 20px);transform:translateX(-50%);animation:none;z-index:6}
 #toast small{font-weight:600;font-size:13.5px;color:#ffe9b0}
 .dexrank .grow{display:block;margin:9px 0 7px;height:7px;background:#0005}.dexrank .many{font-weight:700;font-size:17px;margin-left:auto}
@@ -242,7 +244,6 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .one .fishpic{height:150px}.one .fishpic img{height:170%}.called{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px}.called h3{margin:0;font-size:22px;display:block}.called .soft{min-height:44px;padding:0 16px}.kindof{margin:0 0 12px;color:var(--ink-2);font-size:14px}.kindof .tag:first-child{margin-left:0}.one .bill{margin:14px 0}
 .rename{display:flex;gap:8px;margin:12px 0 8px}.rename input{flex:1;min-width:0;height:46px;border-radius:14px;border:2px solid var(--jade-2);background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:18px;padding:0 13px}.rename .buy{min-width:84px;min-height:46px}
 .card .soft{margin-top:auto;min-height:46px;font-size:14px;padding:0 6px}
-#panel .gift+.x{margin-left:4px}
 /* 登录画面和刷新 */
 #intro #acct{margin:12px 0 0;font-size:14px;line-height:1.5;text-shadow:0 1px 4px #000a}#intro #acct:empty{display:none}
 #intro:not([data-gate=out]):not([data-gate=fail]) #login,#intro[data-gate=out] #enter,#intro[data-gate=fail] #enter,#intro[data-gate=load] #enter,#intro[data-gate=moved] #enter,#intro:not([data-gate=in]) .links{display:none}
@@ -271,10 +272,10 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 /* 池子最大，其他按钮收在角落，靠近拇指 */
 #side{left:0;right:0;top:0;bottom:0;transform:none;display:block;pointer-events:none;max-width:560px;margin:auto}
 #side button{pointer-events:auto;position:absolute;width:58px!important;height:66px!important;padding:0;background:none;box-shadow:none;color:#fff;font-size:13.5px;text-shadow:0 1px 3px #000c,0 0 6px #0008}#side button:active{background:none;box-shadow:none}
-#side i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#fffdf5,#f0e2c0);box-shadow:0 3px 0 #b79f6b,0 6px 12px #0320256b,inset 0 2px 0 #fff}#side i img{width:38px;height:38px;margin:0}
-#side [data-open=sell]{right:6px;bottom:calc(var(--low) - 2px)}#side [data-open=care]{right:6px;bottom:calc(var(--low) + 68px)}#side [data-open=fish]{left:6px;bottom:calc(var(--low) - 2px)}#side [data-open=pond]{left:6px;bottom:calc(var(--low) + 68px)}#side [data-open=book]{right:6px;top:calc(var(--top) + 6px)}
+#side i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#fffdf5,#f0e2c0);box-shadow:0 3px 0 #b79f6b,0 6px 12px #0320256b,inset 0 2px 0 #fff}#side i img,#side i svg{width:38px;height:38px;margin:0}#side i svg{stroke:none;width:34px;height:34px}
+#side [data-open=sell]{right:6px;bottom:calc(var(--low) - 2px)}#side [data-open=care]{right:6px;bottom:calc(var(--low) + 68px)}#side [data-open=fish]{left:6px;bottom:calc(var(--low) - 2px)}#side [data-open=pond]{left:6px;bottom:calc(var(--low) + 68px)}#side [data-open=book]{right:6px;top:calc(var(--top) + 6px)}#side [data-open=task]{left:6px;top:calc(var(--top) + 6px)}
 .feeding #side{opacity:0;pointer-events:none}.feeding #side button{pointer-events:none}
-#gear{top:calc(var(--top) + 6px)}
+#gear{top:calc(var(--top) + 80px)}
 #foot{padding-left:0;padding-right:0;padding-bottom:0;max-width:560px}#feed{margin:0 10px 50px}
 #hint{margin-bottom:46px;font-size:14px;height:30px;line-height:20px}.feeding #hint{margin-bottom:8px}#hint[hidden]{display:none}
 #dock{position:relative;gap:0;grid-template-columns:1fr 112px 1fr;align-items:center;height:62px;padding:0 6px;background:linear-gradient(180deg,#fffdf5,#f3e7ca);box-shadow:0 -5px 18px #03202559,inset 0 2px 0 #fff;border-radius:24px 24px 0 0}
@@ -291,15 +292,16 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .coin,.round{height:44px}.round{width:44px}.coin{border-radius:22px}.coin button,.guess .fit{position:relative}.coin button:after,.guess .fit:after{content:"";position:absolute;inset:-6px -4px}.guess .fit{height:28px;font-size:13px;padding:0 12px}.guess .fit:after{inset:-8px -8px}
 .seg button{min-height:40px;min-width:44px}.seg{align-items:center}.qty{min-height:46px}#fGo{height:46px;min-height:46px}
 .note.first+.more{margin-bottom:12px}
+#hud .coin{padding-right:14px}
 </style></head><body>
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
 <header id="hud">
-  <div class="bar"><img class="brand" alt="摸鱼塘"><div class="coin glass" id="purse"><i data-icon="coin"></i><span class="num" id="coins"></span><button id="plus" aria-label="领取 100 虚拟币">+100</button></div><button class="round glass" id="again" aria-label="刷新：先存档，再重新载入" data-icon="refresh"></button><button class="round glass" id="me" data-open="me" aria-label="我的账户"></button></div>
+  <div class="bar"><img class="brand" alt="摸鱼塘"><div class="coin glass" id="purse"><i data-icon="coin"></i><span class="num" id="coins"></span></div><button class="round glass" id="again" aria-label="刷新：先存档，再重新载入" data-icon="refresh"></button><button class="round glass" id="me" data-open="me" aria-label="我的账户"></button></div>
   <div id="stats" class="glass"></div>
   <div id="news" aria-label="鱼塘播报"><span>播报</span><div><p id="line"></p></div></div>
 </header>
-<nav id="side" aria-label="更多"><button id="kSell" data-open="sell"><i data-icon="sell"></i>卖鱼</button><button data-open="pond"><i data-icon="pond"></i>鱼塘</button><button data-open="fish"><i data-icon="fish"></i>鱼只</button><button id="kCare" data-open="care"><i data-icon="care"></i>养护</button><button id="kBook" data-open="book"><i data-icon="book"></i>记录</button></nav>
+<nav id="side" aria-label="更多"><button id="kTask" data-open="task"><i data-icon="task"></i>任务</button><button id="kSell" data-open="sell"><i data-icon="sell"></i>卖鱼</button><button data-open="pond"><i data-icon="pond"></i>鱼塘</button><button data-open="fish"><i data-icon="fish"></i>鱼只</button><button id="kCare" data-open="care"><i data-icon="care"></i>养护</button><button id="kBook" data-open="book"><i data-icon="book"></i>记录</button></nav>
 <div id="gear" aria-label="正在用的养护用品"></div>
 <footer id="foot">
   <div id="hint"></div>
@@ -335,7 +337,16 @@ const GO=['hkleong.github.io','chillkoi.firebaseapp.com'].includes(location.host
 /* ───────── 数值表：想调平衡，只改这里 ───────── */
 const DAY=864e5
 const RULES={
-  freeCoins:100,
+  startCoins:500, // 新玩家开局的币
+  // 每日奖励：半夜 12 点换新。need 做几次（在线是分钟），coins 奖励；all 全部做完再加；rescue 币和鱼都没了时一天能领一次
+  daily:{
+    list:[
+      {id:'login',name:'每日登录',coins:100},
+      {id:'on30',name:'在线 30 分钟',need:30,coins:50},{id:'on60',name:'在线 1 小时',need:60,coins:100},{id:'on120',name:'在线 2 小时',need:120,coins:200},
+      {id:'water',name:'换水 2 次',need:2,coins:30,go:'care'},{id:'feed',name:'喂食 5 次',need:5,coins:40,go:'feed'},{id:'buy',name:'买鱼 3 尾',need:3,coins:60,go:'shop'},{id:'sell',name:'卖鱼 3 尾',need:3,coins:70,go:'sell'},{id:'win',name:'斗鱼赢 1 场',need:1,coins:80,go:'arena'}],
+    all:200,rescue:100,
+    ad:{on:false,coins:50,top:5} // 看广告领币：还没接，关着就不显示。要接时把 on 打开，再给 AD.show 一个「看完才算数」的函数
+  },
   // price 买价；per 每克基础卖价；max 最长 cm；k 体重系数；min 起收克数；from 幼鱼 cm；room 占几位；fast 长得多快
   // chase 追咬：fins 追长鳍和同类，others 追比自己小的，small 只追很小的；fins 长鳍；warm 热带鱼；frail 娇气；clean 帮忙吃残饵
   kinds:[
@@ -405,7 +416,8 @@ let isNew=false, storageOk=true, live=false
 const rollGrade=()=>{let r=random(),i=0;for(const g of RULES.grades){if((r-=g.odds)<0)return i;i++}return 0}
 const makeFish=(type,length,h=100,cost=0)=>({type,h,length,grade:rollGrade(),full:0,at:0,quick:1,sick:0,cost,...(RULES.arena.types.includes(type)?{tr:[0,0,0],rest:0,won:0}:{})})
 const newBook=()=>({since:now(),spend:{fry:0,food:0,water:0,care:0,pond:0,arena:0},sale:0,prize:0,gift:0,by:{}})
-const fresh=()=>({v:2,pond:0,own:[0],grown:PONDS.map(()=>0),gear:{},tick:now(),book:newBook(),diary:[],arena:{star:0,win:0,lose:0,day:0,paid:0,seen:0,no:0}})
+const newDaily=(day=0)=>({day,on:0,n:{water:0,feed:0,buy:0,sell:0,win:0},got:[],ad:0})
+const fresh=()=>({v:2,pond:0,own:[0],grown:PONDS.map(()=>0),gear:{},tick:now(),book:newBook(),diary:[],arena:{star:0,win:0,lose:0,day:0,paid:0,seen:0,no:0},daily:newDaily()})
 function load(){
   let raw=null,old=null
   try{raw=localStorage.getItem(KEY);old=JSON.parse(raw)}catch{}
@@ -414,7 +426,7 @@ function load(){
     if(raw&&old?.log&&!old.v&&!localStorage.getItem(KEY+'.backup1'))localStorage.setItem(KEY+'.backup1',raw)}catch{}
   if(!old||typeof old!='object'||!Array.isArray(old.fish)){
     isNew=!raw
-    return{...fresh(),starter:1,played:0,money:200,water:96,stock:[30,5,0,0,0],dead:0,sold:0,earned:0,log:[],dex:KINDS.map(()=>0),fish:[[0,20],[1,13],[2,14],[0,15],[3,16]].map(([t,l])=>makeFish(t,l,98))}
+    return{...fresh(),starter:1,played:0,money:RULES.startCoins,water:96,stock:[30,5,0,0,0],dead:0,sold:0,earned:0,log:[],dex:KINDS.map(()=>0),fish:[[0,20],[1,13],[2,14],[0,15],[3,16]].map(([t,l])=>makeFish(t,l,98))}
   }
   const f=fresh(),big=1e12,own=Array.isArray(old.own)?old.own.filter(i=>PONDS[i]):[],b=old.book&&typeof old.book=='object'?old.book:{}
   if(!own.includes(0))own.unshift(0)
@@ -424,6 +436,7 @@ function load(){
     book:{since:num(b.since,f.book.since,0,now()),spend:Object.fromEntries(Object.keys(f.book.spend).map(k=>[k,num(b.spend?.[k],0,0,big)])),sale:num(b.sale,0,0,big),prize:num(b.prize,0,0,big),gift:num(b.gift,0,0,big),
       by:Object.fromEntries(KINDS.map((_,i)=>[i,b.by?.[i]]).filter(([,v])=>v&&typeof v=='object').map(([i,v])=>[i,{n:num(v.n,0,0,big),coins:num(v.coins,0,0,big),cost:num(v.cost,0,0,big)}]))},
     arena:Object.fromEntries(Object.keys(f.arena).map(k=>[k,num(old.arena?.[k],0,0,k=='star'?RULES.arena.ranks.length*RULES.arena.stars-1:big)|0])),
+    daily:readDaily(old.daily),
     diary:Array.isArray(old.diary)?old.diary.filter(d=>d&&typeof d.x=='string').map(d=>({t:num(d.t,0,0,1e15),k:String(d.k||''),x:d.x.slice(0,120)})).slice(-60):[],
     money:num(old.money,200,0,big),water:num(old.water,96,0,100),dead:num(old.dead,0,0,1e9),sold:num(old.sold,0,0,1e9),earned:num(old.earned,0,0,big),
     stock:RULES.foods.map((_,i)=>num(old.stock?.[i],0,0,1e9)),log:Array.isArray(old.log)?old.log.filter(l=>l&&typeof l.fish=='string').map(l=>({t:num(l.t,0,0,1e15),fish:l.fish.slice(0,20),g:num(l.g,0,0,1e6),coins:num(l.coins,0,0,1e9)})).slice(-5):[],
@@ -431,6 +444,12 @@ function load(){
       grade:Number.isInteger(f.grade)?clamp(f.grade,0,RULES.grades.length-1):rollGrade(),full:num(f.full,0,0,1),at:num(f.at,0,0,1e15),quick:num(f.quick,1,1,9),sick:f.sick?1:0,cost:num(f.cost,null,0,big),
         ...(RULES.arena.types.includes(type)?{tr:[0,1,2].map(i=>num(f.tr?.[i],0,0,RULES.arena.top)|0),rest:num(f.rest,0,0,now()+36e5),won:num(f.won,0,0,1e9)|0}:{}),name:typeof f.name=='string'&&f.name.trim()?[...f.name.trim()].slice(0,8).join(''):undefined}})}
   d.dex=readDex(d,old.dex);return d
+}
+function readDaily(o){
+  if(!o||typeof o!='object')return newDaily()
+  const d=newDaily(num(o.day,0,0,1e6)|0),ids=[...RULES.daily.list.map(x=>x.id),'all','rescue']
+  d.on=num(o.on,0,0,DAY);for(const k in d.n)d.n[k]=num(o.n?.[k],0,0,1e4)|0;d.ad=num(o.ad,0,0,99)|0
+  d.got=Array.isArray(o.got)?ids.filter(i=>o.got.includes(i)):[];return d
 }
 // 图鉴：每种鱼记四种品相，1、2、4、8 各一格。池里现有的、成交和日记里写着的都算
 function readDex(d,was){
@@ -440,9 +459,9 @@ function readDex(d,was){
   return x
 }
 
-let s=load()
+let s=load(),wrote=''
 // auto：时间流逝之类自己发生的保存；玩家动手的才算一次改动
-function save(auto){if(!live)return;for(const f of s.fish)s.dex[f.type]|=1<<f.grade;if(!auto){s.played=now();delete s.starter}try{localStorage.setItem(KEY,JSON.stringify(s));storageOk=true}catch{if(storageOk)toast('浏览器没法保存进度，请允许本站存储');storageOk=false}if(!auto)touched()}
+function save(auto){if(!live)return;for(const f of s.fish)s.dex[f.type]|=1<<f.grade;if(!auto){s.played=now();delete s.starter}try{localStorage.setItem(KEY,wrote=JSON.stringify(s));storageOk=true}catch{if(storageOk)toast('浏览器没法保存进度，请允许本站存储');storageOk=false}if(!auto)touched()}
 // 文字里的名字全来自本文件的数值表，日记和成交显示前仍转义
 const safe=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
 const note=(k,x)=>{s.diary=[...s.diary,{t:now(),k,x}].slice(-60)}
@@ -532,7 +551,7 @@ function pass(){if(!live)return null;
 function dose(c){let ok=0,all=0;for(const f of s.fish)if(ill(f)){all++;if(random()<c.cure){f.sick=0;f.h=max(f.h,c.to);ok++}}return{ok,all}}
 function sell(f){ // 从池里拿走并记账，返回成交
   const a=appraise(f),b=s.book,k=b.by[f.type]??={n:0,coins:0,cost:0}
-  s.fish.splice(s.fish.indexOf(f),1);s.money+=a.total;s.sold++;s.earned+=a.total;b.sale+=a.total;k.n++;k.coins+=a.total;k.cost+=round(f.cost||0)
+  s.fish.splice(s.fish.indexOf(f),1);count('sell');s.money+=a.total;s.sold++;s.earned+=a.total;b.sale+=a.total;k.n++;k.coins+=a.total;k.cost+=round(f.cost||0)
   s.log=[...s.log,{t:now(),fish:kind(f).name+a.grade.name,g:round(a.g),coins:a.total}].slice(-5);note('sale',`卖出${kind(f).name}${a.grade.name}，得 ${a.total} 币`)
   return a
 }
@@ -575,11 +594,36 @@ function resolveBout(b,move){
 function endBout(f,o,win){ // 记成绩：赢了加星和奖金，输了只是休息
   const A=s.arena,day=floor((now()-new Date().getTimezoneOffset()*6e4)/DAY),before=A.star;A.no++
   if(A.day!=day){A.day=day;A.paid=0}
-  let coins=0;if(win){A.win++;f.won++;A.star=min(AR.ranks.length*AR.stars-1,A.star+o.star);if(A.paid<AR.paidWins){A.paid++;coins=o.coins;s.money+=coins;s.book.prize+=coins}}
+  let coins=0;if(win){count('win');A.win++;f.won++;A.star=min(AR.ranks.length*AR.stars-1,A.star+o.star);if(A.paid<AR.paidWins){A.paid++;coins=o.coins;s.money+=coins;s.book.prize+=coins}}
   else{A.lose++;A.star=max(rankOf(A.star)*AR.stars,A.star-1)}
   f.rest=now()+(win?AR.winRest:AR.loseRest)
   note('arena',win?`${kind(f).name}赢了电脑对手${o.name}`+(coins?`，得 ${coins} 币`:''):`${kind(f).name}输给电脑对手${o.name}，正在休息`)
   return{coins,before,after:A.star,up:rankOf(A.star)>rankOf(before)}
+}
+/* 每日奖励：进度和领过没有都写在存档里，跟着上云 */
+const DR=RULES.daily,dayNo=(t=now())=>floor((t-new Date(t).getTimezoneOffset()*6e4)/DAY),midnight=()=>new Date(now()).setHours(24,0,0,0)
+const jobAt=(j,d=s.daily)=>!j.need?1:j.id.startsWith('on')?floor(d.on/6e4):d.n[j.id]
+const jobDone=(j,d=s.daily)=>jobAt(j,d)>=(j.need||1),allDone=(d=s.daily)=>DR.list.every(j=>jobDone(j,d))
+const canClaim=(id,d=s.daily)=>!d.got.includes(id)&&(id=='all'?allDone(d):id=='rescue'?broke():jobDone(DR.list.find(j=>j.id==id),d))
+const worthOf=id=>id=='all'?DR.all:id=='rescue'?DR.rescue:DR.list.find(j=>j.id==id).coins
+const waitingJobs=(d=s.daily)=>[...DR.list.map(j=>j.id),'all'].filter(id=>canClaim(id,d))
+// 真的动不了了：没有鱼也买不起，或有鱼却没饲料、买不起饲料，也没有一尾能卖
+const broke=()=>!s.fish.length?s.money<min(...KINDS.map(k=>k.price)):s.money<min(...RULES.foods.map(f=>f.price))&&!s.stock.some(n=>n>0)&&s.fish.every(cannotSell)
+function reward(n){s.money+=n;s.book.gift+=n}
+// 换日：昨天做完没领的自动补上。日子只往前走，手机时间往回调不会再给一次；调到很后面又调回来，就从今天接着算，领过的还是领过
+function newDay(){
+  const t=dayNo(),d=s.daily;if(t<d.day-1)d.day=t
+  if(t<=d.day)return 0
+  const owed=d.day&&!s.starter?sum(waitingJobs(d),worthOf):0;if(owed){reward(owed);note('gift',`补上之前做完没领的奖励，${owed} 币`)}
+  s.daily=newDaily(t);return owed
+}
+function count(k){newDay();s.daily.n[k]++}
+function claim(id){newDay();if(!canClaim(id))return 0;const n=worthOf(id);s.daily.got.push(id);reward(n);note('gift',`领了${id=='all'?'今天全部做完的奖励':id=='rescue'?'救急的币':'「'+DR.list.find(j=>j.id==id).name+'」'}，${n} 币`);return n}
+// 换用另一份存档：今天在原来那份领过的不能再领，币直接补进这一份；次数取多的那边
+function carryDaily(was){
+  newDay();const a=was?.daily,b=s.daily;if(!a||a.day!=b.day)return
+  for(const id of a.got)if(!b.got.includes(id)){b.got.push(id);if(id!='rescue')reward(worthOf(id))}
+  b.on=max(a.on,b.on);b.ad=max(a.ad,b.ad);for(const k in b.n)b.n[k]=max(a.n[k],b.n[k])
 }
 const spent=()=>sum(Object.values(s.book.spend),x=>x)
 
@@ -603,6 +647,7 @@ const ICON={
   pond:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.500" ry="7.500" fill="currentColor" fill-opacity=".22"/><path d="M7 11c1.300-1 2.500-1 3.800 0s2.500 1 3.800 0M9.500 14.500c1.300-1 2.500-1 3.800 0s2.500 1 3.800 0"/></svg>',
   fish:'<svg viewBox="0 0 24 24"><path d="M2.500 8.500c2.500-3.400 7-4 10-1l3-2v7l-3-2c-3 3-7.500 2-10-2Z" fill="currentColor" fill-opacity=".22"/><path d="M8.500 17c2-2.800 6-3.300 8.700-.8l3-1.700v6l-3-1.700c-2.700 2.400-6.700 1.500-8.700-1.800Z" fill="currentColor" fill-opacity=".22"/></svg>',
   care:'<svg viewBox="0 0 24 24"><path d="M12 20.500C5 16 3 12.500 3 9.200A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 2.200c0 3.300-2 6.800-9 11.300Z" fill="currentColor" fill-opacity=".22"/><path d="M12 10v6M9 13h6"/></svg>',
+  task:'<svg viewBox="0 0 48 48" stroke="none"><rect x="8" y="8" width="32" height="37" rx="6" fill="#8a4f1c"/><rect x="8" y="6" width="32" height="36" rx="6" fill="#d88a35"/><rect x="12" y="11" width="24" height="27" rx="3" fill="#fff8e2"/><rect x="17" y="2.500" width="14" height="10" rx="4" fill="#1f8a7c"/><rect x="20" y="4.500" width="8" height="3" rx="1.500" fill="#7fd3bd"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m15.500 19 2 2 3.500-4M15.500 28l2 2 3.500-4" stroke="#1f8a7c" stroke-width="2.800"/><path d="M25 19.500h7M25 28.500h4" stroke="#cbb68a" stroke-width="2.600"/></g><circle cx="35" cy="36" r="10" fill="#b06a10"/><circle cx="35" cy="35" r="10" fill="#ffd064"/><circle cx="35" cy="35" r="7.200" fill="#f0a62c"/><path d="M29.800 35c1.900-3 5.500-3.400 8-1l2.400-1.700v5.400L37.800 36c-2.500 2.400-6.100 2-8-1Z" fill="#fff3cf"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M5 4.500h11.500a2.500 2.500 0 0 1 2.500 2.500v13H7.500A2.500 2.500 0 0 1 5 17.500Z" fill="currentColor" fill-opacity=".22"/><path d="M9 9h6M9 13h6M5 17.500A2.500 2.500 0 0 1 7.500 15H19"/></svg>'
 }
 const hasPic=(dir,id)=>PICS[dir]?.includes(id)
@@ -633,6 +678,7 @@ function render(){
   if(!intro&&newsNow&&newsNow!=newsKey())rollNews(true)
   const h=$('hint');let act=null,bad=s.water<RULES.dirty,say
   if(!ui.feedOpen&&C.later&&(C.ask||C.move))act='choose',bad=true,say='有两份存档，点这里选一份'
+  else if(canClaim('rescue'))act='task',say='币用完了，点这里领 '+DR.rescue+' 币救急'
   else if(!n)act='shop',say='池子空着，去小铺带几尾鱼回家'
   else if(ui.feedOpen)[say,bad]=renderFeed()
   else if(bad)act='care',say='水太浑了，点这里换水'
@@ -641,7 +687,7 @@ function render(){
   if(LOOK=='b'&&!act&&!ui.feedOpen&&!bad)say=n&&hungry?hungry+' 尾饿了':`${until(nextMeal())} 后再喂`
   const calm=LOOK=='c'&&!act&&!ui.feedOpen&&!bad;h.hidden=calm;$('meal').innerHTML=!calm?'':hungry?hungry+' 尾饿了':until(nextMeal())+' 后再喂' // 平时写在喂食按钮上，有事才另外提示
   h.innerHTML=say;$('app').classList.toggle('call',!!act||ui.feedOpen);h.className=(bad?'bad':'')+(act?' act':'');h.onclick=act?()=>openPanel(act):null
-  $('kCare').classList.toggle('dot',!!sick||s.water<RULES.dirty)
+  $('kCare').classList.toggle('dot',!!sick||s.water<RULES.dirty);$('kTask').classList.toggle('dot',waitingJobs().length>0||canClaim('rescue'))
 }
 // 倒数：页面上带 data-until 的地方每秒更新
 const clock=ms=>{const t=max(0,Math.ceil(ms/1000)),d=floor(t/86400),h=floor(t/3600)%24,p=n=>String(n).padStart(2,'0'),m=floor(t/60)%60;return(d?d+' 天 ':'')+(d||h?h+':'+p(m):m)+':'+p(t%60)}
@@ -712,13 +758,13 @@ function doFeed(spot){
   spot??=ui.spot&&inPond(ui.spot)?ui.spot:middle()
   const alive=s.fish.slice(),o={food:ui.food,big:ui.big,q:ui.q},p=applyFeed(o)
   poses=poses.filter((_,i)=>s.fish.includes(alive[i]))
-  fitFeed();scatter(spot,p,o);sfx.feed();save();render()
+  count('feed');fitFeed();scatter(spot,p,o);sfx.feed();save();render()
   toast(p.died?`水太浑，${p.died} 尾鱼没撑住`:p.hurt?'水太浑，鱼不舒服，请换水':p.sick?`水偏浑，${p.sick} 尾鱼病了`:p.left>=1?`剩了 ${p.left.toFixed(1)} 份残饵，水变浑了`:'吃得干干净净')
   emit('fed')
 }
 const waterFee=()=>min(pondNow().fee,s.money)
 function changeWater(){
-  const fee=waterFee();spend('water',fee);s.water=100;s.fish.forEach(f=>f.h=min(100,f.h+RULES.waterHeal))
+  const fee=waterFee();spend('water',fee);count('water');s.water=100;s.fish.forEach(f=>f.h=min(100,f.h+RULES.waterHeal))
   note('care','换了一池清水'+(fee?`，花 ${fee} 币`:''));pellets=[];rinse=1;sfx.water();save();render();holdTaps();if(panel)drawPanel();toast(`池水清了，鱼也精神了${fee?' · −'+fee+' 币':''}`);emit('watered')
 }
 
@@ -727,7 +773,7 @@ const tabs=(list,now)=>`<div class="tabs" role="tablist">${list.map(([k,n])=>`<b
 const item=(id,name,say,extra,btn)=>`<div class="item">${itemPic(id)}<div class="info"><b>${name}</b><br>${say}${extra?`<br><i>${extra}</i>`:''}</div>${btn}</div>`
 function buyFish(i){
   const K=KINDS[i];if(used()+K.room>capacity())return toast('池子放不下了，可以扩建或换个池子');if(!pay(K.price,'fry'))return
-  const f=makeFish(i,K.from,100,K.price),m=middle(),isLit=s.dex[i]>>f.grade&1;s.fish.push(f);poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
+  const f=makeFish(i,K.from,100,K.price),m=middle(),isLit=s.dex[i]>>f.grade&1;s.fish.push(f);count('buy');poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
   save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${tag(f.grade)}${isLit?'':`<br><small>${s.dex[i]==15?K.name+'四种品相集齐了，你是'+K.name+'大师':'图鉴新点亮一格'}</small>`}`,isLit?2600:3200)
 }
 const PAGE={
@@ -837,6 +883,25 @@ ${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-
       f.tr[i]++;f.rest=now()+AR.trainRest;if(f.cost!=null)f.cost+=AR.train(f.tr[i]-1);note('arena',`${kind(f).name}练了${AR.skill[i]}，到 ${f.tr[i]} 级`);save();render();drawPanel();sfx.plop();toast(`${AR.skill[i]} 到 ${f.tr[i]} 级`)})
     el.querySelectorAll('[data-fight]').forEach(b=>b.onclick=()=>startBout(ui.fighter,+b.dataset.fight))
   }}
+// 看广告的位置：现在没有接任何广告，AD.show 是空的，页面上不会出现
+const AD={show:null},adOn=()=>DR.ad.on&&!!AD.show
+async function watchAd(){if(!adOn()||AD.busy||s.daily.ad>=DR.ad.top)return;AD.busy=true;try{if(await AD.show()){newDay();if(s.daily.ad<DR.ad.top){s.daily.ad++;reward(DR.ad.coins);save();render();toast(`+${DR.ad.coins} 币`)}}}catch{}AD.busy=false;if(panel?.name=='task')drawPanel()}
+PANELS.task={title:'每日任务',html(){
+    newDay();const d=s.daily,sumAll=sum(DR.list,j=>j.coins)+DR.all,has=sum(d.got.filter(i=>i!='rescue'),worthOf)
+    const end=(id,later)=>d.got.includes(id)?'<span class="got">已领</span>':canClaim(id)?`<button class="cta" data-claim="${id}">领取</button>`:later
+    const row=j=>{const at=min(j.need||1,jobAt(j)),on=j.id.startsWith('on');return`<div class="job ${d.got.includes(j.id)?'past':''}"><div class="info"><b>${j.name}</b><span class="pay">${ICON.coin}${j.coins}</span>${j.need?`<span class="grow"><i style="width:${at/j.need*100}%"></i></span>`:''}</div>${end(j.id,on?`<small>${at} / ${j.need} 分钟</small>`:`<small>${at} / ${j.need}</small><button class="soft" data-do="${j.go}">去做</button>`)}</div>`}
+    const left=DR.list.filter(j=>!jobDone(j)).length
+    return`${canClaim('rescue')?`<div class="job help"><div class="info"><b>币用完了</b><br>先领一点，买饲料或鱼苗接着养。每天一次。</div><button class="cta" data-claim="rescue">领 ${DR.rescue} 币</button></div>`:''}
+<div class="rank dexrank"><div><b>今天领了</b><span class="many">${has} / ${sumAll} 币</span></div><span class="grow"><i style="width:${has/sumAll*100}%"></i></span><small>${until(midnight())} 后换新的一天，做完没领的会自动补给你</small></div>
+<h3>登录和在线</h3>${DR.list.slice(0,4).map(row).join('')}<p class="note">在线只算游戏开着、在你眼前的时间。</p>
+<h3>今天的任务</h3>${DR.list.slice(4).map(row).join('')}
+<h3>全部做完</h3><div class="job ${d.got.includes('all')?'past':''}"><div class="info"><b>再加一份</b><span class="pay">${ICON.coin}${DR.all}</span><span class="grow"><i style="width:${(1-left/DR.list.length)*100}%"></i></span></div>${end('all',`<small>还差 ${left} 项</small>`)}</div>
+${adOn()?`<h3>看广告</h3><div class="job"><div class="info"><b>看一段广告</b><span class="pay">${ICON.coin}${DR.ad.coins}</span></div><small>${d.ad} / ${DR.ad.top}</small><button class="soft" data-ad ${d.ad>=DR.ad.top?'disabled':''}>去看</button></div>`:''}`},
+  bind(el){
+    el.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{const n=claim(b.dataset.claim);if(n){save();render();sfx.coin();toast(`+${n} 币`,1400)}holdTaps(true);drawPanel()})
+    el.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const k=b.dataset.do;if(k!='feed')return openPanel(k);closePanel();s.fish.length?openFeed():openPanel('shop')})
+    const a=el.querySelector('[data-ad]');if(a)a.onclick=watchAd
+  }}
 function ledger(){
   const b=s.book,out=spent(),got=b.sale+b.prize,net=got-out,top=max(1,got,out),names={fry:'鱼苗',food:'饲料',water:'换水',care:'药和养护',pond:'池子和扩建',arena:'斗鱼训练'},old=s.earned-b.sale,worth=sum(s.fish,f=>cannotSell(f)?0:appraise(f).total)
   const d=new Date(b.since),kinds=Object.entries(b.by).sort((x,y)=>y[1].coins-x[1].coins)
@@ -844,10 +909,10 @@ function ledger(){
 <div class="flow"><div>${b.prize?`收入，卖鱼 ${n0(b.sale)}，斗鱼奖金 ${n0(b.prize)}`:'卖鱼收入'}<b>${n0(got)}</b></div><i class="in" style="width:${got/top*100}%"></i><div>总花费<b>${n0(out)}</b></div><i class="out" style="width:${out/top*100}%"></i></div>
 <h3>钱花在哪里</h3><div class="bill plainbill">${Object.entries(names).map(([k,n])=>`<div><span>${n}</span><b>${n0(b.spend[k])}</b></div>`).join('')}</div>
 ${kinds.length?`<h3>各种鱼的成绩</h3><div class="bill plainbill">${kinds.map(([i,k])=>`<div><span>${KINDS[i].name} · 卖了 ${k.n} 尾</span><b>${n0(k.coins)}</b></div>`).join('')}</div>`:''}
-<h3>现在的家底</h3><div class="bill plainbill"><div><span>手上的虚拟币</span><b>${n0(s.money)}</b></div><div><span>够重能卖的鱼，按眼下行情</span><b>${n0(worth)}</b></div><div><span>领过的虚拟币，不算收入</span><b>${n0(b.gift)}</b></div>${old>0?`<div><span>开始记账前的卖鱼收入</span><b>${n0(old)}</b></div>`:''}</div>`
+<h3>现在的家底</h3><div class="bill plainbill"><div><span>手上的虚拟币</span><b>${n0(s.money)}</b></div><div><span>够重能卖的鱼，按眼下行情</span><b>${n0(worth)}</b></div><div><span>领过的奖励，不算收入</span><b>${n0(b.gift)}</b></div>${old>0?`<div><span>开始记账前的卖鱼收入</span><b>${n0(old)}</b></div>`:''}</div>`
 }
 function diary(){
-  const c={feed:'#c98a45',sick:'#b73a22',dead:'#5b5b5b',care:'#2b9a86',fish:'#2d62a5',sale:'#d08a16',shop:'#7b8b7d',pond:'#17756a',arena:'#7a3fb0'}
+  const c={feed:'#c98a45',sick:'#b73a22',dead:'#5b5b5b',care:'#2b9a86',fish:'#2d62a5',sale:'#d08a16',shop:'#7b8b7d',pond:'#17756a',arena:'#7a3fb0',gift:'#e2a21f'}
   return s.diary.length?`<div class="days">${s.diary.slice().reverse().map(d=>`<div><i style="background:${c[d.k]||'#7b8b7d'}"></i><span>${safe(d.x)}</span><small>${ago(d.t)}</small></div>`).join('')}</div>`:'<div class="empty">还没有记录，喂一次鱼就有了</div>'
 }
 function moveTo(i){
@@ -875,10 +940,10 @@ function drawPanel(fresh,top=0){
   if(!fresh)el.querySelectorAll('img').forEach(m=>(pics[m.outerHTML]??=[]).push(m))
   el.setAttribute('aria-label',p.title)
   const html=p.html(panel.args)
-  el.innerHTML=`<div class="top">${p.back?`<button class="x" style="margin:-4px 0 -4px -6px" data-back aria-label="返回">${ICON.back}</button>`:''}<h2>${p.title}</h2><span class="purse"><i>${ICON.coin}</i><b>${n0(s.money)}</b></span>${/^(shop|care|pond|arena|mix)$/.test(panel.name)?'<button class="gift" data-gift aria-label="领取 100 虚拟币">+100</button>':''}<button class="x" data-x aria-label="关闭">${ICON.close}</button></div><div class="body">${html}</div>`
+  el.innerHTML=`<div class="top">${p.back?`<button class="x" style="margin:-4px 0 -4px -6px" data-back aria-label="返回">${ICON.back}</button>`:''}<h2>${p.title}</h2><span class="purse"><i>${ICON.coin}</i><b>${n0(s.money)}</b></span><button class="x" data-x aria-label="关闭">${ICON.close}</button></div><div class="body">${html}</div>`
   el.querySelectorAll('img').forEach(m=>{const o=pics[m.outerHTML]?.pop();if(o)m.replaceWith(o)}) // 沿用已经显示的图，重画时不闪
   if(on)([...el.querySelectorAll('button:not(:disabled)')].find(b=>tapKey(b)==on)||el).focus({preventScroll:true})
-  el.querySelector('[data-x]').onclick=closePanel;const free=el.querySelector('[data-gift]');if(free)free.onclick=gift
+  el.querySelector('[data-x]').onclick=closePanel
   if(p.back)el.querySelector('[data-back]').onclick=goBack
   p.bind?.(el.querySelector('.body'),panel.args);el.querySelector('.body').scrollTop=y
 }
@@ -889,7 +954,7 @@ addEventListener('keydown',e=>{
   if(e.key=='Enter'&&e.repeat&&panel)e.preventDefault() // 按住回车不连着买
   if(e.key=='Tab'&&panel){const b=[...$('panel').querySelectorAll('button:not(:disabled)')],i=b.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}}
 })
-function pay(n,k){if(s.money<n){toast(`还差 ${n0(n-s.money)} 币，点右上角的 +100 就能领`,2600);sfx.no();return false}spend(k,n);return true}
+function pay(n,k){if(s.money<n){toast(`还差 ${n0(n-s.money)} 币${waitingJobs().length||canClaim('rescue')?'，「任务」里有奖励可以领':'，做「任务」能领一些'}`,2600);sfx.no();return false}spend(k,n);return true}
 function sellFish({fish,total}){
   const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return goBack()
   if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
@@ -967,7 +1032,7 @@ const LESSON=[
   {el:()=>$('kSell'),say:'鱼养到起收体重就能卖。点右边的「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1300,before:closePanel},
   {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。养得越大，每克越值钱。这里先看看，不会真的卖。',next:'下一步'},
   {el:()=>$('kShop'),say:'小铺有新鱼和饲料。有些鱼合不来，买之前看卡片上的红字提醒。',next:'下一步',before:closePanel},
-  {el:()=>ROUND?document.querySelector('#side [data-open=fish]'):$('side'),also:()=>ROUND?document.querySelector('#side [data-open=pond]'):$('side'),say:(ROUND?'左边是鱼塘和鱼只，右上角是记录':'右边还有鱼塘、鱼只和记录')+'：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。',next:'学会了'}
+  {el:()=>ROUND?document.querySelector('#side [data-open=fish]'):$('side'),also:()=>ROUND?document.querySelector('#side [data-open=pond]'):$('side'),say:(ROUND?'左边是鱼塘和鱼只，右上角是记录':'右边还有鱼塘、鱼只和记录')+'：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。左上角的「任务」每天有币领。',next:'学会了'}
 ]
 const starving=()=>s.fish.some(f=>hunger(f)>.5),FROM={1:1,3:2,5:4} // 从中间接着学时，退回到能操作的那一步
 let lesson=-1,coachTimer
@@ -1306,7 +1371,7 @@ async function push(base){
 // 换上另一份存档：不用刷新网页
 function adopt(text){
   try{localStorage.setItem(KEY,text)}catch{toast('浏览器没法保存，存档没有换');return false}
-  endLesson();closePanel();closeFeed();s=load();isNew=false;writeBox(PAUSED,null);pass();save(true)
+  const was=s;endLesson();closePanel();closeFeed();s=load();isNew=false;writeBox(PAUSED,null);pass();if(live&&!was.starter)carryDaily(was);save(true)
   ui.fighter=null;ui.spot=null;poses=[];pellets=[];rings=[];bubbles=[];relayout();render();rollNews(true);greet();return true
 }
 const keepBefore=(data,from)=>writeBox(BEFORE,{t:now(),from,data})||(toast('浏览器存不下备份，先没有换'),false)
@@ -1556,20 +1621,35 @@ c.addEventListener('click',e=>{
 })
 $('kFeed').onclick=()=>!s.fish.length?openPanel('shop'):ui.feedOpen?closeFeed():(ui.spot=null,openFeed())
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPanel(b.dataset.open)) // 底部和侧边按钮：换位置只改 body.html
-function gift(){s.money+=RULES.freeCoins;s.book.gift+=RULES.freeCoins;save();render();if(panel)drawPanel();sfx.coin();toast('+100 虚拟币',1200)}
-$('plus').onclick=gift
 $('again').onclick=refresh
 function enter(learn){
-  if(!ready())return;if(!live){live=true;resume();away=pass();save(true)}
+  if(!ready())return;if(!live){live=true;resume();away=pass();dayBreak();save(true)}
   startAudio();intro=false;$('app').classList.remove('opening');$('intro').style.opacity=0;setTimeout(()=>{if(!intro)$('intro').hidden=true},600)
   poses.forEach(p=>p.until=0);sfx.plop();rollNews(true);relayout();if(learn)setTimeout(function go(){if(intro||C.ask||C.move||panel)return;C.busy?setTimeout(go,400):teach()},900)
   else if(away?.sick)setTimeout(()=>toast(`你不在时，${away.sick} 尾鱼病了`,2800),900)
 }
 if(LOOK=='b')$('news').prepend($('hint'))
-let away=null;if(!CLOUD&&!GO){live=true;away=pass()}
+let away=null;if(!CLOUD&&!GO){live=true;away=pass();newDay()}
 $('enter').onclick=()=>{if(ready()||gate()!='in')return enter(isNew);if(C.state=='newer')return reload();C.denied=C.tries=0;C.state='sync';sync();greet()}
 greet();paintMe();save(true);resize();render();moveIn();paintCloud();$('goNew').onclick=()=>goNew();moveOut();if(CLOUD){$('cloudIn').onclick=()=>CLOUD_DO.in();$('login').onclick=()=>C.api&&C.known?CLOUD_DO.in():CLOUD_DO.retry();connect();addEventListener('hashchange',()=>{if(/^#movez?=/.test(location.hash))location.reload()});addEventListener('click',()=>startAudio(),{once:true})}
 addEventListener('resize',relayout);Promise.all(Object.values(img).flat().map(i=>i.decode().catch(()=>0))).then(()=>{const have=new Set(mine());KINDS.forEach((_,i)=>{const f=koiFrame(i,4);if(f)portrait[i]=f.k.toDataURL();if(!have.has(i))frames.delete(i*100+4)});if(panel)drawPanel()})
+// 在线时间：只算进了池子、页面在眼前的时间；用不受手机时钟影响的计时
+let seenAt=performance.now(),unsaved=0
+function dayBreak(){if(!live)return;const n=newDay();if(n){save(true);setTimeout(()=>toast(`之前做完没领的奖励补上了，+${n} 币`,3200),700)}return n}
+function online(){
+  const t=performance.now(),d=t-seenAt;seenAt=t;if(!live||intro||document.hidden)return
+  const d0=s.daily;dayBreak();if(s.daily!=d0){render();if(panel?.name=='task')drawPanel()}
+  const D=s.daily,m0=floor(D.on/6e4);D.on=min(DAY,D.on+min(d,3000));const m=floor(D.on/6e4);unsaved+=d
+  if(m!=m0){const hit=DR.list.some(j=>j.id.startsWith('on')&&j.need==m);if(hit)save();render();if(panel?.name=='task')drawPanel()} // 到时间才算一次改动，平时只存在本机
+  if(unsaved>15000){unsaved=0;if(otherTab()==null)save(true)}
+}
+// 同一个浏览器开了两个分页：另一页存过更新的，就用那份，不拿这页的旧进度盖过去
+function otherTab(){try{const t=localStorage.getItem(KEY);return t&&t!=wrote&&openSave(t)?t:null}catch{return null}}
+function awake(){
+  online();seenAt=performance.now();if(!live)return
+  const t=otherTab();if(document.hidden){if(t==null)save(true)}else if(t!=null&&!bout)adopt(t)
+}
+setInterval(online,1000);document.addEventListener('visibilitychange',awake)
 let tick=slot()
 setInterval(()=>{
   const p=pass();if(p){save(true);if(p.sick)toast(`${p.sick} 尾鱼病了`)}
