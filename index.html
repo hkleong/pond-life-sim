@@ -304,46 +304,12 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 /* 塘主等级 */
 .card.shut{background:#f1e7cf;box-shadow:inset 0 0 0 1px #dccba3}.card.shut .fishpic{background:#ddcfa9}.card.shut .fishpic img{filter:brightness(0) opacity(.5)}.card.shut strong{color:#5d5a48}.lock{margin-top:auto;min-height:46px;display:grid;place-items:center;border-radius:14px;background:#e2d3ae;color:#5b5237;font-weight:700;font-size:14.5px}
 .lv{margin-bottom:10px}#toast .grade{display:block;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff33;font-weight:600;font-size:14.5px;line-height:1.45}#toast .grade b{display:block;color:#ffd977;font:700 20px/1.35 var(--serif)}
-/* ───── iPad 直放：手机的排法整个放大（放大在 game.js 的 shape 里） ───── */
-[data-mode=tall] #hud,[data-mode=tall] #side,[data-mode=tall] #foot{max-width:none}
-[data-mode=tall] #veil{align-items:flex-end}[data-mode=tall] #panel{max-width:none;max-height:calc(100% - 60px);border-radius:28px 28px 0 0}
-[data-mode=tall] .cards{grid-template-columns:repeat(3,1fr)}[data-mode=tall] .list:has(>.tap){grid-template-columns:repeat(3,1fr)}
-[data-mode=tall] #dock{grid-template-columns:1fr 130px 1fr}
-/* ───── 横放和电脑：按钮在左，池子转横在中间，页面开在右 ───── */
-[data-mode=wide] #hud{left:var(--rail);right:var(--pw);max-width:none;margin:0;display:flex;align-items:center;gap:10px;padding:calc(var(--sat) + 10px) calc(var(--sar) + 14px) 0 16px;transition:right .25s}
-[data-mode=wide] .bar{display:contents}[data-mode=wide] .bar .brand{order:0;height:40px;max-width:120px;margin:0 4px 0 0}
-[data-mode=wide] #stats{order:1;flex:0 1 390px;min-width:300px;margin:0;height:44px;border-radius:22px;padding:0 8px}[data-mode=wide] #stats .meter{bottom:6px}[data-mode=wide].feeding #stats{display:flex}
-[data-mode=wide] #news{order:2;flex:1;min-width:0;margin:0;height:30px}[data-mode=wide] .coin{order:3;margin-left:auto}[data-mode=wide] #again{order:4}[data-mode=wide] #me{order:5}
-.r1 #news,.r2 #again,.r2 #me,.r2 .coin,.r3 .brand{display:none}
-[data-mode=wide] #side,[data-mode=wide].feeding #side{left:calc(var(--sal) + 10px);right:auto;top:10px;bottom:10px;width:calc(var(--rail) - 12px);max-width:none;margin:0;display:flex;flex-direction:column;gap:0;padding:8px 5px;border-radius:26px;background:linear-gradient(180deg,#fffdf5,#f3e7ca);box-shadow:0 8px 22px #03202566,inset 0 2px 0 #fff;pointer-events:auto;opacity:1}
-[data-mode=wide].opening #side{opacity:0;pointer-events:none}
-[data-mode=wide] #side button,[data-mode=wide] #dock .key:not(.go){position:relative!important;inset:auto!important;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%!important;height:62px!important;padding:0;border-radius:17px;background:none;box-shadow:none;color:var(--ink);font-size:14px;line-height:1.2;font-weight:700;text-shadow:none;pointer-events:auto}
-[data-mode=wide] #side button[hidden]{display:none!important}
-[data-mode=wide] #side i,[data-mode=wide] #dock .key:not(.go) i{display:grid;place-items:center;width:40px;height:40px;background:none;box-shadow:none}[data-mode=wide] #side i img,[data-mode=wide] #side i svg,[data-mode=wide] #dock .key:not(.go) i img{width:40px;height:40px;margin:0}
-[data-mode=wide] #side #kOther i{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #b79f6b;margin-bottom:3px}[data-mode=wide] #kOther em{left:auto;right:12px;top:0}
-[data-mode=wide] #side .dot:after{right:18px;top:4px}
-[data-mode=wide] #side .on,[data-mode=wide] #dock .key.on{background:#d5ecdf!important;box-shadow:inset 0 0 0 2px var(--jade-3)!important}
-[data-mode=wide] #foot{position:static;transform:none!important;max-width:none;padding:0}[data-mode=wide].opening #foot{opacity:0;pointer-events:none}[data-mode=wide].opening #foot>*{pointer-events:none}
-[data-mode=wide] #dock{position:absolute;left:calc(var(--sal) + 10px);bottom:10px;width:calc(var(--rail) - 12px);height:auto;display:flex;flex-direction:column;align-items:center;gap:0;padding:0 5px 13px;border-radius:0 0 26px 26px;background:none;box-shadow:none}
-[data-mode=wide] #kShop{order:0}[data-mode=wide] #kArena{order:1}[data-mode=wide] #dock .key.go{order:2;align-self:center;width:76px;height:76px;margin:10px 0 0;font-size:16px;box-shadow:0 0 0 3px #fff8e6,0 4px 0 3px #cdb27c,inset 0 2px 0 #fff9}[data-mode=wide] #dock .key.go i img{width:40px;height:40px;margin:-12px 0 -1px}[data-mode=wide] #meal{font-size:11px;white-space:nowrap}
-[data-mode=wide].low #side{flex-flow:row wrap;align-content:flex-start}[data-mode=wide].low #side button{width:50%!important;height:54px!important;font-size:13px}[data-mode=wide].low #side i,[data-mode=wide].low #side i img,[data-mode=wide].low #dock .key:not(.go) i,[data-mode=wide].low #dock .key:not(.go) i img{width:34px;height:34px}
-[data-mode=wide].low #side #kOther i{width:30px;height:30px}
-[data-mode=wide].low #dock{flex-flow:row wrap;justify-content:center}[data-mode=wide].low #dock .key:not(.go){width:50%!important;height:54px!important;font-size:13px}[data-mode=wide].low #dock .key.go{margin-top:5px;width:74px;height:74px}
-[data-mode=wide] #hint{position:absolute;left:var(--cx);bottom:30px;transform:translateX(-50%);margin:0;height:auto;padding:6px 16px;font-size:15px;line-height:20px}[data-mode=wide].feeding #hint{bottom:calc(var(--low) - 10px)}
-[data-mode=wide] #foot .legal{position:absolute;left:var(--cx);bottom:6px;transform:translateX(-50%);white-space:nowrap;padding:0;background:none;color:#fff;text-shadow:0 1px 2px #000c,0 0 5px #0007;pointer-events:none}
-[data-mode=wide] #feed{position:absolute;left:var(--cx);bottom:28px;transform:translateX(-50%);width:min(540px,calc(100% - var(--rail) - var(--pw) - 28px));margin:0}
-[data-mode=wide] #gear{left:calc(var(--rail) + 14px);top:calc(var(--top) + 4px)}
-[data-mode=wide] #veil{background:none;pointer-events:none;align-items:stretch;justify-content:flex-end;padding:calc(var(--sat) + 10px) calc(var(--sar) + 10px) 10px 0;animation:none}
-[data-mode=wide] #panel{pointer-events:auto;width:calc(var(--pw) - 12px);max-width:none;max-height:none;height:100%;border-radius:26px;box-shadow:0 10px 30px #03202580,inset 0 2px 0 #fff;animation:slip .25s cubic-bezier(.2,.8,.2,1)}@keyframes slip{from{transform:translateX(30%);opacity:0}}
-[data-mode=wide] #panel .body{scrollbar-width:thin;scrollbar-color:#cdbb92 #0000}
-[data-mode=wide] #toast{left:var(--cx)}[data-mode=wide].feeding #toast{top:38%;bottom:auto;transform:translate(-50%,-50%)}
-[data-mode=wide] #intro .mark{left:var(--cx);width:min(calc(var(--ring)*.9),440px)}[data-mode=wide].low #intro .mark{top:30%;width:300px}[data-mode=wide].low #intro .cta{min-height:50px}[data-mode=wide].low #intro{padding-bottom:8px}
-[data-mode=wide] .moves{max-width:620px}
-/* 鼠标 */
-@media(hover:hover){
-.buy:hover:not(:disabled),.cta:hover:not(:disabled),.main:hover,.key.go:hover,.moves button:hover{filter:brightness(1.07)}.soft:hover,.plain:hover,.more:hover,.x:hover,.tabs button:hover:not([aria-selected=true]),.seg button:hover:not([aria-checked=true]),.qty button:hover:not(:disabled),.pick button:hover:not([aria-checked=true]){filter:brightness(.96)}
-.round.glass:hover{filter:brightness(1.25)}[data-mode=wide] #side button:hover:not(.on),[data-mode=wide] #dock .key:not(.go):hover:not(.on){background:#17756a1c}
-:not([data-mode=wide])>#side button:hover i,:not([data-mode=wide])>#foot .key:hover i{filter:brightness(1.06)}.row.tap:hover,.team button:hover{box-shadow:0 0 0 2px var(--jade-3),0 2px 6px #6b562014}}
+/* 头像外的升级进度圈和等级小牌 */
+#me{overflow:visible}#me>.ring{position:absolute;inset:-5px;width:auto;height:auto;fill:none;transform:rotate(-90deg);pointer-events:none}#me .ring circle{fill:none;stroke:#062c30b0;stroke-width:4}#me .ring circle+circle{stroke:#ffc845;stroke-linecap:round;transition:stroke-dasharray .6s}#me .ring circle+circle[stroke-dasharray^="0 "]{stroke:none}
+#me>.lvtag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);min-width:36px;padding:0 6px;border-radius:9px;background:linear-gradient(180deg,#ffe09a,#f3b238);color:#4e2b02;font:700 12px/17px var(--ui);white-space:nowrap;text-align:center;box-shadow:0 0 0 1.5px #0a3a3d,0 2px 4px #0006;font-variant-numeric:tabular-nums}
+#me>b{margin-top:-7px}#hud .bar{gap:9px}#hud{padding-right:calc(var(--sar) + 14px)}#stats{margin-top:8px}
+#me.rise>.lvtag{animation:rise2 .5s 4}#me.rise>.ring{animation:glow .5s 4}@keyframes rise2{50%{transform:translateX(-50%) scale(1.3);background:#fff}}@keyframes glow{50%{filter:drop-shadow(0 0 6px #ffe08a) brightness(1.4)}}
+.who+.lv{margin-bottom:12px}
 </style></head><body>
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
@@ -420,6 +386,8 @@ const RULES={
   rareOdds:[.45,.32,.16,.07],
   // 塘主等级：at 是卖鱼总收入，到了就能买这些鱼。只管买，不管养、卖和斗
   levels:[{at:0,fish:['kohaku','ogon','guppy','betta']},{at:150,fish:['showa','angelfish','ranchu','catfish']},{at:1500,fish:['tancho','tiger','discus']},{at:6000,fish:['arowana','butterfly-koi']},{at:25000,fish:['red-arowana']},{at:100000,fish:['stingray']}],
+  // 七级起没有上限，也没有新鱼：七级比六级多 step，往后每级再多 more；升一级送 gift 币，每高一级多送 extra
+  beyond:{step:20000,more:500,gift:600,extra:20},
   grades:[ // odds 出现机会；mul 卖价倍数，良品大约刚好回本；fight 斗鱼时出招力道和体力加多少
     {name:'良品',odds:.60,mul:1,fight:0},{name:'优品',odds:.27,mul:1.5,fight:.08},{name:'精品',odds:.10,mul:2.2,fight:.16},{name:'极品',odds:.03,mul:4,fight:.30}],
   // price 一包的价钱；grow 每份长多少（日常是 1）；ate/left 吃掉和剩下时弄脏水的倍数；quick 消化快几倍；soft 病鱼也肯吃
@@ -527,6 +495,7 @@ function load(){
   }
   d.deco=Object.fromEntries(RULES.decor.filter(x=>[-1,0,1].includes(old.deco?.[x.id])).map(x=>[x.id,d.other||old.deco[x.id]<0?old.deco[x.id]:0])) // 摆在第几个池子，-1 是收着
   if(!Object.keys(d.deco).length)delete d.deco
+  if(num(old.top,0,0,1e7)>=1)d.top=num(old.top,0,0,1e7)|0
   d.dex=readDex(d,old.dex);return d
 }
 // 两个池子一起养：s 里放正在看的那一池，另一池收在 s.other；side 记着正在看第几个
@@ -672,14 +641,23 @@ function suffer(ms,again){
   return out
 }
 // 塘主等级。养过的鱼种不会锁
-const LEVELS=RULES.levels,levelAt=x=>LEVELS.findLastIndex(l=>x>=l.at),myLevel=()=>levelAt(s.earned),levelOf=i=>LEVELS.findIndex(l=>l.fish.includes(KINDS[i].id)),LV=n=>'一二三四五六'[n]+'级'
+const LEVELS=RULES.levels,TOP=LEVELS.length-1,BEY=RULES.beyond // 等级从 0 数起，显示时加一
+const levelFrom=n=>n<=TOP?LEVELS[n].at:LEVELS[TOP].at+BEY.step*(n-TOP)+BEY.more/2*(n-TOP)*(n-TOP-1) // 到这一级要多少卖鱼总收入
+function levelAt(x){
+  if(x<LEVELS[TOP].at)return LEVELS.findLastIndex(l=>x>=l.at)
+  const b=BEY.step-BEY.more/2;let n=TOP+floor((Math.sqrt(b*b+2*BEY.more*(x-LEVELS[TOP].at))-b)/BEY.more);while(levelFrom(n+1)<=x)n++;while(levelFrom(n)>x)n--;return n
+}
+const giftOf=n=>n>TOP?BEY.gift+BEY.extra*(n-TOP-1):0,myLevel=()=>levelAt(s.earned),levelOf=i=>LEVELS.findIndex(l=>l.fish.includes(KINDS[i].id)),LV=n=>n+1+' 级'
 const isOpen=i=>levelOf(i)<=myLevel()||s.dex[i]>0||!!s.book.by[i]||everyFish().some(f=>f.type==i)
 function dose(c){let ok=0,all=0;for(const f of s.fish)if(ill(f)){all++;if(random()<c.cure){f.sick=0;f.h=max(f.h,c.to);ok++}}return{ok,all}}
 function sell(f){ // 从池里拿走并记账，返回成交
   const a=appraise(f),b=s.book,was=myLevel(),shut=KINDS.map((_,i)=>!isOpen(i)),k=b.by[f.type]??={n:0,coins:0,cost:0}
   s.fish.splice(s.fish.indexOf(f),1);count('sell');s.money+=a.total;s.sold++;s.earned+=a.total;b.sale+=a.total;k.n++;k.coins+=a.total;k.cost+=round(f.cost||0);flood(f.type)
   s.log=[...s.log,{t:now(),fish:kind(f).name+a.grade.name,g:round(a.g),coins:a.total}].slice(-5);note('sale',`卖出${kind(f).name}${a.grade.name}，得 ${a.total} 币`)
-  if(myLevel()>was){a.level=myLevel();a.fresh=KINDS.filter((_,i)=>shut[i]&&isOpen(i)).map(k=>k.name);note('level',`升到${LV(a.level)}塘主${a.fresh.length?'，小铺开了'+a.fresh.join('、'):''}`)}
+  const now=myLevel();if(now>was){ // s.top 记着送过币的最高一级，每级只送一次
+    a.level=now;a.fresh=KINDS.filter((_,i)=>shut[i]&&isOpen(i)).map(k=>k.name);a.gift=0;for(let n=max(was,s.top||0)+1;n<=now;n++)a.gift+=giftOf(n)
+    if(a.gift)reward(a.gift);if(now>TOP)s.top=max(s.top||0,now);note('level',`升到 ${LV(now)}塘主${a.fresh.length?'，小铺开了'+a.fresh.join('、'):a.gift?`，送 ${a.gift} 币`:''}`)
+  }
   return a
 }
 /* 斗鱼：算法和画面分开，stepBout 只管数值 */
@@ -748,6 +726,7 @@ function count(k){newDay();s.daily.n[k]++}
 function claim(id){newDay();if(!canClaim(id))return 0;const n=worthOf(id);s.daily.got.push(id);reward(n);note('gift',`领了${id=='all'?'今天全部做完的奖励':id=='rescue'?'救急的币':'「'+DR.list.find(j=>j.id==id).name+'」'}，${n} 币`);return n}
 // 换用另一份存档：今天在原来那份领过的不能再领，币直接补进这一份；次数取多的那边
 function carryDaily(was){
+  if(was?.top>(s.top||0)&&was.book?.since==s.book.since)s.top=was.top // 同一池鱼的旧档读回来，送过的级不再送
   newDay();const a=was?.daily,b=s.daily;if(!a||a.day!=b.day)return
   for(const id of a.got)if(!b.got.includes(id)){b.got.push(id);if(id!='rescue')reward(worthOf(id))}
   b.on=max(a.on,b.on);b.ad=max(a.ad,b.ad);for(const k in b.n)b.n[k]=max(a.n[k],b.n[k])
@@ -794,7 +773,7 @@ let toastTimer
 function toast(html,ms=2000){const t=$('toast');t.hidden=true;void t.offsetWidth;t.innerHTML=html;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,ms)}
 function render(){
   const n=s.fish.length,health=n?round(sum(s.fish,f=>f.h)/n):0,sick=s.fish.filter(ill).length,hungry=s.fish.filter(f=>hunger(f)>.5).length,u=used(),cap=capacity()
-  $('coins').textContent=n0(s.money)
+  $('coins').textContent=n0(s.money);paintMe()
   const bar=v=>`<span class="meter"><i style="width:${v}%"></i></span>`
   const cell=(name,v,p,bad)=>`<div class="${bad?'bad':''}"><span>${name}</span><b>${v}</b>${p==null?'':bar(p)}</div>`
   if(!LOOK)$('stats').innerHTML=`<div class="${s.water<RULES.dirty?'bad':''}">水质<b>${round(s.water)}%</b>${bar(s.water)}</div>
@@ -915,14 +894,14 @@ function changeWater(){
 const tabs=(list,now)=>`<div class="tabs" role="tablist">${list.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k==now}">${n}</button>`).join('')}</div>`
 const item=(id,name,say,extra,btn)=>`<div class="item">${itemPic(id)}<div class="info"><b>${name}</b><br>${say}${extra?`<br><i>${extra}</i>`:''}</div>${btn}</div>`
 function buyFish(i){
-  const K=KINDS[i];if(!isOpen(i))return toast(`${K.name}要${LV(levelOf(i))}塘主才能买`);if(used()+K.room>capacity())return toast('池子放不下了，可以扩建或换个池子');if(!pay(K.price,'fry'))return
+  const K=KINDS[i];if(!isOpen(i))return toast(`${K.name}要 ${LV(levelOf(i))}塘主才能买`);if(used()+K.room>capacity())return toast('池子放不下了，可以扩建或换个池子');if(!pay(K.price,'fry'))return
   const f=makeFish(i,K.from,100,K.price),m=middle(),isLit=s.dex[i]>>f.grade&1;s.fish.push(f);count('buy');poses.push(newPose(m.x,m.y));ripple(m.x,m.y,60);note('fish',`带回一尾${K.name}，${RULES.grades[f.grade].name}`)
   save();render();holdTaps();panel?.name=='mix'?goBack():drawPanel();sfx.plop();toast(`${K.full}入池<br>${s.money<RULES.foods[0].price&&sum(s.stock,x=>x)<8?'<small>饲料快没了，记得留点币买</small><br>':''}${tag(f.grade)}${isLit?'':`<br><small>${s.dex[i]==15?K.name+'四种品相集齐了，你是'+K.name+'大师':'图鉴新点亮一格'}</small>`}`,isLit?2600:3200)
 }
-const toNext=n=>n0(Math.max(0,LEVELS[n].at-s.earned))
+const toNext=n=>n0(max(0,levelFrom(n)-s.earned)),climb=()=>{const n=myLevel(),a=levelFrom(n);return(s.earned-a)/(levelFrom(n+1)-a)}
 function levelBar(){ // 现在几级、离下一级多远
-  const n=myLevel(),b=LEVELS[n+1],a=LEVELS[n]
-  return`<div class="rank dexrank lv"><div><b>${LV(n)}塘主</b><span class="many">${b?`${n0(s.earned)} / ${n0(b.at)}`:n0(s.earned)}</span></div><span class="grow"><i style="width:${b?(s.earned-a.at)/(b.at-a.at)*100:100}%"></i></span><small>${b?`再卖 ${toNext(n+1)} 币的鱼升${LV(n+1)}，小铺多开${b.fish.map(x=>KINDS.find(k=>k.id==x).name).join('、')}`:'最高一级，鱼种全开了'}</small></div>`
+  const n=myLevel(),b=LEVELS[n+1]
+  return`<div class="rank dexrank lv"><div><b>${LV(n)}塘主</b><span class="many">${n0(s.earned)} / ${n0(levelFrom(n+1))}</span></div><span class="grow"><i style="width:${climb()*100}%"></i></span><small>再卖 ${toNext(n+1)} 币的鱼升 ${LV(n+1)}，${b?`小铺多开${b.fish.map(x=>KINDS.find(k=>k.id==x).name).join('、')}`:`送你 ${n0(giftOf(n+1))} 币`}</small></div>`
 }
 function shelf(rare){
   const card=(k,i)=>{if(!isOpen(i))return`<div class="card shut">${pic(i)}<div class="line"><strong>${k.name}</strong><small>${n0(k.price)} 币</small></div><small class="say">卖鱼收入还差 ${toNext(levelOf(i))} 币</small><span class="lock">${LV(levelOf(i))}塘主开放</span></div>`
@@ -1103,7 +1082,7 @@ let panel=null,lastFocus=null,cameFrom=null
 function openPanel(name,args={},y=0){
   if(!panel)lastFocus=document.activeElement
   else if(PANELS[name].back==panel.name)cameFrom={name:panel.name,y:$('panel').querySelector('.body').scrollTop}
-  closeFeed();const was=paged();panel={name,args};$('veil').hidden=false;if(MODE=='wide'&&!was)relayout();drawPanel(true,y);$('panel').focus({preventScroll:true});emit('open-'+name)
+  closeFeed();panel={name,args};$('veil').hidden=false;drawPanel(true,y);$('panel').focus({preventScroll:true});emit('open-'+name)
 }
 function goBack(){const b=PANELS[panel.name].back;openPanel(b,{},cameFrom?.name==b?cameFrom.y:0)} // 回到上一页刚才看的位置
 // 买卖完页面不关，半秒内的连点不算数。same：只挡同一个按钮，页面会变样的就全挡
@@ -1114,12 +1093,11 @@ $('panel').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||'x'in b.dataset||'back'in b.dataset)return
   if(performance.now()<hold.till&&(hold.key==null||hold.key==tapKey(b))){e.stopPropagation();e.preventDefault()}else lastTap=tapKey(b)
 },true)
-const lightUp=()=>document.querySelectorAll('#side [data-open],#dock [data-open]').forEach(b=>b.classList.toggle('on',panel?.name==b.dataset.open)) // 宽屏：开着哪一页，左边那个按钮就亮着
 function drawPanel(fresh,top=0){
   const p=PANELS[panel.name],el=$('panel'),y=fresh?top:el.querySelector('.body')?.scrollTop||0
   const on=!fresh&&el.contains(document.activeElement)&&document.activeElement!=el?tapKey(document.activeElement):'',pics={}
   if(!fresh)el.querySelectorAll('img').forEach(m=>(pics[m.outerHTML]??=[]).push(m))
-  el.setAttribute('aria-label',p.title);el.setAttribute('aria-modal',MODE!='wide');lightUp()
+  el.setAttribute('aria-label',p.title)
   const html=p.html(panel.args)
   el.innerHTML=`<div class="top">${p.back?`<button class="x" style="margin:-4px 0 -4px -6px" data-back aria-label="返回">${ICON.back}</button>`:''}<h2>${p.title}</h2><span class="purse"><i>${ICON.coin}</i><b>${n0(s.money)}</b></span><button class="x" data-x aria-label="关闭">${ICON.close}</button></div><div class="body">${/^(shop|fish|care|sell|arena)$/.test(panel.name)&&!(panel.name=='fish'&&ui.list=='dex')?poolTabs():''}${html}</div>`
   el.querySelectorAll('img').forEach(m=>{const o=pics[m.outerHTML]?.pop();if(o)m.replaceWith(o)}) // 沿用已经显示的图，重画时不闪
@@ -1129,19 +1107,19 @@ function drawPanel(fresh,top=0){
   el.querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>{if(+b.dataset.pool==(s.side||0))return;holdTaps();switchPool(true);drawPanel(true)})
   p.bind?.(el.querySelector('.body'),panel.args);el.querySelector('.body').scrollTop=y
 }
-function closePanel(){if(!panel)return;const n=panel.name;panel=null;lightUp();if(n=='choose'&&!C.chose){C.later=true;if(C.ask||C.move)setTimeout(render)};$('veil').hidden=true;if(MODE=='wide'&&live)relayout();lastFocus?.focus?.({preventScroll:true});emit('close-'+n)}
+function closePanel(){if(!panel)return;const n=panel.name;panel=null;if(n=='choose'&&!C.chose){C.later=true;if(C.ask||C.move)setTimeout(render)};$('veil').hidden=true;lastFocus?.focus?.({preventScroll:true});emit('close-'+n)}
 $('veil').onclick=e=>{if(e.target==$('veil'))closePanel()}
 addEventListener('keydown',e=>{
   if(e.key=='Escape'&&!bout)panel?closePanel():closeFeed()
   if(e.key=='Enter'&&e.repeat&&panel)e.preventDefault() // 按住回车不连着买
-  if(e.key=='Tab'&&panel&&MODE!='wide'){const b=[...$('panel').querySelectorAll('button:not(:disabled)')],i=b.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}}
+  if(e.key=='Tab'&&panel){const b=[...$('panel').querySelectorAll('button:not(:disabled)')],i=b.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==b.length-1){e.preventDefault();b[e.shiftKey?b.length-1:0].focus()}}
 })
 function pay(n,k){if(s.money<n){toast(`还差 ${n0(n-s.money)} 币${waitingJobs().length||canClaim('rescue')?'，「任务」里有奖励可以领':'，做「任务」能领一些'}`,2600);sfx.no();return false}spend(k,n);return true}
 function sellFish({fish,total}){
   const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return goBack()
   if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
   const a=sell(fish),[p]=poses.splice(i,1);if(p)ripple(p.x,p.y,70)
-  save();render();holdTaps();goBack();rollNews(true);const win=fish.cost==null?null:a.total-round(fish.cost);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币${win==null?'':`<br><small>扣掉买和喂的，${win?(win>0?'赚 ':'亏 ')+n0(Math.abs(win))+' 币':'刚好回本'}</small>`}${a.level?`<span class="grade"><b>升到${LV(a.level)}塘主</b>${a.fresh.length?`小铺开了${a.fresh.join('、')}`:'鱼种你都养过了'}</span>`:''}`,a.level?5200:2600);if(a.level)setTimeout(()=>sfx.coin(),420);emit('sold')
+  save();render();holdTaps();goBack();rollNews(true);const win=fish.cost==null?null:a.total-round(fish.cost);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币${win==null?'':`<br><small>扣掉买和喂的，${win?(win>0?'赚 ':'亏 ')+n0(Math.abs(win))+' 币':'刚好回本'}</small>`}${a.level?`<span class="grade"><b>恭喜，升到 ${LV(a.level)}</b>${a.fresh.length?`小铺开了${a.fresh.join('、')}`:a.gift?`送你 ${n0(a.gift)} 币`:''}</span>`:''}`,a.level?5200:2600);if(a.level){setTimeout(()=>sfx.coin(),420);const b=$('me');b.classList.remove('rise');void b.offsetWidth;b.classList.add('rise')};emit('sold')
 }
 
 /* ───────── 斗鱼对战画面 ───────── */
@@ -1211,10 +1189,10 @@ const LESSON=[
   {el:()=>$('feed'),say:()=>'撒之前先看最下面一行：会吃掉多少、剩多少。'+(starving()?'剩下 0 份就放心撒。':'鱼饱着时会剩，等饿了再撒。'),until:'fed',next:()=>starving()?'':'下一步',before:()=>{openFeed();fitFeed();render()}},
   {el:()=>$('kCare'),say:'喂过的水会慢慢变浑，太浑鱼会生病，病太久不治会死。点「养护」。',until:'open-care',before:closeFeed,wait:3200},
   {el:()=>document.querySelector('[data-water]'),say:'点这里换水，池子就清了。鱼药、增氧机和躲避屋也在这一页。',until:'watered'},
-  {el:()=>$('kSell'),say:()=>`鱼养到起收体重就能卖。点${MODE=='wide'?'左':'右'}边的「卖鱼」看看现在的鱼价。`,until:'open-sell',wait:1300,before:closePanel},
+  {el:()=>$('kSell'),say:'鱼养到起收体重就能卖。点右边的「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1300,before:closePanel},
   {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'良品多半刚好回本，优品以上才明显赚。行情每 3 分钟变，同一种连着卖会跌价。鱼标了「养够了」，就等好行情卖。这里先看看，不会真的卖。',next:'下一步'},
   {el:()=>$('kShop'),say:'小铺有新鱼和饲料。有些鱼合不来，买之前看卡片上的红字提醒。',next:'下一步',before:closePanel},
-  {el:()=>ROUND?document.querySelector('#side [data-open=fish]'):$('side'),also:()=>ROUND?document.querySelector('#side [data-open=pond]'):$('side'),say:()=>MODE=='wide'?'左边还有鱼塘、鱼只和记录：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去斗鱼场。「任务」每天有币领。':(ROUND?'左边是鱼塘和鱼只，右上角是记录':'右边还有鱼塘、鱼只和记录')+'：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。左上角的「任务」每天有币领。',next:'学会了'}
+  {el:()=>ROUND?document.querySelector('#side [data-open=fish]'):$('side'),also:()=>ROUND?document.querySelector('#side [data-open=pond]'):$('side'),say:(ROUND?'左边是鱼塘和鱼只，右上角是记录':'右边还有鱼塘、鱼只和记录')+'：换池子扩建、看每尾鱼、查赚了多少。直接点池里的鱼，也能看资料、取名字。养大的斗鱼和虎鱼，还能去左下角的斗鱼场。左上角的「任务」每天有币领。',next:'学会了'}
 ]
 const starving=()=>s.fish.some(f=>hunger(f)>.5),FROM={1:1,3:2,5:4} // 从中间接着学时，退回到能操作的那一步
 let lesson=-1,coachTimer
@@ -1226,10 +1204,9 @@ function teach(i=0){
     if(lesson!=i)return;lesson=-2;L.before?.();lesson=i;const c=$('coach');c.hidden=$('ring').hidden=false
     c.innerHTML=`<small>${i+1} / ${LESSON.length}</small><p>${said(L.say)}</p><div class="acts">${i<LESSON.length-1?'<button data-skip>跳过教学</button>':''}${said(L.next)?`<button class="main" data-next>${said(L.next)}</button>`:''}</div>`
     c.querySelector('[data-skip]')?.addEventListener('click',endLesson);c.querySelector('[data-next]')?.addEventListener('click',()=>teach(i+1))
-    const place=()=>{const e=L.el();if(!e)return;const at=x=>{const r=x.getBoundingClientRect();return{left:r.left/Z,top:r.top/Z,bottom:r.bottom/Z,right:r.right/Z,width:r.width/Z}},r=at(e),a=L.also&&at(L.also()),t=a?min(a.top,r.top):r.top,z=$('ring').style,m=5
+    const place=()=>{const e=L.el();if(!e)return;const r=e.getBoundingClientRect(),a=L.also?.().getBoundingClientRect(),t=a?min(a.top,r.top):r.top,z=$('ring').style,m=5
       z.left=r.left-m+'px';z.top=t-m+'px';z.width=r.width+m*2+'px';z.height=r.bottom-t+m*2+'px'
-      const h=c.offsetHeight,w=c.offsetWidth,by=MODE=='wide'&&r.width<W*.45&&e!=$('feed')
-      c.style.left=by?(r.left+r.width/2<W/2?r.right+20:r.left-20-w)+w/2+'px':MODE=='wide'?'var(--cx)':'';c.style.top=(by?clamp((t+r.bottom-h)/2,10,H-h-10):t-h-18>8?t-h-18:min(r.bottom+18,H-h-8))+'px'}
+      const h=c.offsetHeight;c.style.top=(t-h-18>8?t-h-18:min(r.bottom+18,innerHeight-h-8))+'px'}
     place();coachTimer=setInterval(place,120)
   }
   L.wait?setTimeout(show,L.wait):show()
@@ -1245,7 +1222,7 @@ function emit(name){
 function pauseLesson(i){
   clearInterval(coachTimer);$('ring').hidden=true;lesson=-3;const c=$('coach');c.hidden=false
   c.innerHTML='<p>先不学了？</p><div class="acts"><button data-stop>不学了</button><button class="main" data-on>接着学</button></div>'
-  c.style.left='';c.style.top=max(8,H-c.offsetHeight-190)+'px'
+  c.style.top=max(8,innerHeight-c.offsetHeight-190)+'px'
   c.querySelector('[data-stop]').onclick=endLesson;c.querySelector('[data-on]').onclick=()=>{lesson=-2;closePanel();closeFeed();teach(FROM[i]??i)}
 }
 
@@ -1282,24 +1259,10 @@ addEventListener('pointerup',()=>{if(ac&&soundOn&&ac.state!='running')ac.resume(
 
 /* ───────── 池子画面 ───────── */
 const c=$('pond'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
-let W=1,H=1,D=2,Z=1,MODE='phone',box=null,back,poses=[],pellets=[],rings=[],bubbles=[],view={top:0,bottom:1},area=null,rinse=0,intro=true,lite=false,slow=0
+let W=1,H=1,D=2,back,poses=[],pellets=[],rings=[],bubbles=[],view={top:0,bottom:1},area=null,rinse=0,intro=true,lite=false,slow=0
 const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{const i=new Image;i.src=src;return i})
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
-// 三种排法。phone 手机；tall iPad 直放，手机的排法整个放大；wide 横放和电脑，池子转横，按钮在左，页面开在右。Z 是放大几倍，里面的坐标都是放大前的
-const paged=()=>MODE=='wide'&&!!panel
-function shape(){
-  const w=innerWidth,h=innerHeight,e=$('app');MODE=w>=640&&w/h>1.12?'wide':w>=700?'tall':'phone'
-  Z=MODE=='wide'?clamp(min(w/1180,h/800),.92,1.8):MODE=='tall'?clamp(min(w/600,h/850),1,1.8):1;W=w/Z;H=h/Z
-  e.dataset.mode=MODE;e.classList.toggle('low',MODE=='wide'&&H<660);e.classList.toggle('paged',paged())
-  for(const[k,v]of Object.entries(Z==1?{right:'',bottom:'',width:'',height:'',transform:'',transformOrigin:''}:{right:'auto',bottom:'auto',width:W+'px',height:H+'px',transform:`scale(${Z})`,transformOrigin:'0 0'}))e.style[k]=v
-  if(MODE!='wide')return box=null
-  const rail=H<660?168:104,pw=paged()?min(430,W*.42)+12:0,room=W-rail-pw,css=document.documentElement.style;css.setProperty('--rail',rail+'px');css.setProperty('--pw',pw+'px')
-  e.classList.toggle('r1',room<800);e.classList.toggle('r2',room<610);e.classList.toggle('r3',room<440)
-  box=intro?{l:20,r:W-20,t:H<620?22:44,b:H<620?H-24:H-236}:{l:rail+16,r:W-pw-16,t:66,b:ui.feedOpen?$('feed').offsetTop-14:H-44}
-  if(box.b-box.t<120)box.t=box.b-120
-}
 function measure(){ // 池子能用的上下范围
-  if(box){view={top:box.t,bottom:box.b};return}
   const y=e=>$('foot').offsetTop+$(e).offsetTop // offset 不受开场滑入动画影响
   view=intro?{top:max(56,H*.07),bottom:H-max(238,H*.25)}:!LOOK?{top:$('hud').offsetHeight+2,bottom:y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?24:20)}:{top:$('hud').offsetHeight+(ROUND?4:6),bottom:y(ui.feedOpen?'feed':'dock')-(LOOK=='b'&&ui.feedOpen?8:38)}
   if(view.bottom-view.top<150)view.top=view.bottom-150
@@ -1307,37 +1270,32 @@ function measure(){ // 池子能用的上下范围
 // 池子图：assets/ponds 里一张整图、一张水面遮罩。WATER 是量好的水面：中心，和 48 个方向上水边离中心多远（占图宽的比例）
 const RING={w:.645,top:.128,bottom:.868},pondImg=PONDS.map(()=>null)
 function pondPicture(i){
-  let id=PONDS[i].id;if(!hasPic('ponds',id))return null
-  if(MODE=='wide'&&hasPic('ponds',id+'-wide'))id+='-wide' // 有石灯笼的那张，横放另有一张灯是正的
-  if(pondImg[i]&&pondImg[i].id!=id)pondImg[i]=null
-  if(!pondImg[i]){const a=new Image,m=new Image,o=pondImg[i]={a,m,id,ok:false};a.src=`assets/ponds/${id}.webp`;m.src=`assets/ponds/${id}-mask.webp`
-    Promise.all([a.decode(),m.decode()]).then(()=>{o.ok=true;if(s.pond==i&&pondImg[i]==o)relayout()}).catch(()=>{setTimeout(()=>{if(pondImg[i]==o)pondImg[i]=null;if(s.pond==i)pondPicture(i)},15000)})}
+  const id=PONDS[i].id;if(!hasPic('ponds',id))return null
+  if(!pondImg[i]){const a=new Image,m=new Image,o=pondImg[i]={a,m,ok:false};a.src=`assets/ponds/${id}.webp`;m.src=`assets/ponds/${id}-mask.webp`
+    Promise.all([a.decode(),m.decode()]).then(()=>{o.ok=true;if(s.pond==i)relayout()}).catch(()=>{setTimeout(()=>{if(pondImg[i]==o)pondImg[i]=null;if(s.pond==i)pondPicture(i)},15000)})}
   return pondImg[i].ok?pondImg[i]:null
 }
 const FLAT=['#2f9d83','#0e5a86','#2aa88f','#1b9a68','#19c3cf'] // 图还没读到时的水色
 function resize(){
-  shape();const px=innerWidth*innerHeight,flip=MODE=='wide';D=lite?1:min(2,max(1.5,devicePixelRatio||1));if(px>1.1e6)D=min(D,1.5);if(px>2.4e6)D=min(D,1.2);D*=Z
+  W=innerWidth;H=innerHeight;D=lite?1:min(2,max(1.5,devicePixelRatio||1));if(W*H>1.1e6)D=min(D,1.5)
   c.width=round(W*D);c.height=round(H*D);measure()
   if(!back){back=document.createElement('canvas');back.top=document.createElement('canvas');back.cut=document.createElement('canvas')}
   const top=back.top;for(const k of[back,top,back.cut]){k.width=c.width;k.height=c.height}
   const b=back.getContext('2d'),q=top.getContext('2d');b.scale(D,D);q.scale(D,D)
   // 整圈石头放进上下控件之间；右边留出侧边按钮
-  const pp=pondPicture(s.pond),w0=WATER[PONDS[s.pond].id],side=intro||ROUND?0:LOOK?52:44,long=1536*(RING.bottom-RING.top),mid=(RING.top+RING.bottom)/2
-  const k=flip?min((box.b-box.t)/(1024*RING.w),(box.r-box.l)/long):min((view.bottom-view.top)/long,(W-side-(ROUND?22:8))/(1024*RING.w)),w=1024*k,h=1536*k
-  const cx=flip?(box.l+box.r)/2:min(W/2,(W-side)/2+max(0,(W-side-w*RING.w)/2-6)),x=flip?cx-h*mid:cx-w/2,y=flip?(box.t+box.b)/2-w/2:(view.top+view.bottom)/2-h*mid
-  // 横放是把直的图沿对角线翻过去：左上来的光还是左上来
-  area=flip?{cx:x+h*w0.cy,cy:y+w*w0.cx,r:w0.r.map((_,j)=>w0.r[(60-j)%48]),w,flip}:{cx:x+w*w0.cx,cy:y+h*w0.cy,r:w0.r,w,flip};area.rx=(area.r[0]+area.r[24])/2*w;area.ry=(area.r[12]+area.r[36])/2*w
-  const lay=(q,f)=>{q.save();q.transform(...flip?[0,1,1,0]:[1,0,0,1],x,y);f(q);q.restore()}
-  const css=document.documentElement.style;css.setProperty('--cy',area.cy+'px');css.setProperty('--cx',area.cx+'px');css.setProperty('--ring',w*RING.w+'px');css.setProperty('--right',(W<620?W-(LOOK=='a'?8:6):min(W-6,cx+w*RING.w/2+58))+'px');css.setProperty('--top',view.top+'px');css.setProperty('--low',H-view.bottom+'px')
+  const pp=pondPicture(s.pond),w0=WATER[PONDS[s.pond].id],side=intro||ROUND?0:LOOK?52:44,k=min((view.bottom-view.top)/(1536*(RING.bottom-RING.top)),(W-side-(ROUND?22:8))/(1024*RING.w)),w=1024*k,h=1536*k
+  const cx=min(W/2,(W-side)/2+max(0,(W-side-w*RING.w)/2-6)),x=cx-w/2,y=(view.top+view.bottom)/2-h*(RING.top+RING.bottom)/2
+  area={cx:x+w*w0.cx,cy:y+h*w0.cy,r:w0.r,w};area.rx=(w0.r[0]+w0.r[24])/2*w;area.ry=(w0.r[12]+w0.r[36])/2*w
+  const css=document.documentElement.style;css.setProperty('--cy',area.cy+'px');css.setProperty('--ring',w*RING.w+'px');css.setProperty('--right',(W<620?W-(LOOK=='a'?8:6):min(W-6,cx+w*RING.w/2+58))+'px');css.setProperty('--top',view.top+'px');css.setProperty('--low',H-view.bottom+'px')
   if(pp){
     // 草地：取图角一小块，翻转拼成无缝底纹，再把整张图羽化叠上去
     const n=120,t=document.createElement('canvas');t.width=t.height=n*2;const g=t.getContext('2d');for(const[a,e]of[[0,0],[1,0],[0,1],[1,1]]){g.save();g.translate(a*n*2,e*n*2);g.scale(a?-1:1,e?-1:1);g.drawImage(pp.a,20,1390,n,n,0,0,n,n);g.restore()}
-    const p=b.createPattern(t,'repeat');p.setTransform(new DOMMatrix(flip?[0,k,k,0,0,0]:[k,0,0,k,0,0]));b.fillStyle=back.grass=p;b.fillRect(0,0,W,H)
+    const p=b.createPattern(t,'repeat');p.setTransform(new DOMMatrix().scale(k));b.fillStyle=p;b.fillRect(0,0,W,H)
     const e=pp.soft||document.createElement('canvas');if(!pp.soft){for(const o of pondImg)if(o)o.soft=null;pp.soft=e;e.width=1024;e.height=1536;const f=e.getContext('2d');f.drawImage(pp.a,0,0,1024,1536);f.globalCompositeOperation='destination-in'
     for(const[x1,y1]of[[1024,0],[0,1536]]){const l=f.createLinearGradient(0,0,x1,y1),m=x1?.08:.06;l.addColorStop(0,'#0000');l.addColorStop(m,'#000');l.addColorStop(1-m,'#000');l.addColorStop(1,'#0000');f.fillStyle=l;f.fillRect(0,0,1024,1536)}}
-    lay(b,q=>q.drawImage(e,0,0,w,h));const v=b.createRadialGradient(area.cx,area.cy,max(area.rx,area.ry),area.cx,area.cy,hypot(W,H)*.62);v.addColorStop(0,'#0a2a1000');v.addColorStop(1,'#0a2a1070');b.fillStyle=v;b.fillRect(0,0,W,H)
+    b.drawImage(e,x,y,w,h);const v=b.createRadialGradient(area.cx,area.cy,area.ry,area.cx,area.cy,hypot(W,H)*.62);v.addColorStop(0,'#0a2a1000');v.addColorStop(1,'#0a2a1070');b.fillStyle=v;b.fillRect(0,0,W,H)
     // 上层：除了水面以外都盖在鱼上面
-    q.drawImage(back,0,0,W,H);const z=back.cut,u=z.getContext('2d');u.scale(D,D);u.fillStyle='#000';u.fillRect(0,0,W,H);lay(u,q=>{q.clearRect(4,4,w-8,h-8);q.drawImage(pp.m,0,0,w,h)});q.globalCompositeOperation='destination-in';q.drawImage(z,0,0,W,H)
+    q.drawImage(back,0,0,W,H);const z=back.cut,u=z.getContext('2d');u.scale(D,D);u.fillStyle='#000';u.fillRect(0,0,W,H);u.clearRect(x+4,y+4,w-8,h-8);u.drawImage(pp.m,x,y,w,h);q.globalCompositeOperation='destination-in';q.drawImage(z,0,0,W,H)
   }else{
     const path=(x,m)=>{x.beginPath();for(let j=0;j<=96;j++){const a=j/96*tau,r=edge(a)*m;x.lineTo(area.cx+cos(a)*r,area.cy+sin(a)*r)}x.closePath()}
     b.fillStyle='#5f9a1e';b.fillRect(0,0,W,H);path(b,1.12);b.fillStyle='#b9b7a4';b.fill();path(b,1.01);b.fillStyle=FLAT[s.pond];b.fill()
@@ -1349,8 +1307,7 @@ function resize(){
 // 每种池子的位置：lotus、umbrella、bamboo 是方向（度，0 在右、90 在下），bridge 是离中心多低（占图宽的比例），都躲开池边原来的花草和灯
 const SPOT=[{lotus:-68,umbrella:-37,bamboo:190,bridge:.372},{lotus:-68,umbrella:-38,bamboo:204,bridge:.326},{lotus:-70,umbrella:-39,bamboo:190,bridge:.368},{lotus:-70,umbrella:-39,bamboo:188,bridge:.368},{lotus:-68,umbrella:-38,bamboo:190,bridge:.366}]
 const LAY={lotus:[-.088,.15,.5],umbrella:[.034,.155,1.3],bamboo:[.008,.16,.8]} // 离水边多远、多宽、影子多长
-const edge0=a=>edge(area.flip?PI/2-a:a),turned=(x,y)=>area.flip?[y,x]:[x,y] // 直放时的方向和位置，换成现在的
-const decoAt=id=>{const a=SPOT[s.pond][id]/360*tau,d=edge0((a+tau)%tau)+LAY[id][0]*area.w;return[cos(a)*d,sin(a)*d]} // 从池子中心算，直放时的位置
+const decoAt=id=>{const a=SPOT[s.pond][id]/360*tau,d=edge((a+tau)%tau)+LAY[id][0]*area.w;return[cos(a)*d,sin(a)*d]} // 从池子中心算
 const decoImg={}
 function decoPic(id){
   if(!hasPic('decor',id))return null
@@ -1358,17 +1315,17 @@ function decoPic(id){
   return decoImg[id].naturalWidth?decoImg[id]:null
 }
 function span(y){ // 池子在这个高度，左右水边在哪
-  let l=0,r=0;for(let j=0;j<192;j++){const a=j/192*tau,b=(j+1)/192*tau,y0=sin(a)*edge0(a),y1=sin(b)*edge0(b);if((y0-y)*(y1-y)<=0&&y0!=y1){const k=(y-y0)/(y1-y0),x=cos(a)*edge0(a)*(1-k)+cos(b)*edge0(b)*k;l=min(l,x);r=max(r,x)}}return[l,r]
+  let l=0,r=0;for(let j=0;j<192;j++){const a=j/192*tau,b=(j+1)/192*tau,y0=sin(a)*edge(a),y1=sin(b)*edge(b);if((y0-y)*(y1-y)<=0&&y0!=y1){const k=(y-y0)/(y1-y0),x=cos(a)*edge(a)*(1-k)+cos(b)*edge(b)*k;l=min(l,x);r=max(r,x)}}return[l,r]
 }
-function stamp(x,a,cx,cy,w,turn=0,high=1,over){ // 光从左上来，影子往右下
-  const h=w*a.naturalHeight/a.naturalWidth,u=area.w/1000*D;x.save();x.translate(cx,cy);over?x.transform(0,1,1,0,0,0):x.rotate(turn);x.shadowColor='rgba(2,22,26,.42)';x.shadowBlur=10*u*high;x.shadowOffsetX=7*u*high;x.shadowOffsetY=10*u*high;x.drawImage(a,-w/2,-h/2,w,h);x.restore()
+function stamp(x,a,cx,cy,w,turn=0,high=1){ // 光从左上来，影子往右下
+  const h=w*a.naturalHeight/a.naturalWidth,u=area.w/1000*D;x.save();x.translate(cx,cy);x.rotate(turn);x.shadowColor='rgba(2,22,26,.42)';x.shadowBlur=10*u*high;x.shadowOffsetX=7*u*high;x.shadowOffsetY=10*u*high;x.drawImage(a,-w/2,-h/2,w,h);x.restore()
 }
 function decorate(x){
   const at=SPOT[s.pond],w=area.w;let a;x.globalCompositeOperation='source-over'
-  for(const id of['lotus','bamboo','umbrella'])if(placed(id)&&(a=decoPic(id))){const[dx,dy]=turned(...decoAt(id));stamp(x,a,area.cx+dx,area.cy+dy,w*LAY[id][1],0,LAY[id][2])}
-  if(placed('bridge')&&(a=decoPic('bridge'))){const y=at.bridge*w,[l,r]=span(y),[dx,dy]=turned((l+r)/2,y);stamp(x,a,area.cx+dx,area.cy+dy,r-l+w*.085,0,1.5,area.flip)}
+  for(const id of['lotus','bamboo','umbrella'])if(placed(id)&&(a=decoPic(id))){const[dx,dy]=decoAt(id);stamp(x,a,area.cx+dx,area.cy+dy,w*LAY[id][1],0,LAY[id][2])}
+  if(placed('bridge')&&(a=decoPic('bridge'))){const y=at.bridge*w,[l,r]=span(y);stamp(x,a,area.cx+(l+r)/2,area.cy+y,r-l+w*.085,0,1.5)}
 }
-const boatAt=t=>at(...turned(.26*sin(t*.043),-.08+.27*sin(t*.031+1)))
+const boatAt=t=>at(.26*sin(t*.043),-.08+.27*sin(t*.031+1))
 function drawBoat(t){
   if(intro||!placed('boat'))return;const a=decoPic('boat');if(!a)return
   const q=still?0:t,p=boatAt(q);stamp(g,a,p.x,p.y+sin(q*.9)*.8,area.w*.17,-1.05+.42*sin(q*.037)+.02*sin(q*.8),.8)
@@ -1378,10 +1335,10 @@ function drawBoat(t){
 const DUCK={r:.045,v:.024},ducks=[{x:-.09,y:-.12,a:-1.2},{x:.06,y:.05,a:.5}]
 function shoals(t,me){
   const w=area.w,o=['lotus','umbrella','bamboo'].filter(placed).map(id=>{const[x,y]=decoAt(id);return[x/w,y/w,LAY[id][1]/2]})
-  if(placed('boat')){const p=boatAt(t);o.push([...turned((p.x-area.cx)/w,(p.y-area.cy)/w),.088])}
+  if(placed('boat')){const p=boatAt(t);o.push([(p.x-area.cx)/w,(p.y-area.cy)/w,.088])}
   for(const d of ducks)if(d!=me)o.push([d.x,d.y,DUCK.r]);return o
 }
-const shore=(x,y)=>edge0(atan2(y,x))/area.w-DUCK.r-.008-hypot(x,y) // 离岸还有多远
+const shore=(x,y)=>edge(atan2(y,x))/area.w-DUCK.r-.008-hypot(x,y) // 离岸还有多远
 const low=()=>placed('bridge')?SPOT[s.pond].bridge-.14:.36
 const clear=(x,y,o)=>shore(x,y)>.01&&y<low()-.01&&o.every(([a,b,r])=>hypot(x-a,y-b)>r+DUCK.r+.012)
 function paddle(d,dt,t){
@@ -1398,20 +1355,18 @@ function drawDucks(dt,t){
   if(intro||!placed('duck'))return;const a=decoPic('duck');if(!a)return
   ducks.forEach((d,i)=>{
     if(!still)paddle(d,dt,t)
-    const w=area.w,[dx,dy]=turned(d.x,d.y),x=area.cx+dx*w,y=area.cy+dy*w,A=area.flip?PI/2-d.a:d.a
-    if(!still){g.lineWidth=1.2;for(let j=0;j<3;j++){const k=(t*.45+i*.2+j/3)%1;g.strokeStyle=`rgba(226,255,247,${(1-k)*.42})`;g.beginPath();g.arc(x+cos(A)*w*.012,y+sin(A)*w*.012,w*(.042+k*.05),A+PI-.75+k*.2,A+PI+.75-k*.2);g.stroke()}} // 身后的水纹
-    stamp(g,a,x,y+sin(t*1.3+i*2)*.6,w*.058,A+PI/2+(still?0:.05*sin(t*2.1+i)),.55)
+    const w=area.w,x=area.cx+d.x*w,y=area.cy+d.y*w
+    if(!still){g.lineWidth=1.2;for(let j=0;j<3;j++){const k=(t*.45+i*.2+j/3)%1;g.strokeStyle=`rgba(226,255,247,${(1-k)*.42})`;g.beginPath();g.arc(x+cos(d.a)*w*.012,y+sin(d.a)*w*.012,w*(.042+k*.05),d.a+PI-.75+k*.2,d.a+PI+.75-k*.2);g.stroke()}} // 身后的水纹
+    stamp(g,a,x,y+sin(t*1.3+i*2)*.6,w*.058,d.a+PI/2+(still?0:.05*sin(t*2.1+i)),.55)
   })
 }
 // 控件开合后池子重新摆放，鱼留在相对原来的位置
 let glide={t:1}
 function relayout(){
   const o=area;resize();if(!o)return
-  const swap=!o.flip!=!area.flip,k=area.w/o.w,to=(x,y)=>{const dx=(x-o.cx)*k,dy=(y-o.cy)*k;return swap?[area.cx+dy,area.cy+dx]:[area.cx+dx,area.cy+dy]}
-  if(swap)glide={t:1};else if(!still&&!intro&&!glide.off&&(Math.abs(o.w/area.w-1)>.02||MODE=='wide'&&hypot(o.cx-area.cx,o.cy-area.cy)>8))glide={k:o.w/area.w,x:o.cx-area.cx*o.w/area.w,y:o.cy-area.cy*o.w/area.w,t:0}
-  for(const p of[...poses,...pellets,...rings,...bubbles]){[p.x,p.y]=to(p.x,p.y);if(p.tx!=null)[p.tx,p.ty]=to(p.tx,p.ty);if(swap&&p.a!=null)p.a=PI/2-p.a}
-  if(swap)poses.forEach(p=>keep(p,.96))
-  if(ui.spot)[ui.spot.x,ui.spot.y]=to(ui.spot.x,ui.spot.y)
+  if(!still&&!intro&&!glide.off&&Math.abs(o.w/area.w-1)>.02)glide={k:o.w/area.w,x:o.cx-area.cx*o.w/area.w,y:o.cy-area.cy*o.w/area.w,t:0}
+  const k=area.w/o.w;for(const p of[...poses,...pellets,...rings,...bubbles]){p.x=area.cx+(p.x-o.cx)*k;p.y=area.cy+(p.y-o.cy)*k;if(p.tx!=null){p.tx=area.cx+(p.tx-o.cx)*k;p.ty=area.cy+(p.ty-o.cy)*k}}
+  if(ui.spot){ui.spot.x=area.cx+(ui.spot.x-o.cx)*k;ui.spot.y=area.cy+(ui.spot.y-o.cy)*k}
 }
 // 鱼、鱼食、波纹都留在水面里
 const edge=a=>{const t=((a/tau)%1+1)%1*48,i=floor(t),r=area.r;return(r[i%48]*(1-t+i)+r[(i+1)%48]*(t-i))*area.w}
@@ -1531,7 +1486,7 @@ function frame(ms){
   growCaustic()
   if(bout)return drawBout(dt,t)
   g.setTransform(D,0,0,D,0,0);g.drawImage(back,0,0,W,H)
-  if(glide.t<1){glide.t=min(1,glide.t+dt*3.6);const q=(1-glide.t)**3;if(MODE=='wide'&&back.grass){g.fillStyle=back.grass;g.fillRect(0,0,W,H)}g.transform(1+(glide.k-1)*q,0,0,1+(glide.k-1)*q,glide.x*q,glide.y*q);g.drawImage(back,0,0,W,H)}
+  if(glide.t<1){glide.t=min(1,glide.t+dt*3.6);const q=(1-glide.t)**3;g.transform(1+(glide.k-1)*q,0,0,1+(glide.k-1)*q,glide.x*q,glide.y*q);g.drawImage(back,0,0,W,H)}
   while(poses.length<s.fish.length){const p=anyPlace();poses.push(newPose(p.x,p.y))}
   poses.length=s.fish.length
   const bad=(1-s.water/100)*(intro?.25:1),wet=raining()
@@ -1702,13 +1657,14 @@ function cloudPage(){
 const facePic=()=>{const p=C.user?.photo||'';return/^https:\/\/[\w-]+\.googleusercontent\.com\//.test(p)&&p!=C.badPhoto?p:''}
 const face=()=>C.user?facePic()?`<img data-face alt="" referrerpolicy="no-referrer" src="${safe(facePic())}">`:`<b>${safe([...(C.user.name||C.user.email||'我').trim()][0]?.toUpperCase()||'我')}</b>`:ICON.me
 const day=t=>{const d=new Date(t);return`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`}
-function paintMe(){const h=face(),b=$('me');if(b.dataset.h!=h){b.dataset.h=h;b.innerHTML=h}b.setAttribute('aria-label',C.user?'我的账户，已登录':'我的账户，未登录')}
+function paintMe(){
+  const n=myLevel(),h=face()+`<svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23.5"/><circle cx="26" cy="26" r="23.5" pathLength="100" stroke-dasharray="${min(100,round(climb()*100))} 100"/></svg><em class="lvtag">${LV(n)}</em>`,b=$('me');if(b.dataset.h!=h){b.dataset.h=h;b.innerHTML=h}b.setAttribute('aria-label',`我的账户，${LV(n)}塘主，${C.user?'已登录':'未登录'}`)}
 document.addEventListener('error',e=>{if(e.target.dataset?.face==null)return;C.badPhoto=C.user?.photo||'';paintMe();if(panel?.name=='me')drawPanel()},true) // 头像读不出来就用名字第一个字
 function mePage(){
   const u=C.user,b=s.book,A=s.arena,n=everyFish().length,can=everyFish().filter(f=>!cannotSell(f)),row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`
   return`<div class="who"><span class="face">${face()}</span><div>${u?`<b>${safe(u.name||'已登录')}</b>${u.email?`<small>${safe(u.email)}</small>`:''}`:`<b>${CLOUD?'还没连上云端':'还没登录'}</b><small>${CLOUD?'先存在这台设备上，连上网会补存':'这里是旧网址，去新网址可以登录'}</small>`}</div></div>
-<div class="cloud">${u?`<p class="now">${cloudLine()}${C.saved?`<small>上次存上：${when(C.saved)}</small>`:''}</p>${cloudButton()}`:CLOUD?loginButton():`<button class="cta" data-c="go">${s.starter?'去新网址':'把我的鱼带到新网址'}</button>`}</div>
-<h3>我的鱼塘</h3>${levelBar()}<div class="bill plainbill">${s.starter?'':row('开始记录的日子',day(b.since))}${row('虚拟币',n0(s.money))}${row('鱼',n?`${n} 尾，共 ${grams(sum(everyFish(),weigh))}`:'还没有鱼')}${can.length?row(`够重能卖的 ${can.length} 尾，按眼下行情`,n0(sum(bothPools(()=>sum(s.fish,f=>cannotSell(f)?0:appraise(f).total)),x=>x))+' 币'):''}${row('累计卖鱼收入',s.sold?`${n0(s.earned)} 币，${n0(s.sold)} 尾`:'还没卖过')}${row('图鉴',`${dexCount()} / ${KINDS.length*4}，${dexRank()}`)}${row('斗鱼场',A.win+A.lose?`${AR.ranks[rankOf()]}，赢 ${A.win} 输 ${A.lose}`:'还没上过场')}</div>
+${levelBar()}<div class="cloud">${u?`<p class="now">${cloudLine()}${C.saved?`<small>上次存上：${when(C.saved)}</small>`:''}</p>${cloudButton()}`:CLOUD?loginButton():`<button class="cta" data-c="go">${s.starter?'去新网址':'把我的鱼带到新网址'}</button>`}</div>
+<h3>我的鱼塘</h3><div class="bill plainbill">${s.starter?'':row('开始记录的日子',day(b.since))}${row('虚拟币',n0(s.money))}${row('鱼',n?`${n} 尾，共 ${grams(sum(everyFish(),weigh))}`:'还没有鱼')}${can.length?row(`够重能卖的 ${can.length} 尾，按眼下行情`,n0(sum(bothPools(()=>sum(s.fish,f=>cannotSell(f)?0:appraise(f).total)),x=>x))+' 币'):''}${row('累计卖鱼收入',s.sold?`${n0(s.earned)} 币，${n0(s.sold)} 尾`:'还没卖过')}${row('图鉴',`${dexCount()} / ${KINDS.length*4}，${dexRank()}`)}${row('斗鱼场',A.win+A.lose?`${AR.ranks[rankOf()]}，赢 ${A.win} 输 ${A.lose}`:'还没上过场')}</div>
 <div class="set"><span><b>环境音</b><small>雨声、水声和按钮声</small></span><button class="switch" role="switch" aria-checked="${soundOn}" aria-label="环境音" data-sound></button></div>
 <div class="set"><span><b>玩法教学</b><small>从头带你走一遍</small></span><button class="soft" data-teach>再看一次</button></div>${u?'<button class="plain wide" data-c="out">退出登录</button><p class="note">名字、头像和邮箱只显示给你自己看，不会存进云端存档。找回上一份、删除云端存档，在「记录」的「存档」里。</p>':''}`
 }
@@ -1882,15 +1838,14 @@ if(CLOUD){
 
 /* ───────── 接线 ───────── */
 c.addEventListener('click',e=>{
-  if(intro)return;const p={x:e.clientX/Z,y:e.clientY/Z};if(!inPond(p))return;ripple(p.x,p.y,40);ui.spot=p
+  if(intro)return;const p={x:e.clientX,y:e.clientY};if(!inPond(p))return;ripple(p.x,p.y,40);ui.spot=p
   if(!s.fish.length)return openPanel('shop')
   if(!ui.feedOpen){const f=fishAt(p);if(f){sfx.plop();return openFish(f)}openFeed();sfx.plop();return}
   ui.spot=p;s.stock[ui.food]?doFeed(p):toast('这种饲料用完了，去小铺补一包')
 })
-c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||intro)return;const p={x:e.clientX/Z,y:e.clientY/Z};c.style.cursor=inPond(p)&&s.fish.length?!ui.feedOpen&&fishAt(p)?'pointer':'cell':''})
 $('kOther').onclick=()=>switchPool()
 $('kFeed').onclick=()=>!s.fish.length?openPanel('shop'):ui.feedOpen?closeFeed():(ui.spot=null,openFeed())
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>MODE=='wide'&&panel?.name==b.dataset.open&&lesson<0?closePanel():openPanel(b.dataset.open)) // 底部和侧边按钮：换位置只改 body.html
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPanel(b.dataset.open)) // 底部和侧边按钮：换位置只改 body.html
 $('again').onclick=refresh
 function enter(learn){
   if(!ready())return;if(!live){live=true;resume();away=pass();dayBreak();save(true)}
