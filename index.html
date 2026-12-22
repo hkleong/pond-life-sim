@@ -754,6 +754,7 @@ function render(){
 const otherPool=()=>s.other?inOther(()=>({name:pondNow().name,pic:`assets/ponds/${pondNow().id}-small.webp`,n:s.fish.length,sick:s.fish.filter(ill).length,hungry:s.fish.filter(f=>hunger(f)>.5).length,dirty:s.water<RULES.dirty,left:min(Infinity,...s.fish.map(timeLeft))})):null
 function paintOther(O){
   const b=$('kOther');b.hidden=!O;if(!O)return
+  pondPicture(s.other.pond) // 先读好那一池的图，切过去不闪
   const key=[O.name,O.hungry].join();if(b.dataset.key!=key){b.dataset.key=key;b.innerHTML=`<i><img alt="" src="${O.pic}"></i>${O.name}${O.hungry?`<em>${O.hungry}</em>`:''}`;b.setAttribute('aria-label',`切换到${O.name}，${O.n} 尾鱼${O.hungry?`，${O.hungry} 尾饿了`:''}`)}
   b.classList.toggle('dot',!!O.sick||O.dirty)
 }
