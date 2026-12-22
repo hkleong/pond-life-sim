@@ -315,7 +315,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 [data-mode=wide] #stats{order:1;flex:0 1 390px;min-width:300px;margin:0;height:44px;border-radius:22px;padding:0 8px}[data-mode=wide] #stats .meter{bottom:6px}[data-mode=wide].feeding #stats{display:flex}
 [data-mode=wide] #news{order:2;flex:1;min-width:0;margin:0;height:30px}[data-mode=wide] .coin{order:3;margin-left:auto}[data-mode=wide] #again{order:4}[data-mode=wide] #me{order:5}
 .r1 #news,.r2 #again,.r2 .coin,.r3 .brand{display:none}
-[data-mode=wide] #side,[data-mode=wide].feeding #side{left:calc(var(--sal) + 10px);right:auto;top:10px;bottom:10px;width:calc(var(--rail) - 12px);max-width:none;margin:0;display:flex;flex-direction:column;gap:0;padding:8px 5px;border-radius:26px;background:linear-gradient(180deg,#fffdf5,#f3e7ca);box-shadow:0 8px 22px #03202566,inset 0 2px 0 #fff;pointer-events:auto;opacity:1}
+[data-mode=wide] #side,[data-mode=wide].feeding #side{left:calc(var(--sal) + 10px);right:auto;top:10px;bottom:10px;width:calc(var(--rail) - var(--sal) - 12px);max-width:none;margin:0;display:flex;flex-direction:column;gap:0;padding:8px 5px;border-radius:26px;background:linear-gradient(180deg,#fffdf5,#f3e7ca);box-shadow:0 8px 22px #03202566,inset 0 2px 0 #fff;pointer-events:auto;opacity:1}
 [data-mode=wide].opening #side{opacity:0;pointer-events:none}
 [data-mode=wide] #side button,[data-mode=wide] #dock .key:not(.go){position:relative!important;inset:auto!important;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%!important;height:62px!important;padding:0;border-radius:17px;background:none;box-shadow:none;color:var(--ink);font-size:14px;line-height:1.2;font-weight:700;text-shadow:none;pointer-events:auto}
 [data-mode=wide] #side button[hidden]{display:none!important}
@@ -324,7 +324,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 [data-mode=wide] #side .dot:after{right:18px;top:4px}
 [data-mode=wide] #side .on,[data-mode=wide] #dock .key.on{background:#d5ecdf!important;box-shadow:inset 0 0 0 2px var(--jade-3)!important}
 [data-mode=wide] #foot{position:static;transform:none!important;max-width:none;padding:0}[data-mode=wide].opening #foot{opacity:0;pointer-events:none}[data-mode=wide].opening #foot>*{pointer-events:none}
-[data-mode=wide] #dock{position:absolute;left:calc(var(--sal) + 10px);bottom:10px;width:calc(var(--rail) - 12px);height:auto;display:flex;flex-direction:column;align-items:center;gap:0;padding:0 5px 13px;border-radius:0 0 26px 26px;background:none;box-shadow:none}
+[data-mode=wide] #dock{position:absolute;left:calc(var(--sal) + 10px);bottom:10px;width:calc(var(--rail) - var(--sal) - 12px);height:auto;display:flex;flex-direction:column;align-items:center;gap:0;padding:0 5px 13px;border-radius:0 0 26px 26px;background:none;box-shadow:none}
 [data-mode=wide] #kShop{order:0}[data-mode=wide] #kArena{order:1}[data-mode=wide] #dock .key.go{order:2;align-self:center;width:76px;height:76px;margin:10px 0 0;font-size:16px;box-shadow:0 0 0 3px #fff8e6,0 4px 0 3px #cdb27c,inset 0 2px 0 #fff9}[data-mode=wide] #dock .key.go i img{width:40px;height:40px;margin:-12px 0 -1px}[data-mode=wide] #meal{font-size:11px;white-space:nowrap}
 [data-mode=wide].low #side{flex-flow:row wrap;align-content:flex-start}[data-mode=wide].low #side button{width:50%!important;height:54px!important;font-size:13px}[data-mode=wide].low #side i,[data-mode=wide].low #side i img,[data-mode=wide].low #dock .key:not(.go) i,[data-mode=wide].low #dock .key:not(.go) i img{width:34px;height:34px}
 [data-mode=wide].low #side #kOther i{width:30px;height:30px}
@@ -334,7 +334,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 [data-mode=wide] #feed{position:absolute;left:var(--cx);bottom:28px;transform:translateX(-50%);width:min(540px,calc(100% - var(--rail) - var(--pw) - 28px));margin:0}
 [data-mode=wide] #gear{left:calc(var(--rail) + 14px);top:calc(var(--top) + 4px)}
 [data-mode=wide] #veil{background:none;pointer-events:none;align-items:stretch;justify-content:flex-end;padding:calc(var(--sat) + 10px) calc(var(--sar) + 10px) 10px 0;animation:none}
-[data-mode=wide] #panel{pointer-events:auto;width:calc(var(--pw) - 12px);max-width:none;max-height:none;height:100%;border-radius:26px;box-shadow:0 10px 30px #03202580,inset 0 2px 0 #fff;animation:slip .25s cubic-bezier(.2,.8,.2,1)}@keyframes slip{from{transform:translateX(30%);opacity:0}}
+[data-mode=wide] #panel{pointer-events:auto;width:calc(var(--pw) - var(--sar) - 12px);max-width:none;max-height:none;height:100%;border-radius:26px;box-shadow:0 10px 30px #03202580,inset 0 2px 0 #fff;animation:slip .25s cubic-bezier(.2,.8,.2,1)}@keyframes slip{from{transform:translateX(30%);opacity:0}}
 [data-mode=wide] #panel .body{scrollbar-width:thin;scrollbar-color:#cdbb92 #0000}
 [data-mode=wide] #toast{left:var(--cx)}[data-mode=wide].feeding #toast{top:38%;bottom:auto;transform:translate(-50%,-50%)}
 [data-mode=wide] #intro .mark{left:var(--cx);width:min(calc(var(--ring)*.9),440px)}[data-mode=wide].low #intro .mark{top:30%;width:300px}[data-mode=wide].low #intro .cta{min-height:50px}[data-mode=wide].low #intro{padding-bottom:8px}
@@ -1314,7 +1314,8 @@ function shape(){
   e.dataset.mode=MODE;e.classList.toggle('low',MODE=='wide'&&H<660);e.classList.toggle('paged',paged())
   for(const[k,v]of Object.entries(Z==1?{right:'',bottom:'',width:'',height:'',transform:'',transformOrigin:''}:{right:'auto',bottom:'auto',width:W+'px',height:H+'px',transform:`scale(${Z})`,transformOrigin:'0 0'}))e.style[k]=v
   if(MODE!='wide')return box=null
-  const rail=H<660?168:104,pw=paged()?min(430,W*.42)+12:0,room=W-rail-pw,css=document.documentElement.style;css.setProperty('--rail',rail+'px');css.setProperty('--pw',pw+'px')
+  const css=document.documentElement.style,safe=k=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k))||0 // 横着拿的手机，躲开刘海
+  const rail=(H<660?168:104)+safe('--sal'),pw=paged()?min(430,W*.42)+12+safe('--sar'):0,room=W-rail-pw;css.setProperty('--rail',rail+'px');css.setProperty('--pw',pw+'px')
   e.classList.toggle('r1',room<800);e.classList.toggle('r2',room<610);e.classList.toggle('r3',room<440)
   box=intro?{l:20,r:W-20,t:H<620?22:44,b:H<620?H-24:H-236}:{l:rail+16,r:W-pw-16,t:66,b:ui.feedOpen?$('feed').offsetTop-14:H-44}
   if(box.b-box.t<120)box.t=box.b-120
