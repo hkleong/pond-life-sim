@@ -783,7 +783,7 @@ function drawBout(dt,t){
       else{B.anim.foe={k:e.intent=='guard'?'guard':'lunge',t:0};B.anim.me={k:e.move=='guard'?'guard':e.r=='even'&&e.move=='attack'?'lunge':'hit',t:0};if(e.m)pop('me','-'+e.m);if(e.n)pop('foe','-'+e.n);say(e.r=='even'?'势均力敌':e.r=='miss'?'没来得及出招':'出错招了，该'+MOVES[BEATS[e.intent]][0],'bad');tone(260,130,.22,.16,'triangle')}
     }
   }
-  if(b.mode=='swim'&&B.mode!='swim'&&!b.over)say('');B.mode=b.mode
+  if(b.mode=='swim'&&B.mode=='clash'&&!b.over)say('');B.mode=b.mode
   for(const w of['me','foe'])B.q('.hp.'+w+' i').style.width=b[w].left/b[w].hp*100+'%'
   if(b.mode=='cue'){const p=min(1,b.cueT/b.see),r=B.q('.run');r.setAttribute('r',56-p*34);r.classList.toggle('hot',p>=.55&&p<=.92)}
   // 动作：每种动作是一小段位移，me 朝右，foe 朝左
