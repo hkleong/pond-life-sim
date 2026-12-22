@@ -423,7 +423,7 @@ const {sin,cos,PI,hypot,atan2,random,floor,round,max,min}=Math, tau=PI*2, sum=(a
 /* ───────── 存档 ───────── */
 let isNew=false, storageOk=true, live=false
 const rollGrade=()=>{let r=random(),i=0;for(const g of RULES.grades){if((r-=g.odds)<0)return i;i++}return 0}
-const makeFish=(type,length,h=100,cost=0)=>({type,h,length,grade:rollGrade(),full:0,at:0,quick:1,sick:0,cost,...(RULES.arena.types.includes(type)?{tr:[0,0,0],rest:0,won:0}:{})})
+const makeFish=(type,length,h=100,cost=0)=>({type,h,length,grade:rollGrade(),full:0,at:0,quick:1,sick:0,ill:0,cost,...(RULES.arena.types.includes(type)?{tr:[0,0,0],rest:0,won:0}:{})})
 const newBook=()=>({since:now(),spend:{fry:0,food:0,water:0,care:0,pond:0,arena:0},sale:0,prize:0,gift:0,by:{}})
 const newDaily=(day=0)=>({day,on:0,n:{water:0,feed:0,buy:0,sell:0,win:0},got:[],ad:0})
 const fresh=()=>({v:2,pond:0,own:[0],grown:PONDS.map(()=>0),gear:{},tick:now(),book:newBook(),diary:[],arena:{star:0,win:0,lose:0,day:0,paid:0,seen:0,no:0},daily:newDaily(),glut:{},age:0})
@@ -578,11 +578,11 @@ const timeLeft=f=>f.sick&&!tender()?max(0,RULES.illness.dies-(f.ill||0)):Infinit
 // 病了多久：只由「在眼前玩」的时间往上加，离线和切到后台都不算。返回撑不住的鱼和要提醒的鱼
 const minutesLeft=f=>Math.ceil(timeLeft(f)/6e4)
 function suffer(ms){
-  const R=RULES.illness,out={gone:[],warn:null};s.age=min(1e12,(s.age||0)+ms)
+  const R=RULES.illness,out={gone:[],warn:null};s.age=min(1e12,round((s.age||0)+ms))
   for(const f of s.fish){
     if(!f.sick){if(f.ill)f.ill=0;continue}
     if(tender())continue
-    const a=timeLeft(f);f.ill=(f.ill||0)+ms;const b=timeLeft(f)
+    const a=timeLeft(f);f.ill=round((f.ill||0)+ms);const b=timeLeft(f)
     if(b<=0)out.gone.push(f);else if(R.warn.some(w=>a>w&&b<=w)&&!(out.warn&&timeLeft(out.warn)<b))out.warn=f
   }
   for(const f of out.gone){s.fish.splice(s.fish.indexOf(f),1);s.dead++;note('dead',`${f.name||kind(f).name}病太久没治，没撑住`)}
@@ -1679,7 +1679,7 @@ function dayBreak(){if(!live)return;const n=newDay();if(n){save(true);setTimeout
 function online(){
   const t=performance.now(),d=t-seenAt;seenAt=t;if(!live||intro||document.hidden)return
   const d0=s.daily;dayBreak();if(s.daily!=d0){render();if(panel?.name=='task')drawPanel()}
-  const D=s.daily,m0=floor(D.on/6e4);D.on=min(DAY,D.on+min(d,3000));const m=floor(D.on/6e4);unsaved+=d
+  const D=s.daily,m0=floor(D.on/6e4);D.on=min(DAY,round(D.on+min(d,3000)));const m=floor(D.on/6e4);unsaved+=d
   if(m!=m0){const hit=DR.list.some(j=>j.id.startsWith('on')&&j.need==m);if(hit)save();render();if(panel?.name=='task')drawPanel()} // 到时间才算一次改动，平时只存在本机
   if(!bout&&(s.fish.some(f=>f.sick||f.ill)||s.sold<RULES.illness.sold)){
     const was=s.fish.slice(),o=suffer(min(d,3000))
