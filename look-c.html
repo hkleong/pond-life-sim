@@ -1466,7 +1466,6 @@ function frame(ms){
   if(!still&&!lite)light(t+3.3,(wet?.05:.09)*(1-bad*.8))
   for(const q of pellets)if(q.t>0&&!q.gone&&(q.eat||q.t<=3))pellet(q,0)
   pellets=pellets.filter(q=>!q.gone&&q.t<(q.eat?9:20))
-  drawBoat(t);drawDucks(dt,t)
   if(bad>.02){g.fillStyle=`rgba(98,92,34,${bad*.62})`;g.fillRect(0,0,W,H)}
   if(rinse>0){rinse=max(0,rinse-dt*.8);g.fillStyle=`rgba(214,255,246,${rinse*.5})`;g.fillRect(0,0,W,H)}
   if(wet){g.fillStyle='rgba(8,32,44,.20)';g.fillRect(0,0,W,H);rainT+=dt*(still?3:14);while(rainT>1){rainT--;const p=anyPlace();ripple(p.x,p.y,5+random()*10)}}
@@ -1475,6 +1474,7 @@ function frame(ms){
   g.lineWidth=1.1
   for(const r of rings){r.t+=dt;if(r.t<0)continue;const k=min(1,r.t/(.5+r.r*.022));for(const w of[k,k-.28])if(w>0){g.strokeStyle=`rgba(224,255,246,${(1-k)*.5})`;g.beginPath();g.ellipse(r.x,r.y,r.r*w,r.r*w*.94,0,0,tau);g.stroke()}r.end=k>=1}
   rings=rings.filter(r=>!r.end)
+  drawBoat(t);drawDucks(dt,t) // 浮在水面上，不跟着水色变暗
   g.drawImage(back.top,0,0,W,H)
   if(wet&&!still){g.strokeStyle='rgba(220,244,248,.26)';g.beginPath();for(let i=0;i<34;i++){const k=(t*1.9+i*.37)%1,x=(i*137+floor(t*1.9+i*.37)*61)%W,y=k*H;g.moveTo(x,y);g.lineTo(x-3,y+20)}g.stroke()}
   if(rainGain)rainGain.gain.value+=((wet?.11:0)-rainGain.gain.value)*.02
