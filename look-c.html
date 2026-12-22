@@ -1268,7 +1268,7 @@ function resize(){
 }
 // 装饰：桥、竹筒、荷花画进盖在鱼上面的那一层，不用每帧重画；船另外慢慢漂
 // 每种池子的位置：lotus、bamboo 是方向（度，0 在右、90 在下），bridge 是离中心多低（占图宽的比例），都躲开池边原来的花草和灯
-const SPOT=[{lotus:-50,bamboo:190,bridge:.372},{lotus:-52,bamboo:204,bridge:.318},{lotus:-64,bamboo:190,bridge:.368},{lotus:-58,bamboo:188,bridge:.368},{lotus:-52,bamboo:190,bridge:.366}]
+const SPOT=[{lotus:-50,bamboo:190,bridge:.372},{lotus:-52,bamboo:204,bridge:.326},{lotus:-64,bamboo:190,bridge:.368},{lotus:-58,bamboo:188,bridge:.368},{lotus:-52,bamboo:190,bridge:.366}]
 const decoImg={}
 function decoPic(id){
   if(!hasPic('decor',id))return null
@@ -1285,7 +1285,7 @@ function decorate(x){
   const at=SPOT[s.pond],w=area.w,P=(deg,out)=>{const a=deg/360*tau,d=edge((a+tau)%tau)+out*w;return[area.cx+cos(a)*d,area.cy+sin(a)*d]}
   let a;x.globalCompositeOperation='source-over'
   if(placed('lotus')&&(a=decoPic('lotus')))stamp(x,a,...P(at.lotus,-.088),w*.15,0,.5)
-  if(placed('bamboo')&&(a=decoPic('bamboo')))stamp(x,a,...P(at.bamboo,.022),w*.165,0,.8)
+  if(placed('bamboo')&&(a=decoPic('bamboo')))stamp(x,a,...P(at.bamboo,.008),w*.16,0,.8)
   if(placed('bridge')&&(a=decoPic('bridge'))){const y=at.bridge*w,[l,r]=span(y);stamp(x,a,area.cx+(l+r)/2,area.cy+y,r-l+w*.085,0,1.5)}
 }
 function drawBoat(t){
