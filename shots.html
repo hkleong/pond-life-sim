@@ -13,6 +13,6 @@ const sets={1:['pond','feed','shop','sell'],2:['fish','care','arena','me'],3:['f
  document.body.append(f);await new Promise(r=>f.onload=r);await zz(500);const D=f.contentDocument,c=q=>D.querySelector(q)?.click();c('#enter');await zz(900)
  if(name=='feed')c('#kFeed');if(name=='shop')c('#kShop');if(name=='food'){c('#kShop');await zz(300);c('[data-tab=food]')}if(name=='sell')c('#kSell');if(name=='pondp')c('[data-open=pond]');if(name=='lesson')c('#help');if(['fish','care','arena','me','book'].includes(name))c(`[data-open=${name}]`)
  await zz(700)
- const bad=[...D.querySelectorAll('button')].filter(b=>b.offsetParent&&(b.offsetHeight<44||b.offsetWidth<40)).map(b=>(b.id||b.textContent||b.className).slice(0,8)+b.offsetWidth+'x'+b.offsetHeight);if(Q.get('chk'))o.textContent+=name+': '+[...new Set(bad)].join(' ')+' | '
+ const bad=[...D.querySelectorAll('button')].filter(b=>{const a=f.contentWindow.getComputedStyle(b,'::after'),x=a.content!='none'?-parseFloat(a.top)*2:0;return b.offsetParent&&(b.offsetHeight+x<44||b.offsetWidth<40)}).map(b=>(b.id||b.textContent||b.className).slice(0,8)+b.offsetWidth+'x'+b.offsetHeight);if(Q.get('chk'))o.textContent+=name+': '+[...new Set(bad)].join(' ')+' | '
  }o.textContent+='done'})()
 </script>

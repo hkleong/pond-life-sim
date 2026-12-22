@@ -240,6 +240,9 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .list .item,.list .row,.row.foe,.pond,.card,.set,.save,.team button,.net,.bill{background:#fff;border:0;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 2px 6px #6b562014}
 .list .item,.list .row,.row.foe{padding:10px 12px 10px 10px}.row.foe{margin-bottom:9px}
 .empty{padding:22px 0 10px;font-size:15px;line-height:1.6}.empty img{display:block;width:92px;height:92px;margin:0 auto 10px;padding:12px;border-radius:50%;background:#e2f3ea}
+.soft+.list{margin-top:12px}.sep{display:none}
+.coin,.round{height:44px}.round{width:44px}.coin{border-radius:22px}.coin button,.guess .fit{position:relative}.coin button:after,.guess .fit:after{content:"";position:absolute;inset:-6px -4px}.guess .fit{height:28px;font-size:13px;padding:0 12px}.guess .fit:after{inset:-8px -8px}
+.seg button{min-height:40px;min-width:44px}.seg{align-items:center}.qty{min-height:46px}#fGo{height:46px;min-height:46px}
 /* 方向二「大池版」：顶上一行，池子最大，其他按钮收在四个角，靠近拇指 */
 .bar{align-items:stretch;height:46px}.bar .brand,.bar #help{display:none}
 #hud{display:grid;grid-template-columns:1fr auto;gap:0 8px}
@@ -253,17 +256,18 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #side [data-open=sell]{right:6px;bottom:calc(var(--low) - 2px)}#side [data-open=care]{right:6px;bottom:calc(var(--low) + 68px)}#side [data-open=fish]{left:6px;bottom:calc(var(--low) - 2px)}#side [data-open=pond]{left:6px;bottom:calc(var(--low) + 68px)}#side [data-open=book]{right:6px;top:calc(var(--top) + 6px)}
 .feeding #side{opacity:0;pointer-events:none}.feeding #side button{pointer-events:none}
 #gear{top:calc(var(--top) + 6px)}
-#foot{padding-left:0;padding-right:0;padding-bottom:0;max-width:560px}#feed{margin:0 10px 34px}
+#foot{padding-left:0;padding-right:0;padding-bottom:0;max-width:560px}#feed{margin:0 10px 50px}
 #dock{position:relative;gap:0;grid-template-columns:1fr 112px 1fr;align-items:center;height:62px;padding:0 6px;background:linear-gradient(180deg,#125352,#0a3a3d);box-shadow:0 -5px 18px #03202566,inset 0 1px 0 #ffffff47;border-radius:24px 24px 0 0}
 #dock .key{height:62px;flex-direction:row;gap:7px;background:none;box-shadow:none;color:#fff;font-size:17px}#dock .key i img{width:46px;height:46px;margin:0}#kArena i img{transform:scale(1.15)}
-#dock .key.go{flex-direction:column;gap:0;width:104px;height:104px;margin:-38px auto 0;border-radius:50%;font-size:19px;background:radial-gradient(circle at 50% 30%,#ffe9ae,var(--amber) 62%,#eba02a);color:#4e2b02;box-shadow:0 0 0 5px #0f4746,0 5px 0 5px #072c2f,inset 0 2px 0 #fff9}#dock .key.go i img{width:56px;height:56px;margin:-10px 0 -4px}
+#dock .key.go{flex-direction:column;gap:0;align-self:end;width:98px;height:98px;margin:-60px auto 12px;border-radius:50%;font-size:19px;background:radial-gradient(circle at 50% 30%,#ffe9ae,var(--amber) 62%,#eba02a);color:#4e2b02;box-shadow:0 0 0 5px #0f4746,0 5px 0 5px #072c2f,inset 0 2px 0 #fff9}#dock .key.go i img{width:56px;height:56px;margin:-10px 0 -4px}
 #foot .legal{margin:0;padding:1px 0 calc(max(var(--sab) - 8px,0px) + 7px);background:#0a3a3d;color:#cfe5db;text-shadow:none}
-@media(max-height:700px){#side button{height:60px!important}#side i{width:44px;height:44px}#dock .key.go{width:92px;height:92px;margin-top:-30px}}
+@media(max-height:700px){#side button{height:60px!important}#side i{width:44px;height:44px}#dock .key.go{width:88px;height:88px}#feed{margin-bottom:42px}}
 /* 面板：深色标题，图片大、两列卡片 */
 #panel{padding-top:0;background:#f6eed9}#panel .top{padding:15px 16px 13px;color:#fff;background:linear-gradient(180deg,#17635f,#0c4544)}#panel .x{background:#ffffff24;color:#fff}#panel .body{padding-top:14px}
-.list:has(>.row){grid-template-columns:1fr 1fr}.list .row{flex-direction:column;align-items:stretch;gap:7px;padding:8px}.list .row .fishpic{width:100%;height:84px}.list .row .fishpic img{height:170%}.list .row .info{flex:1;padding:0 3px}.list .row .info b{font-size:16px}.list .row .state{text-align:left;padding:0 3px 2px;font-weight:700;color:var(--jade-2)}.list .row .state br{display:none}.list .row .buy{width:100%}
-.list .item .thing{width:74px;height:74px}
+.list:has(>.row){grid-template-columns:1fr 1fr}.list .row{flex-direction:column;align-items:stretch;gap:7px;padding:8px}.list .row .fishpic{width:100%;height:84px}.list .row .fishpic img{height:170%}.list .row .info{flex:1;padding:0 3px}.list .row .info b{font-size:16px}.list .row .state{text-align:left;padding:0 3px 2px;font-weight:700;color:var(--jade-2)}.list .row .state br{display:none}.list .row .state .sep{display:inline}.list .row .buy{width:100%}
+.list .item .thing{width:66px;height:66px}
 .pond>img{width:112px;height:168px}
+#stats div:last-child{flex:1.25}#stats b{font-size:15.5px}
 </style></head><body>
 <div id="app" class="opening">
 <canvas id="pond" aria-label="鱼池，轻点水面选地方喂食"></canvas>
@@ -711,7 +715,7 @@ function fishList(){
   const bad=bullied(),list=s.fish.map((f,i)=>({f,b:bad[i]})).sort((x,y)=>ill(y.f)-ill(x.f)||x.f.type-y.f.type||y.f.length-x.f.length),sick=s.fish.filter(ill).length,n=bad.filter(x=>x).length
   if(!list.length)return'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有鱼<button class="buy" data-go="shop">去小铺看看</button></div>'
   return`<p class="note first">${s.fish.length} 尾鱼，占 ${used()} / ${capacity()} 位。${sick?`${sick} 尾生病。`:'都没有生病。'}${n?`${n} 尾被追咬。`:''}</p>${sick||n?`<button class="more" data-go="care">${sick?'去用药':'去放躲避屋'}</button>`:''}
-<div class="list">${list.map(({f,b})=>{const K=kind(f),no=cannotSell(f),g=weigh(f);return`<div class="row">${pic(f.type)}<div class="info"><b>${K.name}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}<br>${f.length.toFixed(1)} cm · ${grams(g)} · 健康 ${round(f.h)}%<span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span></div><small class="state">${ill(f)?'病了':hunger(f)>.5?'饿了':'饱着'}<br>${no?ill(f)?'':no:'可以卖'}</small></div>`}).join('')}</div>
+<div class="list">${list.map(({f,b})=>{const K=kind(f),no=cannotSell(f),g=weigh(f);return`<div class="row">${pic(f.type)}<div class="info"><b>${K.name}</b>${tag(f.grade)}${ill(f)?'<span class="tag ill">病</span>':''}${b?'<span class="tag ill">被追咬</span>':''}<br>${f.length.toFixed(1)} cm · ${grams(g)}${LOOK=='b'?'<br>':' · '}健康 ${round(f.h)}%<span class="grow"><i style="width:${g/fullWeight(K)*100}%"></i><u style="left:${K.min/fullWeight(K)*100}%"></u></span></div><small class="state">${ill(f)?'病了':hunger(f)>.5?'饿了':'饱着'}<br><span class="sep"> · </span>${no?ill(f)?'':no:'可以卖'}</small></div>`}).join('')}</div>
 <p class="note">细条是体重，竖线是起收体重，填满就是长到最大。</p>`
 }
 const PANELS={
@@ -750,7 +754,7 @@ PANELS.arena={title:'斗鱼场',html(){
     return`${intro}<div class="rank"><div><b>${AR.ranks[r]}</b><span class="stars">${[...Array(AR.stars)].map((_,i)=>`<i class="${i<=A.star%AR.stars?'on':''}"></i>`).join('')}</span></div><small>赢 ${A.win} 场，输 ${A.lose} 场。今天的奖金还能领 ${AR.paidWins-paid} 场</small></div>
 ${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-label="上场的鱼">${list.map(x=>{const w=canFight(x);return`<button role="radio" aria-checked="${x==f}" data-pick="${s.fish.indexOf(x)}">${pic(x.type)}<b>${kind(x).name}</b><small>${w=='rest'?`歇 ${until(x.rest)}`:w||'可以上场'}</small></button>`}).join('')}</div>
 <div class="skills">${AR.skill.map((n,i)=>{const l=f.tr[i],c=AR.train(l);return`<div><span>${n} <b>${l}</b></span><span class="grow"><i style="width:${l/AR.top*100}%"></i></span><button class="buy" data-train="${i}" ${l>=AR.top||no?'disabled':''}>${l>=AR.top?'练满了':'练 '+c+' 币'}</button></div>`}).join('')}</div><p class="note">${['力量让每一下更重','速度让你有更久时间看清对手','耐力让鱼撑得更久'].join('，')}。练一次歇 1 分钟。</p>
-<h3>电脑对手 <small>都是电脑控制，不是真人</small></h3>${[0,1,2].map(i=>{const o=foe(i);return`<div class="row foe"><span class="fishpic"><img alt="" src="${portrait[o.type]||ART.koi[o.type]}" style="filter:hue-rotate(${o.hue}deg)"></span><div class="info"><b>${o.name}</b><span class="tag ${['g0','g1','g3'][i]}">${AR.tier[i].name}</span><br>${kind(o).full} · 赢得 ${paid<AR.paidWins?o.coins+' 币、':''}${o.star} 星</div><button class="buy" data-fight="${i}" ${no?'disabled':''}>${no=='rest'?'休息中':no?'不能上场':'挑战'}</button></div>`}).join('')}`
+<h3>电脑对手 <small>都是电脑控制，不是真人</small></h3>${[0,1,2].map(i=>{const o=foe(i);return`<div class="row foe"><span class="fishpic"><img alt="" src="${portrait[o.type]||ART.koi[o.type]}" style="filter:hue-rotate(${o.hue}deg)"></span><div class="info"><b>${o.name}</b><span class="tag ${['g0','g1','g3'][i]}">${AR.tier[i].name}</span><br>${kind(o).full}${LOOK?'<br>':' · '}赢得 ${paid<AR.paidWins?o.coins+' 币、':''}${o.star} 星</div><button class="buy" data-fight="${i}" ${no?'disabled':''}>${no=='rest'?'休息中':no?'不能上场':'挑战'}</button></div>`}).join('')}`
 :'<div class="empty"><img alt="" src="assets/icons/fish.webp">池里还没有会斗的鱼<br>泰国斗鱼和泰国虎鱼养到起收体重就能上场<button class="buy" data-go="shop">去小铺看看</button></div>'}`},
   bind(el){
     s.arena.seen=1;save(true)
@@ -952,7 +956,7 @@ const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
 function measure(){ // 池子能用的上下范围
   const y=e=>$('foot').offsetTop+$(e).offsetTop // offset 不受开场滑入动画影响
-  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:{top:$('hud').offsetHeight+(LOOK=='b'?4:6),bottom:LOOK=='b'?y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?8:30):y(ui.feedOpen?'feed':'dock')-38}
+  view=intro?{top:max(56,H*.07),bottom:H-max(190,H*.25)}:{top:$('hud').offsetHeight+(LOOK=='b'?4:6),bottom:LOOK=='b'?y(ui.feedOpen?'feed':'dock')-(ui.feedOpen?8:38):y(ui.feedOpen?'feed':'dock')-38}
   if(view.bottom-view.top<150)view.top=view.bottom-150
 }
 // 池子图：assets/ponds 里一张整图、一张水面遮罩。WATER 是量好的水面：中心，和 48 个方向上水边离中心多远（占图宽的比例）
