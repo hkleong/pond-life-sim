@@ -144,7 +144,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-30%)}}
 
 /* opening */
-#intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:calc(var(--sat) + 10px) 20px calc(var(--sab) + 14px);background:radial-gradient(circle at 50% 36%,#0000 0,#0418 58%,#03181ddd 100%);transition:opacity .6s;z-index:4}
+#intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:calc(var(--sat) + 10px) 20px calc(var(--sab) + 14px);background:radial-gradient(circle at 50% 36%,#01181d00 0,#01242a66 58%,#01161bd9 100%);transition:opacity .6s;z-index:4}
 #intro .round{align-self:flex-end}
 #intro .mark{position:absolute;top:36%;left:50%;width:min(58vw,38vh,330px);transform:translate(-50%,-50%)}
 #intro .mark img{width:100%;display:block}
@@ -166,6 +166,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 
 @media(max-width:374px){.key{font-size:14px}.bar .brand{height:31px}.coin{font-size:16px}}
 @media(max-height:700px){.key{height:60px}#feed{padding-top:10px}.guess{padding:8px 12px;margin-bottom:10px}.pick,.amount{margin-top:7px}}
+@media(max-height:760px){.feeding #stats,.feeding #news{display:none}}
 @media(max-height:460px) and (orientation:landscape){#stats,.legal{display:none}#foot{margin-right:0}#feed{max-height:calc(100vh - 20px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation-duration:.01s!important;transition-duration:.01s!important}#news p{animation:none!important;padding-left:12px}}
 </style></head><body>
@@ -334,10 +335,10 @@ function openFeed(){
   if(ui.feedOpen)return
   ui.feedOpen=true;ui.big=s.fish.filter(f=>f.length>=RULES.bigPellet).length>s.fish.length/2
   if(!s.stock[ui.food])ui.food=s.stock.findIndex(v=>v>0)<0?0:s.stock.findIndex(v=>v>0)
-  buildFeed();fitFeed();$('dock').hidden=true;$('feed').hidden=false;render();measure();emit('feed-open')
+  buildFeed();fitFeed();$('app').classList.add('feeding');$('dock').hidden=true;$('feed').hidden=false;render();measure();emit('feed-open')
 }
-function closeFeed(){if(!ui.feedOpen)return;ui.feedOpen=false;$('dock').hidden=false;$('feed').hidden=true;render();measure()}
-function fitFeed(){const t=feedPlan({...ui,q:RULES.feedMax}).total;ui.q=clamp(floor(t+.05),1,max(1,min(RULES.feedMax,s.stock[ui.food])))}
+function closeFeed(){if(!ui.feedOpen)return;ui.feedOpen=false;$('app').classList.remove('feeding');$('dock').hidden=false;$('feed').hidden=true;render();measure()}
+function fitFeed(){const t=feedPlan({...ui,q:RULES.feedMax}).total;ui.q=clamp(floor(t+.2),1,max(1,min(RULES.feedMax,s.stock[ui.food])))}
 function buildFeed(){
   $('feed').innerHTML=`<div class="top"><h2>投喂</h2><small>大粒适合 15 cm 以上的鱼</small><button class="x" aria-label="收起">${ICON.close}</button></div>
 <div class="pick" role="radiogroup" aria-label="饲料">${RULES.foods.map((f,i)=>`<button role="radio" data-food="${i}"><span class="dot" style="background:${f.color}2e">${[[9,11,5],[20,10,4],[15,20,5.5]].reduce((a,[x,y,r])=>a+`<circle cx="${x}" cy="${y}" r="${r}" fill="${f.color}" stroke="none"/><circle cx="${x-1.5}" cy="${y-1.6}" r="${r*.3}" fill="#fff9" stroke="none"/>`,'<svg width="28" height="28" viewBox="0 0 30 30">')}</svg></span><span>${f.name}<small></small></span></button>`).join('')}</div>
@@ -376,6 +377,7 @@ function doFeed(spot){
   poses=poses.filter((_,i)=>s.fish.includes(alive[i]))
   scatter(spot,p,o);sfx.feed();save();render()
   toast(p.died?`水太浑，${p.died} 尾鱼没撑住`:p.hurt?'水太浑，鱼不舒服，请换水':p.left>=1?`剩了 ${p.left.toFixed(1)} 份残饵，水变浑了`:'吃得干干净净')
+  if(feedPlan(ui).total<1)setTimeout(closeFeed,250);else{fitFeed();renderFeed()} // 吃饱就收起，看鱼抢食
   emit('fed')
 }
 function changeWater(){
@@ -445,7 +447,7 @@ function sellFish({fish,total}){
 /* ───────── 新手教学 ───────── */
 const LESSON=[
   {el:()=>$('kFeed'),say:'锦鲤饿了，先点「喂食」。',until:'feed-open'},
-  {el:()=>$('fGo'),also:()=>document.querySelector('.guess'),say:'上面会先算好吃掉多少、剩多少。残饵是 0 就放心撒。',until:'fed',before:()=>{openFeed();fitFeed();renderFeed()}},
+  {el:()=>$('fGo'),also:()=>document.querySelector('.guess'),say:'撒之前先看这里：会吃掉多少、剩多少。残饵是 0 就放心撒。',until:'fed',before:()=>{openFeed();fitFeed();renderFeed()}},
   {el:()=>$('kWater'),say:'喂过的水会慢慢变浑。点「换水」，池子就清了。',until:'watered',before:closeFeed,wait:2600},
   {el:()=>$('kSell'),say:'养到 100 克就能卖。点「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1200},
   {el:()=>document.querySelector('#panel .row .buy:not(:disabled)')||document.querySelector('#panel .quotes'),say:'体重、行情、品相和健康一起定价。点价钱能看明细，想留着养就点「学会了」。',until:'open-confirm',last:true}
@@ -508,7 +510,7 @@ let W=1,H=1,D=2,back,poses=[],pellets=[],rings=[],deco=[],view={top:0,bottom:1},
 const img={};for(const[k,v]of Object.entries(ART))img[k]=[].concat(v).map(src=>{const i=new Image;i.src=src;return i})
 const seeded=n=>()=>(n=n*16807%2147483647)/2147483647
 function measure(){
-  const a=document.querySelector('#news').getBoundingClientRect(),b=$('hint').getBoundingClientRect()
+  const a=$('hud').getBoundingClientRect(),b=$('hint').getBoundingClientRect()
   view=intro?{top:H*.56,bottom:H*.95}:{top:max(20,a.bottom+24),bottom:min(H-20,b.top-24)}
   if(view.bottom-view.top<90)view.bottom=view.top+90
 }
