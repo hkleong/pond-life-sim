@@ -915,7 +915,7 @@ function openFeed(){
   buildFeed();fitFeed();$('app').classList.add('feeding');$('feed').hidden=false;$('kFeed').setAttribute('aria-expanded',true);$('kFeed').lastChild.textContent='收起';render();relayout();emit('feed-open')
 }
 function closeFeed(){if(!ui.feedOpen)return;ui.feedOpen=false;ui.spot=null;$('app').classList.remove('feeding');$('feed').hidden=true;$('kFeed').setAttribute('aria-expanded',false);$('kFeed').lastChild.textContent='喂食';render();relayout()}
-function fitFeed(){ui.auto=true;const t=feedPlan({...ui,q:RULES.feedMax}).total;ui.q=clamp(floor(t+.2),1,max(1,min(RULES.feedMax,s.stock[ui.food])))}
+function fitFeed(){ui.auto=true;const t=feedPlan({...ui,q:RULES.feedMax}).total;ui.q=clamp(round(t),1,max(1,min(RULES.feedMax,s.stock[ui.food])))}
 function buildFeed(){
   $('feed').innerHTML=`<div class="pick" role="radiogroup" aria-label="饲料">${RULES.foods.map((f,i)=>`<button role="radio" data-food="${i}" aria-label="${f.name}">${itemPic(f.id)}<b>${f.short}</b><small></small></button>`).join('')}</div>
 <div class="amount"><div class="seg" role="radiogroup" aria-label="粒径"><button role="radio" data-big="0">小粒</button><button role="radio" data-big="1">大粒</button></div><div class="qty"><button data-step="-1" aria-label="少一份">−</button><b id="fQ" aria-live="polite"></b><button data-step="1" aria-label="多一份">+</button></div><button class="cta" id="fGo"></button></div>
@@ -936,7 +936,7 @@ function renderFeed(){ // 返回 [提示, 要不要用红色]
   f.querySelectorAll('[data-food]').forEach((b,i)=>{b.setAttribute('aria-checked',i==ui.food);b.classList.toggle('none',!s.stock[i]);b.querySelector('small').textContent=s.stock[i]+' 份'})
   f.querySelectorAll('[data-big]').forEach((b,i)=>b.setAttribute('aria-checked',(i==1)==ui.big))
   $('fQ').textContent=ui.q+' 份';f.querySelector('[data-step="-1"]').disabled=ui.q<=1;f.querySelector('[data-step="1"]').disabled=ui.q>=top
-  $('fAte').textContent=one(p.eaten)+' 份';$('fLeft').textContent=one(p.left)+' 份';$('fLeft').className=p.left>=.2?'red':'green'
+  $('fAte').textContent=one(p.eaten)+' 份';$('fLeft').textContent=one(p.left)+' 份';$('fLeft').className=p.left>.5?'red':'green'
   const risk=p.water<RULES.murky,much=p.hurt||p.left>=1
   $('fWater').innerHTML=`${round(s.water)}→<i class="${risk?'red':'green'}">${p.water}%</i>`
   const go=$('fGo');go.className='cta'+(much&&!none?' warn':'');go.disabled=!none&&performance.now()<fedTill;go.textContent=none?'去买':much?'仍要撒':'撒下'
@@ -1298,7 +1298,7 @@ addEventListener('keydown',e=>{const m={1:'attack',2:'guard',3:'dodge'}[e.key];i
 /* ───────── 新手教学 ───────── */
 const LESSON=[
   {el:()=>$('kFeed'),say:()=>starving()?'鱼饿了，先点「喂食」。':'鱼现在饱着，先看看怎么喂。点「喂食」。',until:'feed-open'},
-  {el:()=>$('feed'),say:()=>'撒之前先看最下面一行：会吃掉多少、剩多少。'+(starving()?'剩下 0 份就放心撒。':'鱼饱着时会剩，等饿了再撒。'),until:'fed',next:()=>starving()?'':'下一步',before:()=>{openFeed();fitFeed();render()}},
+  {el:()=>$('feed'),say:()=>'撒之前先看最下面一行：会吃掉多少、剩多少。'+(starving()?'剩下不到半份，放心撒。':'鱼饱着时会剩，等饿了再撒。'),until:'fed',next:()=>starving()?'':'下一步',before:()=>{openFeed();fitFeed();render()}},
   {el:()=>$('kCare'),say:'喂过的水会慢慢变浑，太浑鱼会生病，病太久不治会死。点「养护」。',until:'open-care',before:closeFeed,wait:3200},
   {el:()=>document.querySelector('[data-water]'),say:'点这里换水，池子就清了。鱼药、增氧机和躲避屋也在这一页。',until:'watered'},
   {el:()=>$('kSell'),say:()=>`鱼养到起收体重就能卖。点${MODE=='wide'?'左':'右'}边的「卖鱼」看看现在的鱼价。`,until:'open-sell',wait:1300,before:closePanel},
