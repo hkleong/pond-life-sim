@@ -495,7 +495,7 @@ function load(){
   }
   d.deco=Object.fromEntries(RULES.decor.filter(x=>[-1,0,1].includes(old.deco?.[x.id])).map(x=>[x.id,d.other||old.deco[x.id]<0?old.deco[x.id]:0])) // 摆在第几个池子，-1 是收着
   if(!Object.keys(d.deco).length)delete d.deco
-  if(num(old.top,0,0,1e7)>=1)d.top=num(old.top,0,0,1e7)|0
+  if(num(old.top,0,0,1e7)>=1)d.top=num(old.top,0,0,1e7)|0;else delete d.top
   d.dex=readDex(d,old.dex);return d
 }
 // 两个池子一起养：s 里放正在看的那一池，另一池收在 s.other；side 记着正在看第几个
