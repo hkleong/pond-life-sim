@@ -198,7 +198,7 @@ const show=(q)=>{const e=$(q);return e&&(e.scrollIntoView({block:'center'}),e)}
  const v1=JSON.stringify({money:777,water:66,stock:[3,4],dead:2,sold:1,earned:88,log:[],fish:[...Array(16)].map((_,i)=>({type:i%4,h:80,length:12+i,grade:1,full:1,at:Date.now()}))});await open(v1);await tap('#enter',900);s=saved();ok('first-version save',s.money==777&&s.water==66&&s.fish.length==16&&localStorage.getItem(K+'.backup1')==v1&&s.stock[1]==4);ok('hint countdown',/\d:\d\d 后再喂/.test($('#hint').textContent),$('#hint').textContent)
  await open('{broken');await tap('#learn',900);ok('broken save starts',saved().fish.length==5)
  await open({money:5,water:20,stock:[0,0],dead:0,fish:[]});await tap('#enter',900);await tap('#kFeed');ok('no fish leads to shop',$('#panel h2').textContent=='小铺');await tap('[data-x]');await tap('[data-open=care]');await tap('[data-water]');ok('water change when poor',saved().money==0&&saved().water==100);await tap('[data-x]')
- await open(old,true);await tap('#enter',900);await tap('#kFeed',500);await tap('#fGo',600);ok('works without pictures',saved().water<93);await tap('#kShop',600);ok('drawn icons and fish instead',D.querySelectorAll('#panel .fishpic').length==12&&!!$('#kShop svg'),D.querySelectorAll('#panel .fishpic').length)
+ await open(old,true);await tap('#enter',900);await tap('#kFeed',500);await tap('#fGo',600);ok('works without pictures',saved().water<93);await tap('#kShop',600);ok('drawn icons and fish instead',D.querySelectorAll('#panel .fishpic').length==15&&!!$('#kShop svg'),D.querySelectorAll('#panel .fishpic').length)
  }
  log('errors '+errs+' done')
 })()
