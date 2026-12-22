@@ -184,7 +184,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .empty br+.buy{margin-top:16px}
 #bout{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#19c3c4,#0d9aa3 70%,#d9c08c 82%);z-index:5;animation:fade .3s}
 #bout .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#bout .quit{position:absolute;left:50%;top:calc(var(--sat) + 78px);transform:translateX(-50%);height:34px;padding:0 15px;border-radius:17px;font-size:13px;z-index:2}#bout .quit:after{content:"";position:absolute;inset:-6px}
+#bout .quit{position:absolute;left:50%;top:calc(var(--sat) + 90px);transform:translateX(-50%);height:34px;padding:0 15px;border-radius:17px;font-size:13px;z-index:2}#bout .quit:after{content:"";position:absolute;inset:-6px}
 .hps{position:absolute;left:12px;right:12px;top:calc(var(--sat) + 10px);display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:auto}
 .hp{color:#fff;text-shadow:0 1px 3px #0009;padding:7px 11px 10px;border-radius:16px;background:#063b40b8}.hp b{display:block;font-size:15px;white-space:nowrap}.hp small{font-size:11.5px;color:#d5f2ea;white-space:nowrap}.hp span{display:block;height:11px;border-radius:6px;background:#0007;margin-top:4px;overflow:hidden}.hp i{display:block;height:100%;border-radius:6px;background:linear-gradient(180deg,#a4f3c6,#2fae7c);transition:width .25s}.hp.foe{text-align:right}.hp.foe i{margin-left:auto;background:linear-gradient(180deg,#ffd08a,#e2782c)}
 .stage{position:absolute;inset:0;max-width:700px;margin:auto;pointer-events:none}
@@ -192,7 +192,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .fighter img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.fighter .flat{object-fit:contain;transform:rotate(90deg)}.fighter[data-pose=idle] .idle,.fighter[data-pose=attack] .attack,.fighter[data-pose=guard] .guard{opacity:1}
 .pop{position:absolute;top:32%;font-size:23px;color:#fff;text-shadow:0 2px 0 #0a3a3d,0 0 7px #0008;animation:float 1s forwards}.pop.me{left:24%}.pop.foe{left:72%}.pop.big{font-size:36px;color:#ffe08a}
 @keyframes float{from{transform:translateY(14px) scale(.7);opacity:0}25%{transform:none;opacity:1}to{transform:translateY(-46px);opacity:0}}
-#bout .cue{position:absolute;left:50%;top:calc(var(--sat) + 122px);transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 18px;border-radius:19px;background:#063b40d9;color:#fff;font-weight:700;font-size:18px;text-align:center}#bout .cue:empty{display:none}
+#bout .cue{position:absolute;left:50%;top:calc(var(--sat) + 134px);transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 18px;border-radius:19px;background:#063b40d9;color:#fff;font-weight:700;font-size:18px;text-align:center}#bout .cue:empty{display:none}
 .cue.rush{background:#b5402ae6}.cue.guard{background:#1d6fb0e6}.cue.sneak{background:#7a3fb0e6}.cue.gold{background:#c98414}.cue.good{background:#14805f}.cue.bad{background:#5d4a44e6}
 .dial{position:absolute;left:50%;bottom:calc(var(--sab) + 142px);width:112px;height:112px;margin-left:-56px;opacity:0;transition:opacity .12s}.open .dial{opacity:1}.dial svg{width:100%;height:100%}.dial .gold{stroke:#ffd064;stroke-width:15;opacity:.42}.dial .run{stroke:#fff;stroke-width:5}.dial .hot{stroke:#ffb21f;stroke-width:8}
 .moves{position:absolute;left:12px;right:12px;bottom:calc(max(var(--sab) - 6px,0px) + 14px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:auto}
@@ -458,7 +458,7 @@ function fighter(f){
 // 三个电脑对手由段位和场次算出来，刷新网页也不会变
 function foe(i,star=s.arena.star,no=s.arena.no){
   const T=AR.tier[i],lv=clamp(star*.36+T.lv,0,11),r=k=>hash(no*3+i+k*17,star+5),tr=[0,1,2].map(k=>clamp(lv+(r(k)-.5)*3,0,12)),type=AR.types[r(4)<.5?0:1],size=.92+.02*lv
-  return{i,type,name:['小浪','阿礁','珊瑚','石斑','乌云','金沙','青藻','漩涡','月牙'][floor(r(5)*9)],hue:[-70,55,140,200,-120][floor(r(6)*5)],lv,hp:round((92+9*tr[2])*size),hit:14+1.9*tr[0],peck:2.4+.32*tr[0],gap:max(.9,1.75-.055*tr[1]),feint:clamp((star-7)*.02+i*.04-.04,0,.34),hurry:star*.035,coins:round(AR.prize(rankOf(star))*T.mul),star:T.star}
+  return{i,type,name:['小浪','阿礁','珊瑚','石斑','乌云','金沙','青藻','漩涡','月牙'][(floor(hash(no,star+5)*9)+i*4)%9],hue:[-70,55,140,200,-120][floor(r(6)*5)],lv,hp:round((92+9*tr[2])*size),hit:14+1.9*tr[0],peck:2.4+.32*tr[0],gap:max(.9,1.75-.055*tr[1]),feint:clamp((star-7)*.02+i*.04-.04,0,.34),hurry:star*.035,coins:round(AR.prize(rankOf(star))*T.mul),star:T.star}
 }
 const newBout=(me,foe)=>({me:{...me,left:me.hp,peckIn:1.2},foe:{...foe,left:foe.hp,peckIn:1.5},t:0,mode:'swim',next:2.4,events:[],over:0})
 function hurt(b,who,n){n=max(1,round(n));b[who].left=max(0,b[who].left-n);if(!b[who].left&&!b.over)b.over=who=='foe'?1:-1;return n}
@@ -696,7 +696,7 @@ PANELS.arena={title:'斗鱼场',html(){
     return`${intro}<div class="rank"><div><b>${AR.ranks[r]}</b><span class="stars">${[...Array(AR.stars)].map((_,i)=>`<i class="${i<=A.star%AR.stars?'on':''}"></i>`).join('')}</span></div><small>赢 ${A.win} 场，输 ${A.lose} 场。今天的奖金还能领 ${AR.paidWins-paid} 场</small></div>
 ${list.length?`<h3>选一尾上场</h3><div class="team" role="radiogroup" aria-label="上场的鱼">${list.map(x=>{const w=canFight(x);return`<button role="radio" aria-checked="${x==f}" data-pick="${s.fish.indexOf(x)}">${pic(x.type)}<b>${kind(x).name}</b><small>${w=='rest'?`歇 ${until(x.rest)}`:w||'可以上场'}</small></button>`}).join('')}</div>
 <div class="skills">${AR.skill.map((n,i)=>{const l=f.tr[i],c=AR.train(l);return`<div><span>${n} <b>${l}</b></span><span class="grow"><i style="width:${l/AR.top*100}%"></i></span><button class="buy" data-train="${i}" ${l>=AR.top||no?'disabled':''}>${l>=AR.top?'练满了':'练 '+c+' 币'}</button></div>`}).join('')}</div><p class="note">${['力量让每一下更重','速度让你有更久时间看清对手','耐力让鱼撑得更久'].join('，')}。练一次歇 1 分钟。</p>
-<h3>电脑对手 <small>都是电脑控制，不是真人</small></h3>${[0,1,2].map(i=>{const o=foe(i);return`<div class="row foe"><span class="fishpic"><img alt="" src="${portrait[o.type]||ART.koi[o.type]}" style="filter:hue-rotate(${o.hue}deg)"></span><div class="info"><b>${o.name}</b><span class="tag ${['g0','g1','g3'][i]}">${AR.tier[i].name}</span><br>${kind(o).full} · 赢了 ${paid<AR.paidWins?'得 '+o.coins+' 币，':''}加 ${o.star} 星</div><button class="buy" data-fight="${i}" ${no?'disabled':''}>${no=='rest'?'休息中':no?'不能上场':'挑战'}</button></div>`}).join('')}`
+<h3>电脑对手 <small>都是电脑控制，不是真人</small></h3>${[0,1,2].map(i=>{const o=foe(i);return`<div class="row foe"><span class="fishpic"><img alt="" src="${portrait[o.type]||ART.koi[o.type]}" style="filter:hue-rotate(${o.hue}deg)"></span><div class="info"><b>${o.name}</b><span class="tag ${['g0','g1','g3'][i]}">${AR.tier[i].name}</span><br>${kind(o).full} · 赢得${paid<AR.paidWins?' '+o.coins+' 币、':''} ${o.star} 星</div><button class="buy" data-fight="${i}" ${no?'disabled':''}>${no=='rest'?'休息中':no?'不能上场':'挑战'}</button></div>`}).join('')}`
 :'<div class="empty">池里还没有会斗的鱼<br>泰国斗鱼和泰国虎鱼养到起收体重就能上场<button class="buy" data-go="shop">去小铺看看</button></div>'}`},
   bind(el){
     s.arena.seen=1;save()
@@ -796,7 +796,7 @@ function drawBout(dt,t){
     if(a.k=='hit'){q=clamp(1-a.t/.5,0,1);x=-q*span*.07+sin(a.t*50)*5*q*k;r-=q*8}
     if(a.k=='guard'){q=clamp(a.t*5,0,1);z=1+.05*q;pose=a.t<1?'guard':'idle'}
     if(a.k=='dodge'){q=arc(.8);x=-q*span*.05;y-=q*H*.13;r-=q*16}
-    if(a.k=='rush'){q=clamp(a.t*2.5,0,1);x=-q*span*.09;pose='attack';x+=sin(a.t*28)*2*k}
+    if(a.k=='rush'){q=clamp(a.t*2.5,0,1);x=-q*span*.03;z=1-.08*q;pose='attack';x+=sin(a.t*28)*2*k}
     if(a.k=='sneak'){q=clamp(a.t*1.6,0,1);y-=q*H*.12;x=q*span*.12+sin(a.t*3)*12*k;r+=q*14}
     if(b.over){const lost=(b.over>0)==(w=='foe');if(lost){y+=min(H*.10,B.end*50||0);r+=min(12,B.end*12||0);pose='idle';x-=8}else{y+=-Math.abs(sin(t*5))*14*k;pose='guard'}}
     const e=B.q('.fighter.'+w);e.style.transform=`translate(-50%,-50%) translate(${(x*d).toFixed(1)}px,${y.toFixed(1)}px) scale(${(d*z).toFixed(3)},${z.toFixed(3)}) rotate(${r.toFixed(1)}deg)`
@@ -805,7 +805,7 @@ function drawBout(dt,t){
   if(b.over){B.end=(B.end||0)+dt;if(B.end>1.5&&!B.done)finishBout()}
 }
 function finishBout(){
-  const B=bout;B.done=true;B.el.classList.remove('open');const win=B.b.over>0,r=endBout(B.f,B.o,win),A=s.arena;save();render();rollNews(true);win?sfx.coin():sfx.no()
+  const B=bout;B.done=true;say('');B.el.classList.remove('open');const win=B.b.over>0,r=endBout(B.f,B.o,win),A=s.arena;save();render();rollNews(true);win?sfx.coin():sfx.no()
   const d=document.createElement('div');d.className='sheet result';d.setAttribute('role','dialog')
   d.innerHTML=`<h2>${win?'赢了':'这次输了'}</h2><p>${win?(r.up?`升到${AR.ranks[rankOf()]}段`:`打赢了电脑对手${B.o.name}`):'鱼只是累了，歇一会儿就好，没有受伤。'}</p><div class="rank"><div><b>${AR.ranks[rankOf()]}</b><span class="stars">${[...Array(AR.stars)].map((_,i)=>`<i class="${i<=A.star%AR.stars?'on':''}"></i>`).join('')}</span></div><small>${win?r.coins?'奖金 '+r.coins+' 币':'今天的奖金领完了，星照样加':r.after<r.before?'掉了一颗星':'段位和星都没掉'}</small></div><p class="note">${kind(B.f).name}休息 ${until(B.f.rest)}</p><button class="cta">回斗鱼场</button>`
   B.el.append(d);const go=d.querySelector('.cta');go.onclick=()=>{bout=null;$('bout').hidden=true;$('bout').innerHTML='';$('app').classList.remove('fighting');relayout();openPanel('arena')};go.focus({preventScroll:true})
