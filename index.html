@@ -885,7 +885,7 @@ function levelBar(){ // 现在几级、离下一级多远
   return`<div class="rank dexrank lv"><div><b>${LV(n)}塘主</b><span class="many">${b?`${n0(s.earned)} / ${n0(b.at)}`:n0(s.earned)}</span></div><span class="grow"><i style="width:${b?(s.earned-a.at)/(b.at-a.at)*100:100}%"></i></span><small>${b?`再卖 ${toNext(n+1)} 币的鱼升${LV(n+1)}，小铺多开${b.fish.map(x=>KINDS.find(k=>k.id==x).name).join('、')}`:'最高一级，鱼种全开了'}</small></div>`
 }
 function shelf(rare){
-  const card=(k,i)=>{if(!isOpen(i))return`<div class="card shut">${pic(i)}<div class="line"><strong>${k.name}</strong><small>${n0(k.price)} 币</small></div><small class="say">再卖 ${toNext(levelOf(i))} 币的鱼就能买</small><span class="lock">${LV(levelOf(i))}塘主开放</span></div>`
+  const card=(k,i)=>{if(!isOpen(i))return`<div class="card shut">${pic(i)}<div class="line"><strong>${k.name}</strong><small>${n0(k.price)} 币</small></div><small class="say">卖鱼收入还差 ${toNext(levelOf(i))} 币</small><span class="lock">${LV(levelOf(i))}塘主开放</span></div>`
     const full=used()+k.room>capacity(),c=clash(i)
     return`<div class="card ${k.rare?'rare':''}">${photo(i)}<div class="line"><strong>${k.name}</strong><small>占 ${k.room} 位</small></div><small class="say">${k.say}</small>${c?`<small class="clash">${c}</small>`:''}${full?'<button class="soft" data-go="pond">放不下，去扩建</button>':`<button class="buy" data-buy="${i}">${n0(k.price)} 币</button>`}</div>`}
   return`<p class="note first">池里用了 ${used()} / ${capacity()} 位。${rare?'好品相的机会大一些，可是买到良品多半要亏。':'品相入池时揭晓：良品多半刚好回本，优品以上才明显赚。'}</p><div class="cards">${KINDS.map((k,i)=>i).filter(i=>!!KINDS[i].rare==rare).sort((a,b)=>(isOpen(a)?-1:levelOf(a))-(isOpen(b)?-1:levelOf(b))||a-b).map(i=>card(KINDS[i],i)).join('')}</div>
