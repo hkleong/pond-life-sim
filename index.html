@@ -184,7 +184,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 #coach button{min-height:44px;padding:0 14px;border-radius:14px;background:none;color:var(--ink-2);font-weight:700}#coach button.main{background:var(--jade-2);color:#fff;padding:0 18px}
 
 @media(max-width:374px){.key{font-size:14px}.bar .brand{height:31px}.coin{font-size:16px}.guess{gap:8px;font-size:12px}}
-@media(max-width:389px){.pick button{padding-left:3px;padding-top:2px;text-align:center;height:58px}.pick .thing{left:50%;top:1px;margin-left:-12px;width:24px;height:24px}.pick b{margin-top:23px;font-size:12px}.pick small{display:none}}
+@media(max-width:389px){.pick button{padding-left:3px;padding-top:2px;text-align:center;height:58px}.pick .thing{left:50%;top:1px;margin-left:-12px;width:24px;height:24px}.pick b{margin-top:22px;font-size:12px}.pick small{display:block;font-size:10.5px;line-height:1.1}}
 @media(max-height:700px){.key{height:56px}.key.go{height:66px}#side{gap:5px}#side button{height:48px;width:48px}.feeding #stats{display:none}}
 .feeding #news{display:none}
 @media(max-height:460px) and (orientation:landscape){#stats,.legal,#news{display:none}#side{gap:3px}#side button{height:42px}}
@@ -647,7 +647,7 @@ function sellFish({fish,total}){
 /* ───────── 新手教学 ───────── */
 const LESSON=[
   {el:()=>$('kFeed'),say:'鱼饿了，先点「喂食」。',until:'feed-open'},
-  {el:()=>$('fGo'),also:()=>$('feed'),say:'撒之前先看最下面一行：会吃掉多少、剩多少。剩下 0 份就放心撒。',until:'fed',before:()=>{openFeed();fitFeed();render()}},
+  {el:()=>$('feed'),say:'撒之前先看最下面一行：会吃掉多少、剩多少。剩下 0 份就放心撒。',until:'fed',before:()=>{openFeed();fitFeed();render()}},
   {el:()=>$('kCare'),say:'喂过的水会慢慢变浑，太浑鱼会生病。点「养护」。',until:'open-care',before:closeFeed,wait:3200},
   {el:()=>document.querySelector('[data-water]'),say:'点这里换水，池子就清了。鱼药、增氧机和躲避屋也在这一页。',until:'watered'},
   {el:()=>$('kSell'),say:'鱼养到起收体重就能卖。点「卖鱼」看看现在的鱼价。',until:'open-sell',wait:1300,before:closePanel},
