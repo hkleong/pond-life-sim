@@ -654,9 +654,9 @@ function sell(f){ // 从池里拿走并记账，返回成交
   const a=appraise(f),b=s.book,was=myLevel(),shut=KINDS.map((_,i)=>!isOpen(i)),k=b.by[f.type]??={n:0,coins:0,cost:0}
   s.fish.splice(s.fish.indexOf(f),1);count('sell');s.money+=a.total;s.sold++;s.earned+=a.total;b.sale+=a.total;k.n++;k.coins+=a.total;k.cost+=round(f.cost||0);flood(f.type)
   s.log=[...s.log,{t:now(),fish:kind(f).name+a.grade.name,g:round(a.g),coins:a.total}].slice(-5);note('sale',`卖出${kind(f).name}${a.grade.name}，得 ${a.total} 币`)
-  const now=myLevel();if(now>was){ // s.top 记着送过币的最高一级，每级只送一次
-    a.level=now;a.fresh=KINDS.filter((_,i)=>shut[i]&&isOpen(i)).map(k=>k.name);a.gift=0;for(let n=max(was,s.top||0)+1;n<=now;n++)a.gift+=giftOf(n)
-    if(a.gift)reward(a.gift);if(now>TOP)s.top=max(s.top||0,now);note('level',`升到 ${LV(now)}塘主${a.fresh.length?'，小铺开了'+a.fresh.join('、'):a.gift?`，送 ${a.gift} 币`:''}`)
+  const lvl=myLevel();if(lvl>was){ // s.top 记着送过币的最高一级，每级只送一次
+    a.level=lvl;a.fresh=KINDS.filter((_,i)=>shut[i]&&isOpen(i)).map(k=>k.name);a.gift=0;for(let n=max(was,s.top||0)+1;n<=lvl;n++)a.gift+=giftOf(n)
+    if(a.gift)reward(a.gift);if(lvl>TOP)s.top=max(s.top||0,lvl);note('level',`升到 ${LV(lvl)}塘主${a.fresh.length?'，小铺开了'+a.fresh.join('、'):a.gift?`，送 ${a.gift} 币`:''}`)
   }
   return a
 }
