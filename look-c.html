@@ -1709,6 +1709,7 @@ c.addEventListener('click',e=>{
   if(!ui.feedOpen){const f=fishAt(p);if(f){sfx.plop();return openFish(f)}openFeed();sfx.plop();return}
   ui.spot=p;s.stock[ui.food]?doFeed(p):toast('这种饲料用完了，去小铺补一包')
 })
+$('kOther').onclick=()=>switchPool()
 $('kFeed').onclick=()=>!s.fish.length?openPanel('shop'):ui.feedOpen?closeFeed():(ui.spot=null,openFeed())
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openPanel(b.dataset.open)) // 底部和侧边按钮：换位置只改 body.html
 $('again').onclick=refresh
