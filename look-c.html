@@ -1318,7 +1318,7 @@ function shape(){
   if(MODE!='wide')return box=null
   const css=document.documentElement.style,safe=k=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k))||0 // 横着拿的手机，躲开刘海
   const rail=(H<660?168:104)+safe('--sal'),pw=paged()?min(430,W*.42)+12+safe('--sar'):0,room=W-rail-pw;css.setProperty('--rail',rail+'px');css.setProperty('--pw',pw+'px')
-  [800,700,570,440].forEach((n,i)=>e.classList.toggle('r'+(i+1),room<n)) // 顶上那条越窄，收起的越多
+  ;[800,700,570,440].forEach((n,i)=>e.classList.toggle('r'+(i+1),room<n)) // 顶上那条越窄，收起的越多
   box=intro?{l:20,r:W-20,t:H<620?22:44,b:H<620?H-24:H-236}:{l:rail+16,r:W-pw-16,t:66,b:ui.feedOpen?$('feed').offsetTop-14:H-44}
   if(box.b-box.t<120)box.t=box.b-120
 }
