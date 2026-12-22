@@ -177,7 +177,7 @@ h3 small{font:12px var(--ui);color:var(--ink-2)}
 .opening #hud{transform:translateY(-110%);opacity:0}.opening #foot{transform:translateY(110%);opacity:0}
 
 /* cloud */
-.cloud h3{display:block;margin-top:4px}.cloud h3 small{display:block;overflow:hidden;text-overflow:ellipsis}.cloud p{margin:6px 0 12px}.cloud .now{padding:11px 14px;border-radius:14px;background:#e2f3ea;font-weight:700}.cloud .cta{width:100%}.cloud .two{margin-top:12px}.cloud :disabled{opacity:.5}
+.cloud h3{display:block;margin-top:4px}.cloud h3 small{display:block;overflow:hidden;text-overflow:ellipsis}.cloud p{margin:6px 0 12px}.cloud .now{padding:11px 14px;border-radius:14px;background:#e2f3ea;font-weight:700}.cloud .cta{width:100%}.cloud .two{margin-top:12px}.cloud .note{margin-top:13px}.cloud :disabled{opacity:.5}
 .save{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:12px}.save>b{font-size:17px}.save div{margin:7px 0;font-size:13px;color:var(--ink-2)}.save div b{display:block;font-size:15px;color:var(--ink)}.save .buy{width:100%;margin-top:4px}
 /* arena */
 .tip{padding:12px 14px;border-radius:18px;background:#e2f3ea;box-shadow:inset 0 0 0 1px #a9d8c4;font-size:14px;margin-bottom:12px}.tip b{font-size:16px}.tip p{margin:5px 0}.tip ul{margin:0;padding-left:20px;font-weight:700}
@@ -1165,8 +1165,8 @@ async function wipe(){
 }
 const SAYS_CLOUD={load:'正在连接…',sync:'正在核对…',wait:'开始玩以后会自动存上去',offline:'现在连不上网，先存在本机，连上再补存',err:'这次没存上去，过几分钟会再试',newer:'云端是更新的版本存的，请刷新网页再玩',ask:'两份存档不一样，等你选一份',gone:'云端存档已在别的设备删除，现在只存本机',off:'云端没有存档，现在只存本机',fail:'登录功能没读出来，请检查网络'}
 function cloudPage(){
-  const b=readBox(BEFORE),d=b&&openSave(b.data),back=d?`<h3>找回上一份</h3><div class="item"><div class="info"><b>${{mine:'这台设备换下来的',cloud:'没选的云端存档',old:'没选的旧网址存档'}[b.from]||'上一份'}</b><br>${n0(num(d.money,0,0,1e12))} 币，${min(200,d.fish.length)} 尾鱼，${when(num(b.t,0,0,1e15))}换下</div><button class="buy" data-c="restore">换回来</button></div>`:''
-  const line=C.busy?SAYS_CLOUD.sync:SAYS_CLOUD[C.state]||(C.pushed||C.at?`已对齐，${ago(max(C.pushed,C.at))}`:'已对齐')
+  const b=readBox(BEFORE),d=b&&openSave(b.data),back=d?`<h3>找回上一份</h3><div class="item"><div class="info"><b>${{mine:'这台设备换下来的',cloud:'没选的云端存档',old:'没选的旧网址存档'}[b.from]||'上一份'}</b><br>${n0(num(d.money,0,0,1e12))} 币，${min(200,d.fish.length)} 尾鱼，${when(num(b.t,0,0,1e15))} 换下</div><button class="buy" data-c="restore">换回来</button></div>`:''
+  const line=C.busy?SAYS_CLOUD.sync:SAYS_CLOUD[C.state]||(C.pushed||C.at?`云端和这里一样，${ago(max(C.pushed,C.at))}核对过`:'云端和这里一样')
   if(!C.user)return`<div class="cloud"><h3>换手机，鱼也在</h3><p>用 Google 登录后，会存一份进度到云端，换设备接着养。不登录也能一直玩，只是存档只在这台设备上。</p><button class="cta" data-c="in" ${C.api?'':'disabled'}>${C.api?'用 Google 登录':C.state=='fail'?'暂时登录不了':'正在准备登录…'}</button>${C.state=='fail'?'<button class="more" data-c="retry">再试一次</button>':''}<p class="note">云端只存游戏进度，不存邮箱，只有你自己能读写。</p></div>${back}`
   return`<div class="cloud"><h3>已登录 <small>${safe(C.user.name||C.user.email)}</small></h3><p class="now">${line}</p>${C.ask||C.move?'<button class="cta" data-c="ask">选一份存档</button>':C.state=='gone'||C.state=='off'?'<button class="cta" data-c="again">重新存一份到云端</button>':`<button class="cta" data-c="sync" ${C.busy?'disabled':''}>现在就存</button>`}
 <div class="two"><button class="plain" data-c="out">退出登录</button><button class="plain" data-c="wipe" ${C.state=='off'||C.state=='gone'?'disabled':''}>删除云端存档</button></div><p class="note">平时会自动存。退出登录后，鱼还留在这台设备上。</p></div>${back}`
