@@ -999,7 +999,7 @@ function sellFish({fish,total}){
   const i=s.fish.indexOf(fish);if(i<0||cannotSell(fish))return goBack()
   if(appraise(fish).total!=total){panel.args.changed=true;drawPanel();panel.args.changed=false;return toast('行情刚变，价钱更新了，请再看一眼')}
   const a=sell(fish),[p]=poses.splice(i,1);if(p)ripple(p.x,p.y,70)
-  save();render();holdTaps();goBack();rollNews(true);const win=fish.cost==null?0:a.total-round(fish.cost);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币${win?`<br><small>扣掉买和喂的，${win>0?'赚':'亏'} ${n0(Math.abs(win))} 币</small>`:''}`,2600);emit('sold')
+  save();render();holdTaps();goBack();rollNews(true);const win=fish.cost==null?null:a.total-round(fish.cost);sfx.coin();toast(`卖出${nameOf(fish)} · +${n0(a.total)} 币${win==null?'':`<br><small>扣掉买和喂的，${win?(win>0?'赚 ':'亏 ')+n0(Math.abs(win))+' 币':'刚好回本'}</small>`}`,2600);emit('sold')
 }
 
 /* ───────── 斗鱼对战画面 ───────── */
